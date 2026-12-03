@@ -175,7 +175,10 @@
   .mzmb .mzmt{flex:0 0 auto;display:flex;flex-direction:column;font-size:12px;color:var(--muted);line-height:1.35}
   .mzmb.me .mzmt{align-items:flex-end}
   .mzmb .mzur{color:#d99a00;font-weight:700}
-  .mzmlist .mzbub{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* v10.92 길게 누르기 = 메뉴 (복사는 메뉴로) */
+  .mzmlist .mzbub{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  @media (hover:hover) and (pointer:fine){ .mzmlist .mzbub{-webkit-user-select:text;user-select:text} }   /* v10.134 PC 마우스 = 말풍선 글자 끌어서 고르기 (폰 = 꾹 누름 메뉴 › 골라서 복사) */
+  .mzsel{max-height:46vh;overflow:auto;margin:4px 0 0;padding:14px 16px;border-radius:12px;background:var(--fill);color:var(--ink);font-size:17px;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;cursor:text}   /* v10.134 골라서 복사 */
+  .mzselw h3,.mzselw p,.mzselw .row{-webkit-user-select:none;user-select:none}   /* 2차 검토 고침: 고르기 = 글 칸 안만 */   /* v10.92 길게 누르기 = 메뉴 (복사는 메뉴로) */
   .mzmb.lp .mzbub{filter:brightness(.92)}
   .mzbub a.mzlink{color:#1b64da;text-decoration:underline;text-underline-offset:2px;word-break:break-all}   /* v10.94 대화 주소 */
   .mzmb.me .mzbub a.mzlink{color:#fff}
@@ -924,7 +927,29 @@
   .swtile .swti{width:56px;height:56px;border-radius:8px;background:var(--p-soft);color:var(--p);display:flex;align-items:center;justify-content:center}
   .swtile .swti svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .swtile.lock .swti{background:var(--fill);color:var(--muted)} .swtile.lock b{color:var(--muted)}
-  .swtile:only-child{grid-column:1/-1;flex-direction:row;gap:14px;min-height:84px}   /* v10.133 수리 권한 없음 = 검색 한 칸만 → 줄 전체 · 가로 (주인 12/03) */
+  .swtile:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:14px;min-height:84px}   /* v10.133 한 칸만 남으면 줄 전체 · 가로 · v10.134 칸이 홀수면 마지막 칸 = 줄 전체 (공지·업무기능·검색 = 검색이 줄 전체) */
+  /* v10.134 홈 칸 공지사항 = 안 읽은 공지 수 (오른쪽 위 빨간 숫자 · 주인 12/03) */
+  .swtile{position:relative}
+  .swtile .xbdg{position:absolute;top:10px;right:10px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--danger);color:#fff;font-size:13px;font-weight:700;line-height:24px;text-align:center;box-shadow:0 0 0 2px #fff}
+  /* v10.134 메인화면 날씨 (비·눈 올 때만 · 폰 위치 · 기상청 · 위쪽만 내리고 아래로 흐려짐 · 누름 안 막음 · 움직임 줄이기 = 칩만) */
+  .wxfx{position:absolute;left:0;right:0;top:0;height:440px;overflow:hidden;pointer-events:none;z-index:3;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .wxfx i{position:absolute;top:-24px;display:block;will-change:transform}
+  .wxfx .wrd{width:1.6px;height:18px;border-radius:1px;background:linear-gradient(rgba(70,110,170,0),rgba(70,110,170,.75));animation:wxrain linear infinite}
+  .wxfx .wsf{border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(120,145,180,.3),0 1px 4px rgba(70,95,130,.35);animation:wxsnow linear infinite}
+  @keyframes wxrain{from{transform:translate3d(0,0,0) rotate(12deg)}to{transform:translate3d(-100px,470px,0) rotate(12deg)}}
+  @keyframes wxsnow{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(14px,118px,0)}50%{transform:translate3d(-8px,236px,0)}75%{transform:translate3d(12px,354px,0)}100%{transform:translate3d(0,472px,0)}}
+  .wxchip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px 2px 7px;border-radius:999px;background:#e8eef8;color:#33507a;font-size:12.5px;font-weight:600;vertical-align:1px}
+  .wxchip svg{width:15px;height:15px;margin:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  @media (prefers-reduced-motion:reduce){ .wxfx{display:none} }
+  /* v10.134 공지사항 화면 */
+  .ntw{margin-bottom:14px} .view.under .wxfx{display:none}   /* 검토 고침: 밑에 깔린 홈 = 비·눈 멈춤 (넘어갈 때 어둡게 위로 안 비침) */
+  .ntc{padding:16px 16px 14px}
+  .nth{display:flex;align-items:flex-start;gap:8px} .ntt{flex:1;min-width:0;font-size:16.5px;font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+  .ntnew{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--danger);color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
+  .ntm{flex:0 0 44px;height:36px;margin:-8px -10px 0 0;border-radius:8px;background:none;color:var(--muted);font-size:20px;line-height:1;letter-spacing:1px}
+  .ntmeta{margin-top:4px;font-size:12.5px;color:var(--muted)}
+  .ntb{margin-top:10px;font-size:15px;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere} .ntb a{color:var(--p);text-decoration:underline}
+  .ntta{min-height:180px;margin-top:10px;resize:vertical;line-height:1.5}
   .hello h1 .wkt{font-size:22px;letter-spacing:-.6px;white-space:nowrap} .hello h1:has(.wkt){flex-wrap:nowrap}   /* v10.82 로고 옆 한 줄 (360 폭) */
   @media (max-width:350px){ .hello h1 .wkt{font-size:19px} }
   .swwarn{display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:7px 13px;border-radius:6px;background:#fff1e0;color:#b45309;font-weight:700;font-size:14.5px;box-shadow:inset 0 0 0 1.5px #f5c68a}
@@ -1500,7 +1525,7 @@
     <button data-tab="home" onclick="goTab('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
     <button data-tab="msg" onclick="goTab('msg')"><svg viewBox="0 0 24 24"><path d="M4.5 5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.6V17h-1A1.5 1.5 0 0 1 3 15.5v-9A1.5 1.5 0 0 1 4.5 5z"/></svg>대화</button>
     <button data-tab="search" onclick="goTab('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>검색</button>
-    <button data-tab="extras" onclick="goTab('extras')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>업무</button>
+    <button data-tab="extras" onclick="goTab('extras')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>관리</button>
     <button data-tab="me" onclick="goTab('me')"><svg viewBox="0 0 24 24"><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/><circle cx="12" cy="12" r="3.2"/></svg>환경설정</button>
   </nav>
 </div>
@@ -1515,7 +1540,7 @@
 var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRxmQgBS6vXvrRLq2MY7qvuS98fudUHzuTAk9HXVR/exec";
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.133';   // v10.133 SWING 홈: 권한 없으면 수리기기 입력 칸·최근 7일 카드 아예 안 보임 (예전 자물쇠 · 검색 한 칸 = 줄 전체 · 주인 12/03) · v10.132 켜기·끄기 스위치 길 = 알약 모양 (네모 6px → 둥근 14px · 손잡이와 한 몸 · 주인 12/02) · v10.131 업무기능 카드 줄 당김·출렁임 = 고장기기 신고 카드도 같이 움직임 (겹침 고침 · 주인 12/02 녹화) · v10.130 환경설정 차량 목록 = 관리자 이상만 (작업자 줄 없음 · 주인 12/02) · v10.129 대화: 꾹 누름 메뉴 = 가운데 카드 + 이모지 줄 (캡처 모양) · 나와의 대화·나에게 · 글 수정 (24시간) · 공지 (방 맨 위) · 서버 0.9.50 (주인 12/01) · v10.128 차량·배터리 사진 다 올림 화면 [처음으로] = 업무 탭 (주인 11/30) · v10.127 아이폰 QR 찍기 잘 되게 (화질 ↑ · 2배 확대 · 가운데 크게 · ZXing 같이 · 고장 기기 입고에 사진으로 읽기 · 주인 11/30) · v10.126 대화 반응 이모지 5가지 (꾹 누름 → 답장 위 · 말풍선 밑 칩 · 서버 0.9.49) · 아래 창 살짝 투명 (주인 11/30) · v10.125 수리 현황 그래프 왼쪽 눈금 (20·40·60 처럼 가로 점선 · 최고일 숫자는 그대로 · 주인 11/29) · v10.124 대화 '모든 방' → '삭제된방기록 (대화내용말소완료)' · 들어갈 때 비밀번호 (5자리 표시 · 서버 msgPin · 0.9.47) · 남의 방 목록 폰에 저장 안 함 (주인 11/26) · v10.123 기기 화면 고객요청 칸 (주소 복사 · 공동현관 비밀번호 · 희망 배송지 · 특이 사항 · 서버 0.9.46 getTaskInfo) · '작업 상세' → '고객요청' (주인 11/26) · v10.122 글꼴 IBM Plex Sans KR + 굵기 한 단계 낮춤·모서리 8px 정리 (인쇄 양식은 그대로 · 주인 11/26) · v10.121 수리 기록 '건 = 수리 기록(기기) 수 · 개 = 수리 항목 줄 수' 안내 글 뺌 (주인 11/21) · v10.120 내 작업 확인 날짜 칸 '●정산 안 함 있음' → '●작업 불량 n건' (서버 0.9.44 날짜 bad · 없으면 안 보임 · 주인 11/20) · v10.119 내 작업 확인: 보는 사람 시트 '연결된 작업자 · 관리자 이상만' 글 뺌 · 달말 예상 = 최근 3일 평균 (서버 0.9.42 · 주인 11/20) · v10.118 작업자(배터리) 역할 · 고장기기 신고 (rpRepPut) · 전산 DAILY 고장신고 전산 (rpRepList·rpRepApply·rpRepClose · 수거대상+고장 · 사유 배터리 교체중 고장 확인) · 서버 0.9.41 · 주인 11/20 · v10.117 미수거 절대 안 함 (SWING 검색 상태 버튼에서 [미수거] 뺌 · 기기이상 판정 수거대상이 어드민에 막히면 어드민 그대로 + 판정만 + 알림 · 서버 0.9.40 · 주인 11/20) · v10.116 고장수거 탭 [미수거] → [수거대상] (확인 창 '수거대상으로 바꾸기') · 기기이상 판정이 어드민에 막혀 미수거로 바뀌면 알림 (서버 0.9.39 · 배터리 교체로 수거된 기기 = 어드민 403 → 미수거 거쳐 수거대상 · 주인 11/20) · v10.115 대화 빨리 받기 (방을 보는 동안 서버가 새 글을 기다렸다 바로 줌 · 0.5초 안 · 상대가 읽음 '1' 도 바로 · 서버 0.9.38 wait · 주인 11/19) · 기기이상 수거해야함 판정 = 어드민 수거대상 + 사유 '기기이상으로 수거해야함' (예전 미수거 · 서버 0.9.38 · 확인 창 글자 · 주인 11/20) · v10.114 고장 기기 입고 (예전 QR 스캔 · 찍기·수기 입력 → [고장 기기 입고 완료] = 서버 rpInPut) · 전산 DAILY 기기입고 → 입고기기 매칭 (작업자가 넣은 QR 을 실물 QR 로 다시 확인 → 입고됨 · 안 되면 사유 · 서버 0.9.36 · 주인 11/18) · v10.113 내 작업 확인 = 관리자 이상 다른 작업자 포인트 보기 ([보는 사람] → 작업자 고르기 · 서버 0.9.35 swmPeer · 주인 11/17) · v10.112 사진 기록 묶음 지우기 (관리자 이상 · 차량 9장 · 배터리 2장 = 묶음째 · [지우기] → 확인 시트 → 서버 vpDel · 지운 묶음에 올리던 사진 = 줄에서 뺌 · 주인 11/17) · v10.111 배터리 사진 = 수량 넣기 (S9·W9 · I9 체크) → 2장 차례 (배터리 · 점퍼용 배터리) · 초광각 · 서버에 자동 올림 (차량 사진과 같은 줄) · '차량 사진 기록' → '사진 기록' (차량·배터리 탭 · SWING = 작업 정리 작업자 관리 앞) · 서버 0.9.33 · design/BAT-PHOTO.md (주인 11/17) · v10.110 차량·배터리 사진 = 찍을 때 찰칵 소리 + 진동 (아이폰 햅틱) · 초광각 렌즈 먼저 + [렌즈 바꾸기] 이 폰에 기억 (주인 11/17) · v10.109 차량 사진 월 백업 zip (차량 사진 기록 [월 백업] → 달 고르기 · 800장씩 나눈 zip 받기·모두 받기 · 관리자 이상 · 서버 vpZipPlan · /vpfile/zip · 주인 11/17) · v10.108 차량 사진 서버 저장 ('차량 사진' = 차량 고르기 → 9장 차례대로 · 2048 · 올리기 줄 IndexedDB · 관리자 이상 '차량 사진 기록' · 서버 0.9.31 vpUp·vpLog · design/VEH-PHOTO.md · 주인 11/17) · v10.107 근무배정표 그 날 칸: '휴무·미정' 한 줄 → '휴무' 줄 · '미정 (근무 안 정함)' 줄 따로 (주인 11/16) · v10.106 보안: 로그인 접속 코드 입력 = ● 가림 (password) · 환경설정에 내 접속 코드 안 보임 (주인 11/16) · 근무배정표 전체 관리 = 한 페이지 (달력 한눈에 · 향남·수원 × 주간·야간 칸 · 이름 → 주 업무지역 + 그 사람 달력에서 날짜 고침 · 고친 뒤 그 자리 그대로 · 서버 0.9.30 wsArea · 주인 11/16) · v10.105 품의서 = SWING 관리자 이상만 (작업자 = 잠긴 카드 · 서버 0.9.29 · 주인 11/16) · v10.104 근무배정표 일반 직원 = [전체 보기] 탭 (다른 사람 근무 · 읽기만 · 내 줄 = 보라 이름 · 서버 0.9.28 · 주인 11/15) · v10.103 근무배정표 카드 = 업무기능 줄 끝 ('근무' 섹션 없앰 · 주인 11/14) · v10.102 근무배정표 (추가기능 '근무' · 관리자 = 사람 넣기·칸 고치기·요청 허락 · 일반 = 이번 주 크게·달력·2일 전 수정 요청 · 서버 0.9.27 · design/SCHEDULE.md · 주인 11/13) · v10.101 고객 매칭 찾기: 같은 이름 고객이 여럿이면 고객마다 한 줄 → 눌러 그 고객 요청 펼침 · 진행 중 요청 없는 같은 이름 고객도 보여 줌 (서버 0.9.26 · 주인 11/13) · v10.100 PC 칩 줄(작업내역 분류 탭 등) 얇은 스크롤바 (주인 11/13) · v10.99 고객 매칭 찾기 = 이 기기 모델도 보냄 (서버 0.9.25 · 같은 모델 먼저 · 같은 이름 다른 고객 많아도 찾음 · 주인 11/11) · v10.98 알림 덮개: 삼성 인터넷으로 열리면 '기본 브라우저 = 크롬' 안내 · 알림 허용 바뀌면 바로 다시 봄 (주인 11/10) · v10.97 추가작업 '강제 배치' 탭 (S9·W9 강제 배치 ± · 작업현황 S9·W9 배치 칸에 더함 · 서버 0.9.24 · 주인 11/10) · v10.96 대화 사진 묶음 = 크게 보기에서 옆으로 넘김 (밀기 · ‹ › · 1/N · 주인 11/08) · v10.95 품의서 위 '마스터 · 부마스터 = 모두 보기' 글 없앰 (주인 11/08) · v10.94 대화 글 속 주소 = 누르면 새 인터넷 창 · 대화 탭 한 번만 그림 (같으면 안 다시 씀 · 모든 방도 저장본) (주인 11/08) ·   // v10.93 품의서 (ERP 카드 · 장바구니·확인 체크 · 마스터·부마스터 모두 보기 · 서버 0.9.23 · 주인 11/08) · v10.92 대화 카톡처럼 (새 메시지 버튼 · 쓰던 글 남김 · 길게 누르기 복사·답장·삭제 · 알림 = 저장본에 미리 · 사진 30장 묶음 · 작은 미리보기 · 서버 0.9.22 · 주인 11/07) · v10.91 대화방 폰 저장
+var APP_VER = '10.134';   // v10.134 메인화면 공지사항 (첫 칸 · 안 읽은 수 빨간 숫자 · 관리자 이상 쓰기 · 새 공지 알림) · 칸 차례 공지사항·업무기능·검색·수리기기 입력 · 비·눈 오면 날씨 애니메이션 (폰 위치 · 기상청 · 서버 0.9.51 · 주인 12/03) · v10.133 SWING 홈: 권한 없으면 수리기기 입력 칸·최근 7일 카드 아예 안 보임 (예전 자물쇠 · 검색 한 칸 = 줄 전체 · 주인 12/03) · v10.132 켜기·끄기 스위치 길 = 알약 모양 (네모 6px → 둥근 14px · 손잡이와 한 몸 · 주인 12/02) · v10.131 업무기능 카드 줄 당김·출렁임 = 고장기기 신고 카드도 같이 움직임 (겹침 고침 · 주인 12/02 녹화) · v10.130 환경설정 차량 목록 = 관리자 이상만 (작업자 줄 없음 · 주인 12/02) · v10.129 대화: 꾹 누름 메뉴 = 가운데 카드 + 이모지 줄 (캡처 모양) · 나와의 대화·나에게 · 글 수정 (24시간) · 공지 (방 맨 위) · 서버 0.9.50 (주인 12/01) · v10.128 차량·배터리 사진 다 올림 화면 [처음으로] = 업무 탭 (주인 11/30) · v10.127 아이폰 QR 찍기 잘 되게 (화질 ↑ · 2배 확대 · 가운데 크게 · ZXing 같이 · 고장 기기 입고에 사진으로 읽기 · 주인 11/30) · v10.126 대화 반응 이모지 5가지 (꾹 누름 → 답장 위 · 말풍선 밑 칩 · 서버 0.9.49) · 아래 창 살짝 투명 (주인 11/30) · v10.125 수리 현황 그래프 왼쪽 눈금 (20·40·60 처럼 가로 점선 · 최고일 숫자는 그대로 · 주인 11/29) · v10.124 대화 '모든 방' → '삭제된방기록 (대화내용말소완료)' · 들어갈 때 비밀번호 (5자리 표시 · 서버 msgPin · 0.9.47) · 남의 방 목록 폰에 저장 안 함 (주인 11/26) · v10.123 기기 화면 고객요청 칸 (주소 복사 · 공동현관 비밀번호 · 희망 배송지 · 특이 사항 · 서버 0.9.46 getTaskInfo) · '작업 상세' → '고객요청' (주인 11/26) · v10.122 글꼴 IBM Plex Sans KR + 굵기 한 단계 낮춤·모서리 8px 정리 (인쇄 양식은 그대로 · 주인 11/26) · v10.121 수리 기록 '건 = 수리 기록(기기) 수 · 개 = 수리 항목 줄 수' 안내 글 뺌 (주인 11/21) · v10.120 내 작업 확인 날짜 칸 '●정산 안 함 있음' → '●작업 불량 n건' (서버 0.9.44 날짜 bad · 없으면 안 보임 · 주인 11/20) · v10.119 내 작업 확인: 보는 사람 시트 '연결된 작업자 · 관리자 이상만' 글 뺌 · 달말 예상 = 최근 3일 평균 (서버 0.9.42 · 주인 11/20) · v10.118 작업자(배터리) 역할 · 고장기기 신고 (rpRepPut) · 전산 DAILY 고장신고 전산 (rpRepList·rpRepApply·rpRepClose · 수거대상+고장 · 사유 배터리 교체중 고장 확인) · 서버 0.9.41 · 주인 11/20 · v10.117 미수거 절대 안 함 (SWING 검색 상태 버튼에서 [미수거] 뺌 · 기기이상 판정 수거대상이 어드민에 막히면 어드민 그대로 + 판정만 + 알림 · 서버 0.9.40 · 주인 11/20) · v10.116 고장수거 탭 [미수거] → [수거대상] (확인 창 '수거대상으로 바꾸기') · 기기이상 판정이 어드민에 막혀 미수거로 바뀌면 알림 (서버 0.9.39 · 배터리 교체로 수거된 기기 = 어드민 403 → 미수거 거쳐 수거대상 · 주인 11/20) · v10.115 대화 빨리 받기 (방을 보는 동안 서버가 새 글을 기다렸다 바로 줌 · 0.5초 안 · 상대가 읽음 '1' 도 바로 · 서버 0.9.38 wait · 주인 11/19) · 기기이상 수거해야함 판정 = 어드민 수거대상 + 사유 '기기이상으로 수거해야함' (예전 미수거 · 서버 0.9.38 · 확인 창 글자 · 주인 11/20) · v10.114 고장 기기 입고 (예전 QR 스캔 · 찍기·수기 입력 → [고장 기기 입고 완료] = 서버 rpInPut) · 전산 DAILY 기기입고 → 입고기기 매칭 (작업자가 넣은 QR 을 실물 QR 로 다시 확인 → 입고됨 · 안 되면 사유 · 서버 0.9.36 · 주인 11/18) · v10.113 내 작업 확인 = 관리자 이상 다른 작업자 포인트 보기 ([보는 사람] → 작업자 고르기 · 서버 0.9.35 swmPeer · 주인 11/17) · v10.112 사진 기록 묶음 지우기 (관리자 이상 · 차량 9장 · 배터리 2장 = 묶음째 · [지우기] → 확인 시트 → 서버 vpDel · 지운 묶음에 올리던 사진 = 줄에서 뺌 · 주인 11/17) · v10.111 배터리 사진 = 수량 넣기 (S9·W9 · I9 체크) → 2장 차례 (배터리 · 점퍼용 배터리) · 초광각 · 서버에 자동 올림 (차량 사진과 같은 줄) · '차량 사진 기록' → '사진 기록' (차량·배터리 탭 · SWING = 작업 정리 작업자 관리 앞) · 서버 0.9.33 · design/BAT-PHOTO.md (주인 11/17) · v10.110 차량·배터리 사진 = 찍을 때 찰칵 소리 + 진동 (아이폰 햅틱) · 초광각 렌즈 먼저 + [렌즈 바꾸기] 이 폰에 기억 (주인 11/17) · v10.109 차량 사진 월 백업 zip (차량 사진 기록 [월 백업] → 달 고르기 · 800장씩 나눈 zip 받기·모두 받기 · 관리자 이상 · 서버 vpZipPlan · /vpfile/zip · 주인 11/17) · v10.108 차량 사진 서버 저장 ('차량 사진' = 차량 고르기 → 9장 차례대로 · 2048 · 올리기 줄 IndexedDB · 관리자 이상 '차량 사진 기록' · 서버 0.9.31 vpUp·vpLog · design/VEH-PHOTO.md · 주인 11/17) · v10.107 근무배정표 그 날 칸: '휴무·미정' 한 줄 → '휴무' 줄 · '미정 (근무 안 정함)' 줄 따로 (주인 11/16) · v10.106 보안: 로그인 접속 코드 입력 = ● 가림 (password) · 환경설정에 내 접속 코드 안 보임 (주인 11/16) · 근무배정표 전체 관리 = 한 페이지 (달력 한눈에 · 향남·수원 × 주간·야간 칸 · 이름 → 주 업무지역 + 그 사람 달력에서 날짜 고침 · 고친 뒤 그 자리 그대로 · 서버 0.9.30 wsArea · 주인 11/16) · v10.105 품의서 = SWING 관리자 이상만 (작업자 = 잠긴 카드 · 서버 0.9.29 · 주인 11/16) · v10.104 근무배정표 일반 직원 = [전체 보기] 탭 (다른 사람 근무 · 읽기만 · 내 줄 = 보라 이름 · 서버 0.9.28 · 주인 11/15) · v10.103 근무배정표 카드 = 업무기능 줄 끝 ('근무' 섹션 없앰 · 주인 11/14) · v10.102 근무배정표 (추가기능 '근무' · 관리자 = 사람 넣기·칸 고치기·요청 허락 · 일반 = 이번 주 크게·달력·2일 전 수정 요청 · 서버 0.9.27 · design/SCHEDULE.md · 주인 11/13) · v10.101 고객 매칭 찾기: 같은 이름 고객이 여럿이면 고객마다 한 줄 → 눌러 그 고객 요청 펼침 · 진행 중 요청 없는 같은 이름 고객도 보여 줌 (서버 0.9.26 · 주인 11/13) · v10.100 PC 칩 줄(작업내역 분류 탭 등) 얇은 스크롤바 (주인 11/13) · v10.99 고객 매칭 찾기 = 이 기기 모델도 보냄 (서버 0.9.25 · 같은 모델 먼저 · 같은 이름 다른 고객 많아도 찾음 · 주인 11/11) · v10.98 알림 덮개: 삼성 인터넷으로 열리면 '기본 브라우저 = 크롬' 안내 · 알림 허용 바뀌면 바로 다시 봄 (주인 11/10) · v10.97 추가작업 '강제 배치' 탭 (S9·W9 강제 배치 ± · 작업현황 S9·W9 배치 칸에 더함 · 서버 0.9.24 · 주인 11/10) · v10.96 대화 사진 묶음 = 크게 보기에서 옆으로 넘김 (밀기 · ‹ › · 1/N · 주인 11/08) · v10.95 품의서 위 '마스터 · 부마스터 = 모두 보기' 글 없앰 (주인 11/08) · v10.94 대화 글 속 주소 = 누르면 새 인터넷 창 · 대화 탭 한 번만 그림 (같으면 안 다시 씀 · 모든 방도 저장본) (주인 11/08) ·   // v10.93 품의서 (ERP 카드 · 장바구니·확인 체크 · 마스터·부마스터 모두 보기 · 서버 0.9.23 · 주인 11/08) · v10.92 대화 카톡처럼 (새 메시지 버튼 · 쓰던 글 남김 · 길게 누르기 복사·답장·삭제 · 알림 = 저장본에 미리 · 사진 30장 묶음 · 작은 미리보기 · 서버 0.9.22 · 주인 11/07) · v10.91 대화방 폰 저장
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -1846,12 +1871,12 @@ function lsPrune(){ try{ var d8=todayISO(-8), d1=todayISO(-1), n1=todayISO(1);
   reportPrune(); }catch(e){} }   // v10.43 업무보고 초안 30일 정리도 (미리받기가 화면을 안 연 날에도 자동 기록 초안을 만들어서)
 /* v10.41 저장본 주인: 접속 코드 해시(원래 코드는 따로 안 남김). 다른 코드로 들어오면 사람마다 다른 저장본(홈·현황·작업내역·작업리스트·초안·알림 상태 등)을 지움
    — 공유 폰에서 앞사람 화면·초안이 보이지 않게. 기기 설정·사진·QR 기록은 둠 (v10.56 속도 기록은 없앰). adopt = 저장된 코드로 자동 접속 (주인 표시가 없던 예전 폰은 그대로 이어 씀) */
-var LS_USER_RE=/^swapc:(home|tags2|tagv:|sw_home:|sw_roster|report:|pushme|pushAt|stock_pv|wl:|swday:|sysAt|rosterAt|wdnote:|sw_qrmap|swix|sync:|stpend|hlock|rp_|msg_|msgr:|msgd:|msgnh:)/;   // v10.49 stpend = 결과를 못 본 상태 변경 (다른 코드면 앞사람 것 지움) · v10.51 hlock = 홈 현황 잠김 기억 · v10.52 rp_ = 수리 ERP (권한·품목·못 보낸 기록 — 다른 코드면 지움)
+var LS_USER_RE=/^swapc:(home|tags2|tagv:|sw_home:|sw_roster|report:|pushme|pushAt|stock_pv|wl:|swday:|sysAt|rosterAt|wdnote:|sw_qrmap|swix|sync:|stpend|hlock|rp_|msg_|msgr:|msgd:|msgnh:|nt:|ntc:|wx)/;   // v10.49 stpend = 결과를 못 본 상태 변경 (다른 코드면 앞사람 것 지움) · v10.51 hlock = 홈 현황 잠김 기억 · v10.52 rp_ = 수리 ERP (권한·품목·못 보낸 기록 — 다른 코드면 지움)
 function lsCodeHash(c){ var s=String(c||''), h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('000'+(h&0xffff).toString(16)).slice(-4); }   // 16비트만 (접속 코드 수천만 개 중 하나로 되돌려 찾을 수 없게 · 같은 폰에서 두 코드가 겹칠 확률 1/65536)
 function lsOwner(code,adopt){ if(!code) return; var o=lsCodeHash(code), cur=null; try{ cur=localStorage.getItem('swapc:_owner'); }catch(e){}
   if(cur===o){ if(KVDB&&KV._owner!==o){ KV._owner=o; kvPut('_owner',o); } return; }
   if(cur!==null||!adopt){ try{ Object.keys(localStorage).forEach(function(k){ if(LS_USER_RE.test(k)) localStorage.removeItem(k); }); }catch(e){} kvClear();   // IndexedDB 저장본은 전부 사람마다 다른 것
-    MSG_PIN=''; MSG_ALLV=false; wlCache={}; swDayMem={}; swDayRun={}; SWH_AT={}; BOOT_PRE=null; PUSHME=null; RP_ME=null; RP_ITEMS=null; RP_RECS={}; RP_OUT_MEM=null;   // v10.52 수리 ERP 메모리 값도 (폰 저장이 안 돼 메모리에 둔 보낼 목록까지)
+    MSG_PIN=''; MSG_ALLV=false; wlCache={}; swDayMem={}; swDayRun={}; SWH_AT={}; BOOT_PRE=null; PUSHME=null; RP_ME=null; NT_N={swap:null,swing:null}; WX=null; RP_ITEMS=null; RP_RECS={}; RP_OUT_MEM=null;   // v10.52 수리 ERP 메모리 값도 (폰 저장이 안 돼 메모리에 둔 보낼 목록까지)
     if(cur!==null){ worker=''; try{ localStorage.removeItem('swapWorker'); }catch(e){} } }   // 앞사람 이름으로 기록이 남지 않게 (이름이 정해진 코드는 applyAuth 가 다시 채움)
   try{ localStorage.setItem('swapc:_owner',o); }catch(e){} if(KVDB){ KV._owner=o; kvPut('_owner',o); } }
 try{ localStorage.removeItem('swapc:spd'); }catch(e){}   // v10.56 속도 기록 없앰 (주인 요청 7) → 이 폰에 남은 기록(최근 300개)을 켤 때 지워 자리 비움
@@ -1895,7 +1920,7 @@ function isOut(t){ return t['구분']==='출고'; }
 
 /* ================= 네비게이션 ================= */
 var stack=[]; var animating=false; var VIEWS={};
-var TAB_OF={home:'home',status:'home',extras:'extras',labels:'extras',stocksync:'extras',report:'extras',sw_work:'extras',sw_wd:'extras',sw_sum:'extras',sw_mblk:'extras',sw_mday:'extras',sw_workers:'extras',sw_qr:'extras',sw_rep:'extras',sw_cam:'extras',sw_gallery:'extras',pushadmin:'me',me:'me',codes:'me',perms:'me',perm_person:'me',vehicles:'me',eggs:'me',custdev:'search',stockmatch:'home',tag:'home',register:'home',scan:'home',search:'search',
+var TAB_OF={home:'home',status:'home',nt:'home',extras:'extras',labels:'extras',stocksync:'extras',report:'extras',sw_work:'extras',sw_wd:'extras',sw_sum:'extras',sw_mblk:'extras',sw_mday:'extras',sw_workers:'extras',sw_qr:'extras',sw_rep:'extras',sw_cam:'extras',sw_gallery:'extras',pushadmin:'me',me:'me',codes:'me',perms:'me',perm_person:'me',vehicles:'me',eggs:'me',custdev:'search',stockmatch:'home',tag:'home',register:'home',scan:'home',search:'search',
   rp_new:'',rp_mine:'',rp_rec:'',rp_stmt:'',rp_office:'extras',rp_stock:'extras',rp_clients:'extras',rp_items:'extras',sw_daily:'extras',sw_mine:'extras',sw_who:'extras',wlauto:'',wllist:'extras'};   // v10.52 수리 ERP 화면 · '' = 홈·추가기능 둘 다에서 열림 → 연 자리 탭을 따름 · v10.56 작업보고 알림 = 환경설정 탭 · 속도 기록 없앰 · 수리항목(rp_items) = 추가기능
 /* v10.61 작업자 화면 연결(sw_who) = 추가기능 · 작업리스트 관리(wlauto) = 연 자리 탭 (작업 리스트 ⋯ · 등록 작업리스트)
    v10.63 내 작업 확인(sw_mine) = 추가기능 (SWING 작업 정리 카드 · 홈 카드·환경설정 줄 없앰) · 작업 리스트(wllist) = 추가기능 (SWAP '작업 리스트' 줄) */
@@ -2080,8 +2105,8 @@ function bootPre(){ BOOT_PRE=null; try{
   if(BOOT_PRE) BOOT_PRE.p.catch(function(){}); }catch(e){ BOOT_PRE=null; } }
 function bootTake(k){ var b=BOOT_PRE; if(b&&b.k===k&&AUTH&&b.c===AUTH.code&&Date.now()-b.t<60000){ BOOT_PRE=null; return b.p; } return null; }   // 같은 코드로 보낸 것만 (자동 접속이 막히고 다른 사람이 들어오면 안 씀)
 function homeLoad(){ return run('homeTags',8).catch(function(e){ if(/허용되지 않은 요청/.test(e&&e.message||'')) return run('listTags',500); throw e; }); }   // 서버(Code.gs)가 아직 예전 버전이면 목록으로 셈
-VIEWS.home={ render:function(v){
-  v.onResume=function(){ if(resumeFresh(v)) return; VIEWS.home.render(v); };   // v10.41: 1분 안에 돌아왔고 그 사이 내가 바꾼 게 없으면 다시 안 받음
+VIEWS.home={ render:function(v){ ntCountLoad(); wxKick();   // v10.134 공지 안 읽은 수 · 날씨
+  v.onResume=function(){ ntCountLoad(); wxKick(); if(resumeFresh(v)) return; VIEWS.home.render(v); };   // v10.41: 1분 안에 돌아왔고 그 사이 내가 바꾼 게 없으면 다시 안 받음
   v.refresh=function(){ var t0=Date.now(); return homeLoad().then(function(d){ lsSet('home',d); v.state.at=t0; if(stack.indexOf(v)>=0) drawHome(v,d); }); };
   var cached=lsGet('home'); if(cached&&!cached.locked&&homeLockOf('swap')){ lsDelKey('swapc:home'); cached=null; }   // v10.51 홈 현황 권한 없음 → 예전 숫자 저장본은 그리지 않고 지움
   if(cached) drawHome(v,cached); else if(homeLockOf('swap')) drawHome(v,{locked:true,tags:[]});   // 받기 전에도 틀 + 자물쇠 (서버 답이 오면 그걸로)
@@ -2096,7 +2121,7 @@ function drawHome(v,d){ if(d&&!Array.isArray(d)&&d.locked){ drawHomeLock(v,d); r
   var tags=Array.isArray(d)?d:((d&&d.tags)||[]), c=Array.isArray(d)?homeCounts(d):((d&&d.counts)||homeCounts([])); tags.forEach(normStatus);
   var shipN=c.shipped||0, sum=c.by||{}, sysN=c.sys||0;
   var n=function(x,k){ return num(x||0,k); };
-  var h='<div class="hello"><div class="date">'+fmtToday()+'</div><h1><span class="hlogo">'+LOGO+'</span><span class="wkt">스윙과사람들 워크+</span></h1></div>';
+  var h=homeTop(LOGO);   // v10.134 날씨 + 인사 + 칸 (공지사항·업무기능)
   h+='<div class="card sum"><div class="lb">관리 중인 기기'+(sysN?' <span class="pill sys sm" style="margin-left:6px;vertical-align:middle" onclick="push(\'status\',{filter:\'전산미완료\'})">'+ic('warn')+'전산미완료 '+sysN+'</span>':'')+'</div><div class="big">'+n(c.inside,'all')+'<span>대</span></div>'+
     '<div class="stats">'+[['입고','입고'],['수리대기','수리대기'],['수리가능','수리가능'],['재고','재고'],['출고대기중',stName('출고대기중')],['출고준비완료',stName('출고준비완료')]].map(function(x){
       return '<button class="'+(x[0]==='출고준비완료'&&sum[x[0]]?'hot':'')+'" onclick="push(\'status\',{filter:\''+x[0]+'\'})"><span><i class="dot s-'+x[0]+'"></i>'+x[1]+'</span>'+n(sum[x[0]],x[0])+'</button>'; }).join('')+
@@ -2130,7 +2155,7 @@ function homeLockPurge(sv){ try{
 function drawHomeLock(v,d){ var first=!v._homeDrawn; if(first){ v._homeDrawn=true; reanim(v); }
   v.state.d=d;
   var n='<b>'+hph()+'</b>';
-  var h='<div class="hello"><div class="date">'+fmtToday()+'</div><h1><span class="hlogo">'+LOGO+'</span><span class="wkt">스윙과사람들 워크+</span></h1></div>';
+  var h=homeTop(LOGO);   // v10.134 날씨 + 인사 + 칸 (공지사항·업무기능)
   h+='<div class="card sum hlk"><div class="lb">관리 중인 기기</div><div class="hlkz" onclick="homeLockTap()"><div class="hbl" aria-hidden="true"><div class="big">'+n+'<span>대</span></div></div>'+hlockMark(true)+
     '<div class="hbl" aria-hidden="true"><div class="stats">'+[['입고','입고'],['수리대기','수리대기'],['수리가능','수리가능'],['재고','재고'],['출고대기중',stName('출고대기중')],['출고준비완료',stName('출고준비완료')]].map(function(x){
       return '<button tabindex="-1"><span><i class="dot s-'+x[0]+'"></i>'+x[1]+'</span>'+n+'</button>'; }).join('')+
@@ -2834,12 +2859,13 @@ function msgMsgMenu(id){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room'
   var media=m.kind==='img'||m.kind==='vid', txt=!media&&!m.del, mine=!!r.mine, it=[];
   var rxm=m, gb=v.el.querySelector('.mzmgrid [data-id="'+id+'"]'), g0=gb&&gb.parentNode.querySelector('[data-id]'); if(g0){ rxm=msgFind(v,Number(g0.getAttribute('data-id')))||m; }   /* 묶은 사진 = 반응은 첫 사진 */
   if(txt) it.push(['msgCopy('+id+')','복사']);
+  if(txt&&String(m.text||'').length>1) it.push(['msgSelAsk('+id+')','골라서 복사']);   /* v10.134 일부 글자만 (주인 12/03) */
   if(m.del&&m.orig!=null&&!media) it.push(['msgCopy('+id+')','원래 글 복사']);   /* 마스터 */
   if(mine&&!m.del) it.push(['msgReply('+id+')','답장']);
   if(media&&!m.del&&m.file&&!m.file.gone&&m.file.url) it.push(['closeSheet(function(){ msgMediaOpen('+id+'); })','크게 보기 · 저장']);
   if(txt&&!r.self) it.push(['msgToMe('+id+')','나에게']);
   if(mine&&txt) it.push(['msgNoticeSet('+id+')',r.notice&&r.notice.id===id?'공지 내리기':'공지']);
-  if(mine&&txt&&m.by===MSG.me&&Date.now()-m.at<MSG_EDIT_MS) it.push(['msgEditAsk('+id+')','수정']);
+  if(mine&&txt&&m.by===MSG.me&&Date.now()-m.at<MSG_EDIT_MS) it.push(['msgEditAsk('+id+')','수정']);   /* v10.134 주인 12/03: 하루 지나면 수정 줄 없음 그대로 */
   if(mine&&!m.del&&m.by===MSG.me&&Date.now()-m.at<MSG_DEL_MS) it.push(['msgDelAsk('+id+')','삭제']);
   var rx=mine&&!m.del&&!rxm.del; if(!it.length&&!rx) return;
   var h=(it.length?'<div class="mzpopc">'+it.map(function(x){ return '<button onclick="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>':'')+(rx?msgRxPick(rxm,'mzpope'):'');
@@ -2873,6 +2899,18 @@ function msgNoticeDraw(v){ var nb=v.el.querySelector('.mzmntc'), r=v.state.room;
   if(!n||off){ nb.hidden=true; nb.innerHTML=''; return; }
   nb.hidden=false; nb.innerHTML='<button class="t" onclick="msgJump('+Number(n.id)+')" aria-label="공지 글로 가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg><span>'+esc(String(n.text||'').replace(/\s+/g,' '))+'</span></button><button class="x" onclick="msgNoticeHide()" aria-label="공지 접기">×</button>'; }
 function msgNoticeHide(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room'||!v.state.room) return; var n=v.state.room.notice; if(!n) return; lsSet('msgnh:'+v.state.room.id,msgNoticeKey(n)); haptic(6); msgNoticeDraw(v); }
+/* v10.134 골라서 복사 = 글 전체를 고를 수 있는 칸에 띄움 → 길게 눌러 고르기 (폰 기본 복사 막대도 됨) → [복사] = 고른 글자만 · 안 골랐으면 알려 줌 */
+var MSG_SEL='';
+function msgSelTxt(){ var box=$('msel'); if(!box) return null; try{ var w=window.getSelection(); if(!w||!w.rangeCount) return null; var g=w.getRangeAt(0); if(g.collapsed) return null;   /* null = 안 고름 (버튼 누를 때 풀림) · '' = 칸 밖 */
+    if(!g.intersectsNode(box)) return ''; var b=document.createRange(), c=g.cloneRange(); b.selectNodeContents(box);
+    if(c.compareBoundaryPoints(Range.START_TO_START,b)<0) c.setStart(b.startContainer,b.startOffset); if(c.compareBoundaryPoints(Range.END_TO_END,b)>0) c.setEnd(b.endContainer,b.endOffset);   /* 2차 검토 고침: 칸 밖까지 고름 (모두 선택·손잡이) = 칸 안 글자만 */
+    return String(c.toString()); }catch(e){ return null; } }
+document.addEventListener('selectionchange',function(){ var t=msgSelTxt(); if(t!==null) MSG_SEL=t; });   /* 버튼을 누르는 순간 고른 것이 풀리는 폰 = 마지막 고른 글자 */
+function msgSelAsk(id){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room') return; var m=msgFind(v,id); if(!m||m.del) return; var t=String(m.text||''); if(!t) return;
+  closeSheet(function(){ MSG_SEL=''; openSheet('<div class="mzselw"><h3>골라서 복사</h3><p>복사할 글자를 길게 눌러 고른 뒤 [복사] 를 누르세요.</p><div class="mzsel" id="msel">'+esc(t)+'</div><div class="row" style="margin-top:12px"><button class="btn line sm" onclick="closeSheet()">닫기</button><button class="btn sm" onclick="msgSelGo()">복사</button></div></div>'); }); }
+function msgSelGo(){ if(!$('msel')) return; var t=msgSelTxt(); if(t===null) t=MSG_SEL;
+  if(!t){ toast('복사할 글자를 먼저 길게 눌러 골라 주세요'); return; } MSG_SEL=''; closeSheet(); var done=function(){ toast('고른 글자를 복사했어요'); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,function(){ fallbackCopy(t); done(); }); else { fallbackCopy(t); done(); } }
 function msgCopy(id){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room') return; var m=msgFind(v,id); if(!m) return; var t=m.del?String(m.orig||''):String(m.text||'');
   closeSheet(); var done=function(){ toast('복사했어요'); }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,function(){ fallbackCopy(t); done(); }); else { fallbackCopy(t); done(); } }
 /* v10.126 반응 이모지 (주인 11/30 · 서버 0.9.49 msgReact) — 체크·웃음·울음·화남·X · 한 사람 하나 · 같은 걸 다시 = 뗌 · 말풍선 밑 칩 (누르면 누가 했는지) */
@@ -3836,13 +3874,13 @@ function xCard(view,params,icon,name,pk,badge,lb,lk){ var ok=!lk&&can(pk);   // 
 function xSec(head,cards){ return cards?'<section class="xsec"><h2 class="xh">'+head+'</h2><div class="xbox"><div class="xrow">'+cards+'</div>'+XNAV+'</div></section>':''; }   // v10.56 PC: 줄 + 양쪽 끝 ‹ › (.xbox · 처음엔 숨김 → xNavRow)
 function xOne(view,params,icon,name,pk){ var ok=can(pk);   // 맨 아래 따로 가로 꽉 찬 한 줄 (업무보고 · 설명 글 없음)
   return '<button type="button" class="mitem xone'+(ok?'':' lock')+'" onclick="push(\''+view+'\','+params+')"><span class="mi">'+icon+'</span><span class="mt"><b>'+name+'</b></span><span class="ar">'+(ok?'›':LOCK_I)+'</span></button>'; }
-function xPage(v,secs,rpk){ v.el.innerHTML='<h1 class="sr">업무</h1>'+secs+xOne('report','{}',ICON_REPORT,'업무보고',rpk); xBind(v); }   // rpk = 업무보고 권한 (SWAP swap.report · SWING swing.report) · v10.57 주인 4: 맨 위 '추가기능' 제목·'SWING' 부제 없앰 (첫 섹션 제목이 그 자리 · CSS .view>.xsec:first-of-type) · 검증 고침: 화면 이름 = 안 보이는 h1 (스크린리더 · .sr)
+function xPage(v,secs,rpk){ v.el.innerHTML='<h1 class="sr">관리</h1>'+secs+xOne('report','{}',ICON_REPORT,'업무보고',rpk); xBind(v); }   // rpk = 업무보고 권한 (SWAP swap.report · SWING swing.report) · v10.57 주인 4: 맨 위 '추가기능' 제목·'SWING' 부제 없앰 (첫 섹션 제목이 그 자리 · CSS .view>.xsec:first-of-type) · 검증 고침: 화면 이름 = 안 보이는 h1 (스크린리더 · .sr)
 /* SWAP 추가기능 (v10.56 SWING 과 같은 부품 · 주인 '큰 제목 + 옆으로 미는 카드') → 맨 아래 [업무보고]
    v10.31: 내 작업 현황 → 업무보고 · v10.56 작업보고 알림(마스터) = 환경설정 (주인 요청 6) · 예전 줄(mItem)의 설명 글 ('A4에 인쇄할 무작위 코드 라벨' 같은 작은 글)은 없앰
    v10.63 주인 4·5 (10/18): 업무기능 [차량 사진 · 사진모음] → 재고 [QR 라벨 생성 · 재고 시트 반영] → 작업 리스트 [재고리스트 · 배송리스트] (관리자 이상 + SWAP 서버 · 아니면 줄째 없음) · 권한 키 그대로
      작업 리스트 두 카드 = 같은 화면 wllist (화면만 엶 · 바로 시작 안 함 · 누른 쪽 버튼 테두리) */
 VIEWS.extras={ render:function(v){ reanim(v);
-  xPage(v,xSec('업무기능',vpCard()+vpLogCard()+xCard('sw_gallery','{}',ic('image'),'사진모음','swap.gallery')+wsCard())+   // v10.103 근무배정표 = 업무기능 줄 끝 (주인 11/14 · 관리자 = 기다리는 요청 수 · wsBadgeLoad 가 숫자만 고침)
+  xPage(v,xSec('현장 운영',vpCard()+vpLogCard()+xCard('sw_gallery','{}',ic('image'),'사진모음','swap.gallery')+wsCard())+   // v10.103 근무배정표 = 업무기능 줄 끝 (주인 11/14 · 관리자 = 기다리는 요청 수 · wsBadgeLoad 가 숫자만 고침)
     
     xSec('재고',xCard('labels','{}',ic('qr'),'QR 라벨 생성','swap.labels')+xCard('stocksync','{}',ic('table'),'재고 시트 반영','swap.stocksync'))+
     (wlCanUse()?xSec('작업 리스트',xCard('wllist','{go:\'stock\'}',ic('list'),'재고리스트','')+xCard('wllist','{go:\'deliv\'}',ic('truck'),'배송리스트','')):''),'swap.report'); wsBadgeLoad(); }};
@@ -4257,12 +4295,12 @@ function swSearchPick(serial){ var v=stack[stack.length-1]; v.state.q=serial; va
 VIEWS.sw_extras={ render:function(v){ reanim(v);
   var c=function(view,params,svg,b){ return xCard(view,params,svg,b,viewPerm(view,view==='sw_cam'?{kind:/battery/.test(params)?'battery':'vehicle'}:{})); }, erp=rpExtrasRows(), sd=sdExtRows();
   xPage(v,   // v10.57 주인 4: 부제 'SWING' 없앰
-    xSec('업무기능',bpCard()+vpCard()+'<span id="swqrc" style="display:contents">'+swQrCard(c)+'</span>'+c('sw_gallery','{}',ic('image'),'사진모음')+wsCard())+   // v10.103 근무배정표 = 업무기능 줄 끝 · v10.111 배터리 사진 = bp_in (수량 → 2장) · 사진 기록 = 작업 정리로
+    xSec('현장 운영',bpCard()+vpCard()+'<span id="swqrc" style="display:contents">'+swQrCard(c)+'</span>'+c('sw_gallery','{}',ic('image'),'사진모음')+wsCard()+c('sw_mine','{}',ic('chart'),'내 작업 확인')+'<span id="rpmine" style="display:contents">'+rpMineCard()+'</span>')+   // v10.134 이름 업무기능 → 현장 운영 · 내 작업 확인·내 수리 내역 = 이 줄 끝 (주인 12/03)   // v10.103 근무배정표 = 업무기능 줄 끝 · v10.111 배터리 사진 = bp_in (수량 → 2장) · 사진 기록 = 작업 정리로
     '<div id="sdext">'+sd+'</div>'+   // v10.71 전산 DAILY = 작업 정리 위 (rpMe 를 받으면 rpExtSync 가 다시 그림)
-    xSec('작업 정리',c('sw_work','{}',ic('clip'),'작업내역')+c('sw_mine','{}',ic('chart'),'내 작업 확인')+(isMasterLike()?c('sw_sum','{}',ic('table'),'작업현황'):'')+vpLogCard()+(isAdminUp()?c('sw_workers','{}',ic('users'),'작업자 관리'):''))+   // v10.111 사진 기록 (관리자 이상) = 작업자 관리 바로 앞 (주인 11/17)   // 이름 '작업자 작업내역'·'작업 현황정리' → '작업내역'·'작업현황' (주인 요청 5) · v10.59 작업현황 카드 = 마스터·부마스터만 (다른 사람은 카드 없음 · 잠금 타일 아님) · v10.63 '내 작업 확인' = 모든 사람 (각자 자기 것만 · 잠금 없음)
+    xSec('작업 정리',c('sw_work','{}',ic('clip'),'작업내역')+(isMasterLike()?c('sw_sum','{}',ic('table'),'작업현황'):'')+vpLogCard()+(isAdminUp()?c('sw_workers','{}',ic('users'),'작업자 관리'):''))+   // v10.111 사진 기록 (관리자 이상) = 작업자 관리 바로 앞 (주인 11/17)   // 이름 '작업자 작업내역'·'작업 현황정리' → '작업내역'·'작업현황' (주인 요청 5) · v10.59 작업현황 카드 = 마스터·부마스터만 (다른 사람은 카드 없음 · 잠금 타일 아님) · v10.63 '내 작업 확인' = 모든 사람 (각자 자기 것만 · 잠금 없음)
     '<div id="rpext">'+erp+'</div>',   // v10.52 수리 ERP → v10.56 ERP 섹션 (내 수리 내역 · 수리현황 · 부품 재고 · 수리항목 · 거래처 관리 — 권한 있는 것만)
     viewPerm('report',{}));   // 맨 아래 따로 [업무보고] (xOne · 설명 글 없음 · 작업보고 알림 줄은 환경설정으로)
-  var ex=$('rpext'); if(ex) ex._rpx=erp; var se=$('sdext'); if(se) se._rpx=sd; var qc=$('swqrc'); if(qc) qc._rpx=swQrCard(); wsBadgeLoad();   // v10.118 #swqrc = 고장 기기 입고 ↔ 고장기기 신고 (rpMe bat)   // v10.56 검증 고침: 지금 그린 ERP 글 (rpExtSync 가 같으면 안 다시 그림)
+  var ex=$('rpext'); if(ex) ex._rpx=erp; var se=$('sdext'); if(se) se._rpx=sd; var qc=$('swqrc'); if(qc) qc._rpx=swQrCard(); var rm=$('rpmine'); if(rm) rm._rpx=rpMineCard(); wsBadgeLoad();   // v10.118 #swqrc = 고장 기기 입고 ↔ 고장기기 신고 (rpMe bat)   // v10.56 검증 고침: 지금 그린 ERP 글 (rpExtSync 가 같으면 안 다시 그림)
   rpMeLoad().catch(function(){}); }};
 
 /* ================= 작업내역 (SWING 홈 간단 보고 · 작업자 작업내역 · 작업자 세부 · 작업 현황정리) ================= */
@@ -4303,9 +4341,9 @@ function swCatLb(k){ return SW_SHORT[k]||((SW_CATS.filter(function(c){ return c[
 /* ---- 홈: 작업현황 보고 (v10.56 제목 · 예전 '작업내역 간단 보고') (어제 기본 · 오늘~7일 전 · 7일 그래프) ---- */
 VIEWS.sw_home={ render:function(v){ reanim(v); if(!v.state.date){ v.state.date=todayISO(-1); v.state.auto=true; }   // 어제 기준 (auto = 사용자가 날짜를 안 고름)
   v.refresh=function(){ if(swHomeRoll(v)) return Promise.resolve(); return swHomeLoad(v,true,true); };   // 당겨서 새로고침 = 오늘도 지금 바로 받음 (v10.32)
-  v.onResume=function(){ rpHomeKick(); if(swHomeRoll(v)) return; if(v.state.stale){ v.state.stale=false; swHomeLoad(v,true); } else swHomeDraw(v); };
+  v.onResume=function(){ rpHomeKick(); ntCountLoad(); wxKick(); if(swHomeRoll(v)) return; if(v.state.stale){ v.state.stale=false; swHomeLoad(v,true); } else swHomeDraw(v); };
   // v10.54 [수리기기 입력]·못 보낸 기록 줄 = 홈 내용 안 (최근 7일 카드 바로 밑 · 내용과 같이 스크롤 · rpHomeBtn) — 아래 고정 자리(#rpdock)는 수리 내역 입력·부품 재고만 (주인 2026-10-14)
-  swHomeLoad(v,false); rpHomeKick(); }};   // v10.52 수리 ERP: 내 권한(rpMe)·못 보낸 수리 기록 보내기 · v10.63 홈 내 포인트 카드 없앰 (swmMine 안 부름 · 추가기능 '내 작업 확인'으로)
+  swHomeLoad(v,false); rpHomeKick(); ntCountLoad(); wxKick(); }};   // v10.134 공지 안 읽은 수 · 날씨   // v10.52 수리 ERP: 내 권한(rpMe)·못 보낸 수리 기록 보내기 · v10.63 홈 내 포인트 카드 없앰 (swmMine 안 부름 · 추가기능 '내 작업 확인'으로)
 /* 앱을 켜 둔 채 자정이 지나면 "어제"를 새 어제로 (사용자가 다른 날짜를 골랐으면 그대로) */
 function swHomeRoll(v){ if(!v.state.auto||v.state.date===todayISO(-1)) return false; v.state.date=todayISO(-1); resetCount(v); swHomeLoad(v,false); return true; }
 document.addEventListener('visibilitychange',function(){ if(document.hidden) return; var v=stack[stack.length-1]; if(v&&v.name==='home'&&SERVER==='swing'&&stack.length===1) swHomeRoll(v); });
@@ -4313,7 +4351,7 @@ function swHomeDays(v){ var d=v.state.date, h='<div class="days">';
   for(var i=0;i<=7;i++){ var x=todayISO(-i); h+='<button class="'+(x===d?'on':'')+'" onclick="swHomeGo(\''+x+'\')">'+swDayLabel(x)+'</button>'; }
   return h+'</div>'; }
 function swHomeGo(date){ var v=stack[stack.length-1]; if(!v||v.name!=='home'||SERVER!=='swing'||v.state.date===date) return; haptic(6); v.state.date=date; v.state.auto=(date===todayISO(-1)); resetCount(v); swHomeLoad(v,false); }
-function swHomeHead(v){ return '<div class="hello"><div class="date">'+fmtToday()+'</div><h1><span class="hlogo">'+LOGO_SWING+'</span><span class="wkt">스윙과사람들 워크+</span></h1></div>'+swHomeTiles(); }   /* v10.86 날짜 칩·합계 카드 없앰 → [검색 | 수리기기 입력] 두 칸 (주인 11/06 · 작업자별 = 추가기능 › 작업내역) */   // v10.63 내 포인트 카드 없앰 (주인 10/18 6번 · SWING 추가기능 › 작업 정리 › 내 작업 확인) · v10.56 제목 '작업내역 간단 보고' → '작업현황 보고' (주인 요청 1)
+function swHomeHead(v){ return homeTop(LOGO_SWING); }   /* v10.134 날씨 + 인사 + 칸 (공지사항·업무기능·검색·수리기기 입력) */   /* v10.86 날짜 칩·합계 카드 없앰 → [검색 | 수리기기 입력] 두 칸 (주인 11/06 · 작업자별 = 추가기능 › 작업내역) */   // v10.63 내 포인트 카드 없앰 (주인 10/18 6번 · SWING 추가기능 › 작업 정리 › 내 작업 확인) · v10.56 제목 '작업내역 간단 보고' → '작업현황 보고' (주인 요청 1)
 /* 폰에 저장해 둔 마지막 결과를 먼저 그리고(바로 뜸), 뒤에서 서버 결과로 바꾼다 */
 var SWH_AT={};
 function swHomeLoad(v,quiet,fresh){ var date=v.state.date, tok=v.state.tok=(v.state.tok||0)+1, cached=lsGet('sw_home:'+date), steps=0, fails=0, later=0, t0=Date.now();   // fresh = 당겨서 새로고침 (그냥 열면 오늘도 15분 자동 수집 기록으로 바로 · v10.32)
@@ -4338,7 +4376,7 @@ function swHomeLoad(v,quiet,fresh){ var date=v.state.date, tok=v.state.tok=(v.st
   return step(); }
 function swHomeDraw(v,quiet){ if(!quiet) reanim(v); var res=v.state.res; if(!res){ return; } var d=v.state.date, admin=!!(AUTH&&AUTH.admin), h=swHomeHead(v);
   if(res.locked){ v.el.innerHTML=h+rpHomeBtn(); homeLockPurge('swing'); return; }   /* v10.133 홈 현황 권한 없음 = 최근 7일 카드 아예 없음 (예전 흐린 틀+자물쇠 · 주인 12/03) */   // v10.51 서버가 숫자를 안 보냄 (홈 현황 권한 없음) · v10.54 [수리기기 입력] = 최근 7일 카드 밑
-  if(res.noWorkers){ v.el.innerHTML=h+'<div class="card"><div class="empty">아직 등록된 작업자가 없어요.<br>'+(admin?'업무 → 작업자 관리에서 컬렉터 아이디를 넣어 주세요.':'관리자에게 작업자 등록을 요청해 주세요.')+'</div>'+
+  if(res.noWorkers){ v.el.innerHTML=h+'<div class="card"><div class="empty">아직 등록된 작업자가 없어요.<br>'+(admin?'관리 → 작업자 관리에서 컬렉터 아이디를 넣어 주세요.':'관리자에게 작업자 등록을 요청해 주세요.')+'</div>'+
     (admin?'<button class="btn" onclick="push(\'sw_workers\',{})">작업자 관리</button>':'')+'</div>'+rpHomeBtn(); return; }
   if(res.ldn) h+='<div class="muted" style="margin:-6px 4px 12px;font-size:12.5px">'+ic('clock')+'새로 추가한 작업자 '+res.ldn+'명은 서버가 기록을 받는 중이에요</div>';   // v10.86 합계 카드 없앰 (안내 줄만)
   h+=swWeekCard(res.week||[])+rpHomeBtn();   // v10.54 [수리기기 입력] (수리 기록 권한) = 최근 7일 카드 바로 밑 (내용과 같이 스크롤)
@@ -5090,13 +5128,13 @@ function rpMeChanged(){ rpHomeSync(); rpExtSync(); }   // v10.56 PC: 다시 그�
 /* v10.56 검증 고침: 추가기능 ERP 줄(#rpext) 다시 그리기 — 글이 지난번과 같으면 안 그림 (못 보낸 기록을 3·6·12…60초마다 다시 보낼 때 · rpMe 를 다시 받을 때 = 배지·권한 그대로)
    바뀌면 줄 스크롤 자리를 읽어 두고 다시 그린 뒤 되돌림 (옆으로 밀어 둔 자리가 처음으로 튀던 것 · v10.55 세로 줄엔 없던 일) · 마우스로 끄는 중이면 새 줄로 이어 감 → ‹ › 다시 셈
    지난 글 = 그 자리 ex._rpx (화면을 그릴 때 sw_extras 가 넣음) */
-function rpExtSync(){ xExtSync('rpext',rpExtrasRows()); xExtSync('sdext',sdExtRows()); xExtSync('swqrc',swQrCard()); }   // v10.71 전산 DAILY 섹션(#sdext)도 같은 방식 · v10.118 고장 기기 입고 ↔ 고장기기 신고 카드 (#swqrc)
+function rpExtSync(){ xExtSync('rpext',rpExtrasRows()); xExtSync('sdext',sdExtRows()); xExtSync('swqrc',swQrCard()); xExtSync('rpmine',rpMineCard()); }   // v10.134 #rpmine = 현장 운영 줄의 내 수리 내역   // v10.71 전산 DAILY 섹션(#sdext)도 같은 방식 · v10.118 고장 기기 입고 ↔ 고장기기 신고 카드 (#swqrc)
 /* v10.118 업무기능 셋째 카드: 작업자(배터리) = 고장기기 신고 (sw_rep) · 다른 사람 = 고장 기기 입고 (sw_qr) · 권한 = 같은 'swing.sw_qr' */
 function swQrCard(c){ c=c||function(view,params,svg,b){ return xCard(view,params,svg,b,viewPerm(view,{})); }; return rpBat()?c('sw_rep','{}',ic('scan'),'고장기기 신고'):c('sw_qr','{}',ic('scan'),'고장 기기 입고'); }
 function xExtSync(id,h){ var ex=$(id); if(!ex||ex._rpx===h) return;
   var q=function(){ return ex.querySelector?ex.querySelector('.xrow'):null; }, r0=q(), x=r0?r0.scrollLeft:0, dr=!!(XD&&r0&&XD.row===r0);
   var pr=ex.parentNode&&ex.parentNode._fx; if(pr) xFxEnd(pr);   /* v10.131 줄 안 묶음 (#swqrc) 이 바뀜 = 옛 카드 움직임 지움 (다음 움직임에 새 카드로) */
-  ex.innerHTML=h; ex._rpx=h;
+  ex.innerHTML=h; ex._rpx=h; var pw=ex.parentNode; if(pw&&pw.classList&&pw.classList.contains('xrow')) xNavRow(pw);   /* 2차 검토 고침: 줄 안 묶음 (#rpmine 카드가 생김·없어짐) = 그 줄 넘침 다시 셈 */
   var r=q(); if(r0&&r!==r0) xFxSwap(r0,r);   // v10.57 옛 줄 슬라임 움직임 지움 (rAF·transform 안 남음) · 손가락·당김은 새 줄로
   if(r&&r!==r0){ if(dr){ XD.row=r; if(XD.on) r.classList.add('xdrag'); } if(x) r.scrollLeft=x; }   // 끄는 중 = snap 꺼진 채로 그 자리
   xNavSync(ex); }
@@ -5111,10 +5149,99 @@ function rpHomeInner(){ var o=rpOut(); if(!o.length) return '';   /* v10.86 [수
 function rpHomeSync(){ var e=$('rphome'); if(e) e.innerHTML=rpHomeInner(); var t=$('swtiles'); if(t) t.innerHTML=swHomeTilesInner(); }   /* v10.86 권한이 바뀌면 오른쪽 칸도 */
 /* v10.86 SWING 홈 두 칸 (주인 11/06 "왼쪽에는 검색 오른쪽에는 수리기기 입력 · 반 나눈 것처럼 네모난 박스") — 예전 합계 카드 자리 */
 function swHomeTiles(){ return '<div class="swtiles" id="swtiles">'+swHomeTilesInner()+'</div>'; }
-function swHomeTilesInner(){ var rc=rpCan('repair');
-  return '<button class="swtile" onclick="push(\'search\',{})"><span class="swti"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><b>검색</b></button>'+
+function swHomeTilesInner(){ var sw=SERVER==='swing', rc=sw&&rpCan('repair');   /* v10.134 차례 = 공지사항 · 업무기능 · 검색 · 수리기기 입력 (SWAP = 공지사항 · 업무기능 · 검색은 아래 검색 칸) · 주인 12/03 */
+  return ntTile()+'<button class="swtile" onclick="goTab(\'extras\')"><span class="swti">'+WK_I+'</span><b>현장 운영</b></button>'+(!sw?'':'<button class="swtile" onclick="push(\'search\',{})"><span class="swti"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><b>검색</b></button>')+
     (rc?'<button class="swtile" onclick="rpStart()"><span class="swti">'+RP_I.qr+'</span><b>수리기기 입력</b></button>'
-      :''); }   /* v10.133 권한 없음 = 잠긴 칸 대신 아예 없음 (검색 한 칸 = 줄 전체 · 주인 12/03) */   // v10.54 홈 뷰 안 그 자리만 다시 (못 보낸 기록·권한이 바뀔 때 · 홈이 밑에 깔려 있어도 · 아래 고정 자리 버튼은 안 건드림)
+      :''); }
+/* ================= v10.134 메인화면 공지사항 · 날씨 (주인 12/03 · 서버 0.9.51 ntList·ntCount·ntRead·ntPut·ntEdit·ntDel·wxNow) =================
+   공지 = 서버마다 (SWAP 공지 · SWING 공지) · 쓰기·고치기·지우기 = 관리자 이상 · 새 공지 = 그 서버 사람들 폰 알림 (./?go=nt&sv=…)
+   홈 첫 칸 [공지사항] 오른쪽 위 = 안 읽은 공지 수 (남이 쓴 것 · 목록을 열면 읽음) · 폰 저장 'ntc:<sv>' (바로 보임) · 'nt:<sv>' (목록)
+   날씨 = 폰 위치 (1시간 · 못 받으면 향남 · 6시간 뒤 다시) → 서버 wxNow (기상청 · 10분) → 비·눈·비눈이면 홈 위쪽 애니메이션 + 날짜 옆 칩 ('wx' · 10분 · 3시간 지난 저장본은 안 씀) */
+var NT_N={swap:null,swing:null}, NT_CX={r:null,k:''};
+var NT_I='<svg viewBox="0 0 24 24"><path d="M4 10.2v3.6a1 1 0 0 0 1 1h2.2l5.6 3.8V5.4L7.2 9.2H5a1 1 0 0 0-1 1z"/><path d="M16.2 9a4 4 0 0 1 0 6M18.8 6.6a7.4 7.4 0 0 1 0 10.8"/></svg>';
+var WK_I='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.6"/></svg>';
+IC.wrain='<path d="M7 15.5a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 6.97"/><path d="M9 17l-1 2.5M13 16l-1 2.5M17 17l-1 2.5"/>';
+IC.wsnow='<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.6 4.6 12 6.4l2.4-1.8M9.6 19.4 12 17.6l2.4 1.8"/>';
+function homeTop(logo){ return wxLayer()+'<div class="hello"><div class="date">'+fmtToday()+wxChip()+'</div><h1><span class="hlogo">'+logo+'</span><span class="wkt">스윙과사람들 워크+</span></h1></div>'+swHomeTiles(); }
+function ntSv(){ return SERVER==='swing'?'swing':'swap'; }
+function ntN(){ var sv=ntSv(); if(NT_N[sv]==null) NT_N[sv]=Math.max(0,Number(lsGet('ntc:'+sv))||0); return NT_N[sv]; }
+function ntTile(){ var n=ntN(); return '<button class="swtile" onclick="push(\'nt\',{})"'+(n?' aria-label="공지사항 · 안 읽은 공지 '+n+'개"':'')+'><span class="swti">'+NT_I+'</span><b>공지사항</b>'+(n?'<span class="xbdg" aria-hidden="true">'+(n>99?'99+':n)+'</span>':'')+'</button>'; }
+function ntSetN(sv,n){ n=Math.max(0,Number(n)||0); var was=NT_N[sv]; NT_N[sv]=n; lsSet('ntc:'+sv,n); if(sv===ntSv()&&was!==n){ var t=$('swtiles'); if(t) t.innerHTML=swHomeTilesInner(); } }
+function ntCountLoad(){ if(!AUTH||!appStarted) return; var sv=ntSv(); if(!canServer(sv)) return;
+  rpRun('ntCount',[{sv:sv}]).then(function(r){ if(r&&r.sv===sv) ntSetN(sv,r.unread); }).catch(function(){}); }
+function ntAdmin(){ return isAdminUp()&&canServer(ntSv()); }
+function ntWhen(ms){ var d=new Date(Number(ms)||0), p=function(x){ return ('0'+x).slice(-2); }; return (d.getFullYear()===new Date().getFullYear()?'':d.getFullYear()+'. ')+(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+function ntBody(t){ return esc(t).replace(/https?:\/\/[^\s<"]+/g,function(u){ return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'; }); }
+VIEWS.nt={ render:function(v){ reanim(v); var s=v.state; s.sv=ntSv();
+  v.refresh=function(){ return ntLoad(v); };
+  if(!s.d){ var c=lsGet('nt:'+s.sv); if(c&&Array.isArray(c.items)) s.d=c; }
+  ntDraw(v); ntLoad(v); }};
+function ntLoad(v){ var s=v.state, sv=s.sv; s.err='';
+  return rpRun('ntList',[{sv:sv}]).then(function(r){ if(stack.indexOf(v)<0||!r||r.sv!==sv||!Array.isArray(r.items)) return;
+    if(s.seen==null) s.seen=Number(r.readId)||0;   // 이번에 열기 전까지 읽은 번호 (그보다 큰 = '새')
+    s.d=r; lsSet('nt:'+sv,r); ntSetN(sv,r.unread); ntDraw(v);
+    var top=r.items.length?r.items[0].id:0; if(top>(Number(r.readId)||0)) rpWrite('ntRead',[{sv:sv,id:top}]).then(function(x){ if(x&&x.sv===sv) ntSetN(sv,x.unread); }).catch(function(){}); })
+  .catch(function(e){ if(stack.indexOf(v)<0) return; s.err=(e&&e.message)||'불러오지 못했어요'; if(s.d) toast('새로고침 실패: '+s.err); else ntDraw(v); }); }
+function ntDraw(v){ var s=v.state, d=s.d, ad=ntAdmin(), h=title('공지사항',s.sv==='swing'?'SWING':'SWAP');
+  if(ad) h+='<button class="btn ntw" onclick="ntWrite(0)">공지 쓰기</button>';
+  if(!d) h+=s.err?errBox(s.err)+'<button class="btn line" onclick="ntLoad(stack[stack.length-1])">다시 시도</button>':spin('공지사항을 불러오는 중');
+  else if(!d.items.length) h+='<div class="card"><div class="empty">아직 공지사항이 없어요.</div></div>';
+  else d.items.forEach(function(x){ var nw=s.seen!=null&&x.id>s.seen;
+    h+='<div class="card ntc"><div class="nth"><b class="ntt">'+(nw?'<span class="ntnew">새</span>':'')+esc(x.title)+'</b>'+(ad?'<button class="ntm" aria-label="공지 고치기·지우기" onclick="ntMenu('+Number(x.id)+')">⋯</button>':'')+'</div>'+
+      '<div class="ntmeta">'+esc(x.name)+' · '+ntWhen(x.at)+(x.ed?' · 수정됨':'')+'</div>'+(x.body?'<div class="ntb">'+ntBody(x.body)+'</div>':'')+'</div>'; });
+  v.el.innerHTML=h; }
+function ntItem(id){ var v=rpTop('nt'), l=v&&v.state.d&&v.state.d.items||[]; for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+function ntWrite(id){ if(!ntAdmin()){ lockToast(); return; } var x=id?ntItem(id):null; if(id&&!x) return;
+  openSheet('<h3>'+(x?'공지 고치기':'공지 쓰기')+'</h3><input class="input" id="ntti" maxlength="60" placeholder="제목" aria-label="제목" value="'+(x?esc(x.title):'')+'">'+
+    '<textarea class="input ntta" id="ntbo" maxlength="3000" placeholder="내용" aria-label="내용">'+(x?esc(x.body):'')+'</textarea>'+
+    '<button class="btn" id="ntgo" data-id="'+(x?x.id:0)+'" onclick="ntSave()">'+(x?'고치기':'올리기 · 알림 보냄')+'</button><button class="btn line" onclick="closeSheet()">닫기</button>');
+  if(!x) setTimeout(function(){ var i=$('ntti'); if(i) i.focus(); },300); }
+function ntSave(){ var b=$('ntgo'), ti=$('ntti'), bo=$('ntbo'); if(!b||b.disabled||!ti||!bo) return; var id=Number(b.getAttribute('data-id'))||0, t=String(ti.value||'').trim(), body=String(bo.value||''), sv=ntSv();
+  if(!t){ toast('제목을 적어 주세요'); ti.focus(); return; }
+  var lb=b.textContent, mine=function(){ return sheetOpen&&$('ntgo')===b; }; b.disabled=true; b.textContent=id?'고치는 중…':'올리는 중…';
+  var key=sv+'|'+id+'|'+t+'|'+body; if(!NT_CX.r||NT_CX.k!==key){ NT_CX.r=runCx(); NT_CX.k=key; }   // 검토 고침: 답을 못 받고 다시 누름 = 같은 rid (공지·알림 두 번 안 감)
+  rpWrite(id?'ntEdit':'ntPut',[id?{sv:sv,id:id,title:t,body:body}:{sv:sv,title:t,body:body}],NT_CX.r).then(function(){ NT_CX.r=null; if(mine()) closeSheet(); toast(id?'공지를 고쳤어요':'공지를 올렸어요'); var v=rpTop('nt'); if(v&&v.state.sv===sv) ntLoad(v); })
+  .catch(function(e){ if(!rpSoft(e)) NT_CX.r=null; if(mine()){ b.disabled=false; b.textContent=lb; } toast(e.message); }); }
+function ntMenu(id){ if(!ntAdmin()) return; openSheet('<h3>공지</h3><button class="btn line" onclick="ntWrite('+Number(id)+')">고치기</button><button class="btn danger" onclick="ntDelAsk('+Number(id)+')">지우기</button><button class="btn line" onclick="closeSheet()">닫기</button>'); }
+function ntDelAsk(id){ openSheet('<h3>이 공지를 지울까요?</h3><p class="muted">모든 사람의 공지사항에서 사라져요.</p><button class="btn danger" id="ntdel" onclick="ntDelGo('+Number(id)+')">지우기</button><button class="btn line" onclick="closeSheet()">닫기</button>'); }
+function ntDelGo(id){ var b=$('ntdel'); if(!b||b.disabled) return; b.disabled=true; var sv=ntSv();
+  rpWrite('ntDel',[{sv:sv,id:id}]).then(function(){ if(sheetOpen&&$('ntdel')===b) closeSheet(); toast('공지를 지웠어요'); var v=rpTop('nt'); if(v&&v.state.sv===sv) ntLoad(v); else ntCountLoad(); })
+  .catch(function(e){ if($('ntdel')===b) b.disabled=false; toast(e.message); }); }
+/* 알림을 눌러 엶 (./?go=nt&sv=… · sw.js 메시지) → 그 서버로 (권한 있으면) → 홈 → 공지사항 */
+function ntGo(sv){ if(!AUTH||!appStarted) return;
+  if(sheetOpen){ closeSheet(function(){ ntGo(sv); }); return; }   /* 2차 검토 고침: 시트가 열리면 leaveAsk 가 안 물음 → 닫고 다시 (입력 중이면 물어봄) */
+  if(leaveAsk(function(){ ntGo(sv); })) return;
+  if((sv==='swap'||sv==='swing')&&sv!==SERVER){ if(!canServer(sv)){ toast('이 코드는 '+sv.toUpperCase()+' 서버 권한이 없어요'); return; } setServer(sv); tabTo('home'); if(hDepth>0) hBack(hDepth); setTimeout(function(){ ntGo(sv); },500); return; }   // 검토 고침: goTab('home') 은 이미 홈이면 안 그려서 다른 서버 홈이 남음 → pushGoReport 처럼 새로 그림
+  var top=stack[stack.length-1]; if(top&&top.name==='nt'){ ntLoad(top); return; }
+  if(!(stack.length===1&&stack[0].name==='home')) goTab('home');
+  var go=function(n){ if(animating||sheetOpen){ if(n<15) setTimeout(function(){ go(n+1); },200); return; } push('nt',{}); };
+  setTimeout(function(){ go(0); },350); }
+/* ---- 날씨 ---- */
+var WX=null, WX_LD=false, WX_FB={lat:37.13,lon:126.92}, WX_DROPS={};   // WX_FB = 향남 (위치를 못 받으면)
+function wxCur(){ if(!WX){ var c=lsGet('wx'); if(c&&typeof c==='object'&&!Array.isArray(c)) WX=c; } return WX; }
+function wxOn(){ var w=wxCur(); return !!(w&&(w.kind==='rain'||w.kind==='snow'||w.kind==='sleet')&&Date.now()-(Number(w.got)||0)<3*3600000); }
+function wxKick(){ if(!AUTH||!appStarted||WX_LD) return; var w=wxCur(); if(w&&Date.now()-(Number(w.got)||0)<600000) return;
+  WX_LD=true; wxPos(function(p){ rpRun('wxNow',[{lat:p.lat,lon:p.lon}]).then(function(r){ WX_LD=false; if(!r||typeof r!=='object') return;
+    WX={kind:String(r.kind||''),t:(r.t==null||!isFinite(Number(r.t)))?null:Number(r.t),got:Date.now()}; lsSet('wx',WX); wxPaint(); }).catch(function(){ WX_LD=false; }); }); }
+function wxPos(cb){ var p=lsGet('wxp'); if(p&&isFinite(Number(p.lat))&&Date.now()-(Number(p.at)||0)<(p.fb?6:1)*3600000){ cb(p); return; }   // 위치 = 1시간 · 못 받았으면 6시간 뒤 다시 물음
+  var done=false, fb=function(){ return {lat:WX_FB.lat,lon:WX_FB.lon,at:Date.now(),fb:true}; }, give=function(o){ if(done) return; done=true; cb(o); };
+  try{ if(!navigator.geolocation) throw 0;
+    navigator.geolocation.getCurrentPosition(function(g){ var o={lat:Math.round(g.coords.latitude*100)/100,lon:Math.round(g.coords.longitude*100)/100,at:Date.now()}; lsSet('wxp',o); give(o); },
+      function(){ var o=fb(); lsSet('wxp',o); give(o); },{enableHighAccuracy:false,timeout:15000,maximumAge:1800000});
+  }catch(e){ var o=fb(); lsSet('wxp',o); give(o); return; }
+  setTimeout(function(){ give(fb()); },20000); }   // 허용 창을 오래 둠 = 이번엔 향남 (저장 안 함 · 허용하면 다음부터 폰 위치)
+function wxMake(k){ var h='', seed=7, i, rnd=function(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; };
+  var nr=k==='snow'?0:(k==='sleet'?26:46), ns=k==='rain'?0:(k==='sleet'?16:34);
+  for(i=0;i<nr;i++) h+='<i class="wrd" style="left:'+(rnd()*115-5).toFixed(1)+'%;animation-duration:'+(0.55+rnd()*0.45).toFixed(2)+'s;animation-delay:-'+(rnd()*1.2).toFixed(2)+'s;opacity:'+(0.45+rnd()*0.5).toFixed(2)+'"></i>';
+  for(i=0;i<ns;i++){ var z=(3+rnd()*4).toFixed(1); h+='<i class="wsf" style="left:'+(rnd()*104-2).toFixed(1)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(6+rnd()*6).toFixed(2)+'s;animation-delay:-'+(rnd()*12).toFixed(2)+'s;opacity:'+(0.6+rnd()*0.4).toFixed(2)+'"></i>'; }
+  return h; }
+function wxLayer(){ if(!wxOn()) return ''; var k=WX.kind; if(!WX_DROPS[k]) WX_DROPS[k]=wxMake(k); return '<div class="wxfx" data-k="'+k+'" aria-hidden="true">'+WX_DROPS[k]+'</div>'; }
+function wxChip(){ if(!wxOn()) return ''; var k=WX.kind, t=WX.t; return '<span class="wxchip">'+ic(k==='rain'?'wrain':'wsnow')+(k==='rain'?'비':(k==='snow'?'눈':'비·눈'))+(t!=null&&isFinite(t)?' '+Math.round(t)+'°':'')+'</span>'; }
+function wxPaint(){ stack.forEach(function(v){ if(!v||v.name!=='home'||!v.el||!v.el.querySelector) return; var on=wxOn(), k=on?WX.kind:'', l=v.el.querySelector('.wxfx'), c=v.el.querySelector('.wxchip'), d=v.el.querySelector('.hello .date');
+  if(l&&l.getAttribute('data-k')!==k){ l.parentNode.removeChild(l); l=null; } if(!l&&on) v.el.insertAdjacentHTML('afterbegin',wxLayer());
+  if(c) c.parentNode.removeChild(c); if(on&&d) d.insertAdjacentHTML('beforeend',wxChip()); }); }
+document.addEventListener('visibilitychange',function(){ if(document.hidden||!AUTH||!appStarted) return; var v=stack[0]; if(v&&v.name==='home'){ wxKick(); ntCountLoad(); } });
+/* ================= v10.134 공지사항 · 날씨 끝 ================= */   /* v10.133 권한 없음 = 잠긴 칸 대신 아예 없음 (검색 한 칸 = 줄 전체 · 주인 12/03) */   // v10.54 홈 뷰 안 그 자리만 다시 (못 보낸 기록·권한이 바뀔 때 · 홈이 밑에 깔려 있어도 · 아래 고정 자리 버튼은 안 건드림)
 /* ---- v10.53 아래 고정 자리 #rpdock (뷰 밖 · #stage 안 · 탭바 바로 위) ----
    예전(v10.52): 버튼이 뷰(스크롤 상자 · 아래 여백 92px · will-change:transform) 안 position:sticky → 탭바보다 ~100px 위에 뜨고, 내용이 짧으면 내용 밑에 붙어 스크롤 따라 움직임
                  (뷰 안에선 position:fixed 도 안 됨 — will-change:transform 이 기준을 뷰로 바꿈)
@@ -5164,10 +5291,10 @@ try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(rpDockFi
 function rpStart(){ if(!rpCan('repair')){ lockToast(); return; } haptic(8); push('scan',{rp:1}); }
 /* 추가기능 (SWING) ERP 섹션 — 권한 있는 것만 · 하나도 없으면 '' (섹션째 없음) · v10.56 줄 → 카드 (xCard · 설명 글 없음 · 주인 요청 4·5)
    내 수리 내역 (수리 기록 · 권한이 꺼져도 못 보낸 기록이 있으면 = 오른쪽 위 숫자 · 보고·버릴 수 있게) · 수리현황 (← '수리 전산' · 전산 권한) · 부품 재고 · 수리항목 (관리자·마스터 · 주인 요청 2) · 거래처 관리 (마스터만 · 주인 요청 3) */
+/* v10.134 내 수리 내역 = 현장 운영 줄 (#rpmine) · 수리 권한 또는 못 보낸 기록이 있을 때 · 오른쪽 위 = 못 보낸 수 */
+function rpMineCard(){ var no=rpOut().length; return rpCan('repair')||no?xCard('rp_mine','{}',RP_I.list,'내 수리 내역','',no||0,no?'못 보낸 수리 기록 '+no+'건':''):''; }
 function rpExtrasRows(){ var r=function(view,svg,b,n){ return xCard(view,'{}',svg,b,'',n||0,n?'못 보낸 수리 기록 '+n+'건':''); };
-  var on=rpCan('repair'), no=rpOut().length;
-  var h=(on||no?r('rp_mine',RP_I.list,'내 수리 내역',no):'')+
-    (rpCan('office')?r('rp_office',RP_I.chart,'수리현황'):'')+
+  var h=(rpCan('office')?r('rp_office',RP_I.chart,'수리현황'):'')+
     (rpCan('stock')?r('rp_stock',RP_I.box,'부품 재고'):'')+
     (rpCan('admin')?r('rp_items',ic('wrench'),'수리항목'):'')+
     (rpCan('master')?r('rp_clients',RP_I.bld,'거래처 관리'):'')+
@@ -7149,7 +7276,7 @@ var SW_ROLE_KO={worker:'작업자',admin:'관리자',submaster:'부마스터',ma
 function swmWhoCard(v,r,cn){ if(!isMasterLike()||!cn.money||r.shadow) return ''; var w=v.state.who; if(!w||w.no) return '';
   if(w.err) return '<div class="card"><h3>작업자 화면 (내 작업 확인)</h3><p class="msub m">'+esc(w.err)+'</p><button class="btn line" onclick="swmWhoReload()">다시 시도</button></div>';
   var x=w.r||{}, cs=x.codes||[], wn=x.warn||{}, ln=cs.filter(function(c){ return (c.links||[]).length; }).length;
-  return '<div class="card mwho"><div class="prow" onclick="rowSwTap(event)"><div class="pl"><b>작업자 화면 (내 작업 확인)</b><span>연결된 사람이 SWING 업무 › 내 작업 확인에서 자기 것만 봐요</span></div>'+
+  return '<div class="card mwho"><div class="prow" onclick="rowSwTap(event)"><div class="pl"><b>작업자 화면 (내 작업 확인)</b><span>연결된 사람이 SWING 관리 › 현장 운영 › 내 작업 확인에서 자기 것만 봐요</span></div>'+
     '<button type="button" class="sw'+(x.on?' on':'')+'" aria-label="작업자 화면 켜기" aria-pressed="'+(!!x.on)+'" onclick="swmWhoOn()"'+(w.busy?' disabled':'')+'></button></div>'+
     '<p class="msub">연결 '+ln+'명 · 연결 없음 '+Number(wn.none||0)+'명'+((wn.dup||[]).length?' · 같은 이름 경고 '+wn.dup.length:'')+'</p>'+
     '<button class="btn line" onclick="push(\'sw_who\',{})">연결 관리 ›</button></div>'; }
@@ -7423,7 +7550,7 @@ function wlDraw(v){ var s=v.state, r=s.info, h=title(WL_T,'작업예정일 · �
   if(s.err) h+=nbar('새로고침 실패 · '+esc(s.err.message),true);
   if(r.bridge&&r.bridge.ok===false) h+=nbar('<b>구글 다리를 먼저 올려 주세요 (v10.61)</b> — 시트에 붙이기가 안 돼요',true);
   if(r.branch&&r.branch.found===false) h+=nbar('어드민에서 경기남부점을 못 찾았어요 — 메인에게 알려 주세요',true);
-  h+=tipBox('wl_how','시트(SWAP작업리스트)는 그대로 원본 · 맨 아래에 붙이고 같은 고객요청ID 는 맨 아래 줄만 남겨요','스킬이 하던 그대로예요: 어드민 /task-v2 필터(전체 − 5개 타입 · 진행 전·진행 중 · 경기남부점 · 작업 예정일 내일~+7일)로 받아 <b>시트 맨 아래</b>에 붙이고, <b>같은 고객요청ID 는 가장 아래 줄만</b> 남기고 지워요. 재고리스트·배송리스트 PDF 는 업무 › 작업 리스트에서 만들어요 (어드민에서 방금 받은 건으로).',WL_T);   // v10.63 (뜻 바뀜): PDF 는 시트를 다시 읽지 않음
+  h+=tipBox('wl_how','시트(SWAP작업리스트)는 그대로 원본 · 맨 아래에 붙이고 같은 고객요청ID 는 맨 아래 줄만 남겨요','스킬이 하던 그대로예요: 어드민 /task-v2 필터(전체 − 5개 타입 · 진행 전·진행 중 · 경기남부점 · 작업 예정일 내일~+7일)로 받아 <b>시트 맨 아래</b>에 붙이고, <b>같은 고객요청ID 는 가장 아래 줄만</b> 남기고 지워요. 재고리스트·배송리스트 PDF 는 관리 › 작업 리스트에서 만들어요 (어드민에서 방금 받은 건으로).',WL_T);   // v10.63 (뜻 바뀜): PDF 는 시트를 다시 읽지 않음
   h+='<div class="card" id="wldt">'+wlDatesInner(v)+'</div><div class="card" id="wlrun">'+wlRunInner(v)+'</div><div class="card" id="wlfile">'+wlFileInner(v)+'</div>'+
     '<div class="card" id="wlauto">'+wlAutoInner(v)+'</div>'+wlRecentCard(v);
   v.el.innerHTML=h; }
@@ -7504,7 +7631,7 @@ function wlStepsHtml(rr,run){ var st=rr.state, ix=st==='done'?5:(st==='queued'?-
 function wlRunBox(rr,run,ctl){ if(!rr) return '<p class="msub m">불러오는 중…</p>';
   var au=wllAutoR(rr), h='<div class="wlbox"><div class="wlhd"><b>'+esc(au?WLL_AUTO_NM:(WL_KIND[rr.kind]||'실행'))+(rr.dry?' · 미리보기':'')+' · '+wlStHtml(rr)+'</b><span>'+(rr.at?esc(rpHM(rr.at)):'')+(rr.by&&!au?' · '+esc(rr.by):'')+'</span></div>';
   h+=au?wllStepsHtml(rr,run):wlStepsHtml(rr,run);   // v10.64 08:30 자동 (재고 흐름) = 재고 걸음 (PDF 까지)
-  if(au&&rr.state==='done'&&wllPdfsOf(rr).length) h+='<p class="msub m">재고리스트 PDF '+(wllPages(rr)?wllPages(rr)+'쪽 ':'')+'· 업무 › 작업 리스트에서 받아요</p>';   // PDF 받기는 작업 리스트 화면 (이 화면은 시트 결과)
+  if(au&&rr.state==='done'&&wllPdfsOf(rr).length) h+='<p class="msub m">재고리스트 PDF '+(wllPages(rr)?wllPages(rr)+'쪽 ':'')+'· 관리 › 작업 리스트에서 받아요</p>';   // PDF 받기는 작업 리스트 화면 (이 화면은 시트 결과)
   if(wlRunLive(rr)) h+='<p class="msub">'+(rr.state==='queued'?'곧 시작해요…':'진행 중이에요 — 화면을 나가도 서버가 계속해요')+'</p>'+(rr.error?'<p class="msub m">잠깐 막혀 다시 해요 · '+esc(wlErrTxt(rr.error,rr.report))+(rr.tries?' ('+Number(rr.tries)+'번째)':'')+'</p>':'')+(ctl?'<button class="btn line" id="wl_stop" onclick="wlStop()">멈추기</button>':'');
   else if(rr.state==='failed') h+='<p class="merr" role="alert">'+esc(wlErrTxt(rr.error||rr.line,rr.report))+'</p>';
   if(run&&run.perr) h+='<p class="msub m">상태를 못 받았어요 · '+esc(run.perr)+' (다시 받는 중)</p>';
@@ -7692,7 +7819,7 @@ function wlAutoInner(v){ var i=v.state.info||{}, a=i.auto||{}, can=!!i.canSwitch
 function wlAutoSw(){ var v=wlView(); if(!v||!v.state.info||v.state.autoBusy) return; var i=v.state.info, a=i.auto||{};
   if(!i.canSwitch||!isMasterLike()){ haptic([10,40,10]); toast('마스터·부마스터만 바꿀 수 있어요'); return; }
   if(a.on){ wlAutoGo(false); return; } haptic(8);
-  openSheet('<h3>평일 '+esc(a.at||'08:30')+' 자동을 켤까요?</h3><p>평일(월~금) 아침마다 작업예정일 미지정 건을 안내일로 맞추고, 일주일치를 가져와 시트 맨 아래에 붙이고 중복을 정리한 뒤 <b>재고리스트 PDF 까지</b> 만들어 둬요 (업무 › 작업 리스트에서 받기). 결과는 슬랙 #워크플러스로 건수만 와요 (이름·고객요청ID 는 이 화면에서).</p><p class="mnote">먼저 [재고리스트]를 한 번 눌러 결과(붙인 줄·지운 줄·PDF)를 확인한 뒤 켜 주세요. 오늘 '+esc(a.at||'08:30')+'이 지났으면 다음 평일부터 돌아요 · 토·일은 안 돌아요.</p>'+   // v10.64 (주인 10/18): 자동 = 재고리스트 PDF 까지 · 먼저 [재고리스트] (예전 [가져오기])
+  openSheet('<h3>평일 '+esc(a.at||'08:30')+' 자동을 켤까요?</h3><p>평일(월~금) 아침마다 작업예정일 미지정 건을 안내일로 맞추고, 일주일치를 가져와 시트 맨 아래에 붙이고 중복을 정리한 뒤 <b>재고리스트 PDF 까지</b> 만들어 둬요 (관리 › 작업 리스트에서 받기). 결과는 슬랙 #워크플러스로 건수만 와요 (이름·고객요청ID 는 이 화면에서).</p><p class="mnote">먼저 [재고리스트]를 한 번 눌러 결과(붙인 줄·지운 줄·PDF)를 확인한 뒤 켜 주세요. 오늘 '+esc(a.at||'08:30')+'이 지났으면 다음 평일부터 돌아요 · 토·일은 안 돌아요.</p>'+   // v10.64 (주인 10/18): 자동 = 재고리스트 PDF 까지 · 먼저 [재고리스트] (예전 [가져오기])
     '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">그만</button><button class="btn sm" onclick="closeSheet(function(){ wlAutoGo(true); })">켜기</button></div>'); }
 function wlAutoGo(on){ var v=wlView(); if(!v||!v.state.info) return; var i=v.state.info; v.state.autoBusy=true; wlPart(v,'wlauto',wlAutoInner); haptic(8);
   rpWrite('wlAutoSet',[{on:!!on}]).then(function(a){ v.state.autoBusy=false; if(a&&a.auto){ i.auto=a.auto; wlGoPut(i); haptic([12,40,18]); toast(a.auto.on?'평일 '+(a.auto.at||'08:30')+' 자동을 켰어요':'평일 자동을 껐어요 (진행 중인 실행은 끝까지)'); } else toast((a&&a.error)||'못 바꿨어요'); if(wlView()===v) wlPart(v,'wlauto',wlAutoInner); },
@@ -9059,7 +9186,7 @@ function pushNoSupport(){ openSheet('<h3>이 폰에서는 알림을 못 받아�
 function pushCardShow(){ return !!AUTH&&(isMasterLike()||!!(PUSHME&&(PUSHME.plan||PUSHME.devices))); }   // v10.59 부마스터도
 function pushCardHtml(){ var me=PUSHME||{}, pl=me.plan, ok=pushOk(), perm=ok?Notification.permission:'', on=ok&&!!me.here&&perm==='granted';
   return '<h3>작업보고 알림</h3>'+   // v10.67 주인 10/26: 제목 아래 부제목 (대상 안내·알림 규칙) 없앰
-    ((me.pend||[]).length?'<div class="muted" style="margin:8px 0 0;font-size:13.5px;color:var(--danger)"><b>'+me.pend.map(function(x){ return pushMD(x); }).join(', ')+' 작업보고를 아직 안 했어요</b> · 업무 → 업무보고</div>':'')+
+    ((me.pend||[]).length?'<div class="muted" style="margin:8px 0 0;font-size:13.5px;color:var(--danger)"><b>'+me.pend.map(function(x){ return pushMD(x); }).join(', ')+' 작업보고를 아직 안 했어요</b> · 관리 → 업무보고</div>':'')+
     '<div class="muted" style="margin:8px 0 0;font-size:13.5px">이 폰: <b>'+(!ok?'알림 못 받음'+(pushIos()?' (홈 화면 앱에서만)':''):(on?'알림 켜짐':(perm==='denied'?'알림 막힘 · 폰 설정에서 허용':'알림 꺼짐')))+'</b>'+(me.devices?' · 알림 켠 폰 '+me.devices+'대':'')+'</div>'+
     '<div class="row" style="margin-top:12px;gap:8px">'+(on?'<button class="btn sm" onclick="pushTestSelf()">테스트 알림</button>':'<button class="btn sm" onclick="pushEnable()">이 폰에서 알림 켜기</button>')+'</div>'; }
 function pushMeSet(me){ if(!me||me.ok===false) return; PUSHME=me; lsSet('pushme',{c:AUTH?lsCodeHash(AUTH.code):'',me:me}); }   // v10.41 코드 원문 대신 짧은 해시
@@ -9082,6 +9209,8 @@ function pushGoReport(d){ if(!AUTH||!appStarted) return; d=/^\d{4}-\d{2}-\d{2}$/
   var go=function(n){ var top=stack[stack.length-1]; if(top&&top.name==='report'){ if(d&&top.state.date!==d) reportOpen(top,d,true); else if(d) top.state.pinned=true; return; } if(animating&&n<10){ setTimeout(function(){ go(n+1); },200); return; } push('report',d?{d:d}:{}); };
   if(SERVER!==sv){ setServer(sv); tabTo('home'); if(hDepth>0) hBack(hDepth); setTimeout(function(){ go(0); },500); } else setTimeout(function(){ go(0); },250); }   // goTab('home') 은 이미 홈이면 아무것도 안 해서 다른 서버 홈이 남음 → 새로 그림
 if('serviceWorker' in navigator){ try{ navigator.serviceWorker.addEventListener('message',function(e){ if(e.data&&e.data.badge){ if(e.data.m&&appStarted&&AUTH){ var ov=stack[stack.length-1]; if(!(ov&&ov.name==='msg_room'&&Number(ov.params.id)===Number(e.data.m.room)&&!document.hidden)) msgPushCache(e.data.m); } if(appStarted&&AUTH){ var tv=stack[stack.length-1]; if(tv&&tv.name==='msg'&&tv.refresh) tv.refresh(); else msgBadgeTick(); } return; }   /* v10.89 새 대화 알림 = 탭 빨간 숫자 바로 (30초 안 기다림) */ if(e.data&&e.data.go==='msg'){ var r=0; try{ r=Number(new URL(e.data.url||'',location.href).searchParams.get('room'))||0; }catch(x){} msgGo(r); return; }   // v10.80 메신저 알림
+  if(e.data&&e.data.nt){ if(appStarted&&AUTH){ ntCountLoad(); var ntv=rpTop('nt'); if(ntv&&!document.hidden) ntLoad(ntv); } return; }   // v10.134 새 공지 알림이 옴 = 숫자 다시
+  if(e.data&&e.data.go==='nt'){ var nsv2=''; try{ nsv2=new URL(e.data.url||'',location.href).searchParams.get('sv')||''; }catch(x){} ntGo(nsv2); return; }   // v10.134 공지 알림 누름
   if(e.data&&e.data.go==='rp_req'){ rpqGo(); return; }
   if(e.data&&e.data.go==='ws'){ var wsv=''; try{ wsv=new URL(e.data.url||'',location.href).searchParams.get('sv')||''; }catch(x){} wsGo(wsv); return; }   // v10.102 근무 수정 요청 알림   // v10.93 새 품의서 알림
   if(e.data&&e.data.go==='report'){ var d=''; try{ d=new URL(e.data.url||'',location.href).searchParams.get('d')||''; }catch(x){} pushGoReport(d); } }); }catch(e){} }
@@ -9182,10 +9311,10 @@ VIEWS.me={ render:function(v){ v.refresh=function(){ VIEWS.me.render(v); return 
     '<li><span><b>출고완료</b> → '+stName('출고준비완료')+' 기기가 실제로 나가면 상세에서 누름. 배송내역 항목으로 옮겨져 공장 안 재고에서 빠짐</span></li>'+
     '<li><span><b>'+ic('warn')+'전산미완료</b> → 재고·'+stName('출고준비완료')+' 기기인데 어드민 고객요청이 완료가 아닐 때 표시. 어드민에서 완료 처리하면 사라짐(1시간마다 자동 확인 · 밤 제외, 상세 화면 열면 즉시 확인)</span></li>'+
     '<li><span><b>용지 재사용</b> → 기기가 나간 뒤 태그 비우기 · 라벨이 찢어지면 <b>QR 교체</b> (기기 상세 오른쪽 위 ⋯)</span></li>'+
-    '<li><span><b>재고 시트 반영</b> → 업무 → 앱의 재고 기기(신품 체크 포함)를 Swap_재고 테이블 경기남부점 탭에 기입</span></li>'+
+    '<li><span><b>재고 시트 반영</b> → 관리 → 앱의 재고 기기(신품 체크 포함)를 Swap_재고 테이블 경기남부점 탭에 기입</span></li>'+
     '<li><span><b>뒤로가기</b> → 폰 뒤로가기 버튼, 왼쪽 위 ‹, 또는 화면 왼쪽 끝에서 오른쪽으로 밀기</span></li>'+
     '<li><span><b>새로고침</b> → 화면 맨 위에서 아래로 당기기</span></li>'+
-    '<li><span><b>업무보고</b> → 업무 → <b>업무보고</b> → 업무시간 정하기 → 그 날 처리한 기기가 시간 칸에 자동으로 들어감 · 추가 업무를 적고 슬랙으로 보내기</span></li></ul></div>':'')+
+    '<li><span><b>업무보고</b> → 관리 → <b>업무보고</b> → 업무시간 정하기 → 그 날 처리한 기기가 시간 칸에 자동으로 들어감 · 추가 업무를 적고 슬랙으로 보내기</span></li></ul></div>':'')+
     '<p class="muted mver" style="text-align:center;font-size:12px" onclick="verTap()">SWAP 입출고 v'+APP_VER+' · '+(('BarcodeDetector' in window)?'내장 스캐너':'jsQR')+' · '+(window.isSecureContext?'https':'http')+'</p>';
   opsLoad();   // v10.61 서버 알림 카드 · v10.63 작업리스트 줄 (→ 추가기능 › 작업 리스트 ⋯) · 내 포인트 줄 (→ SWING 추가기능 › 내 작업 확인) 없앰
   }};
@@ -9551,6 +9680,7 @@ function startApp(){ if(appStarted) return; appStarted=true;
   setTimeout(prefetch, 800);
   setTimeout(ngateSync,600); setTimeout(msgBadgeTick,2000);   // v10.80 알림 꼭 켜기 · 메신저 안 읽은 수
   if(GO_PARAM==='msg'){ var gr=new URLSearchParams(location.search).get('room'); GO_PARAM=''; try{ history.replaceState(history.state,'',location.pathname); }catch(e){} setTimeout(function(){ msgGo(gr); },400); }   // v10.80 메신저 알림을 눌러 열었음
+  if(GO_PARAM==='nt'){ var nsv=new URLSearchParams(location.search).get('sv')||''; GO_PARAM=''; try{ history.replaceState(history.state,'',location.pathname); }catch(e){} setTimeout(function(){ ntGo(nsv); },400); }   // v10.134 새 공지 알림을 눌러 열었음
   if(GO_PARAM==='ws'){ var gsv=new URLSearchParams(location.search).get('sv')||''; GO_PARAM=''; try{ history.replaceState(history.state,'',location.pathname); }catch(e){} setTimeout(function(){ wsGo(gsv); },400); }   // v10.102 근무 수정 요청 알림을 눌러 열었음
   if(GO_PARAM==='rp_req'){ GO_PARAM=''; try{ history.replaceState(history.state,'',location.pathname); }catch(e){} setTimeout(rpqGo,400); }   // v10.93 새 품의서 알림을 눌러 열었음
   if(GO_PARAM==='report'){ var gd=GO_D; GO_PARAM=''; GO_D=''; try{ history.replaceState(history.state,'',location.pathname); }catch(e){} setTimeout(function(){ pushGoReport(gd); },400); }   // 작업보고 알림을 눌러 열었음 (그 날짜)
