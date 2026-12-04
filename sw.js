@@ -43,9 +43,12 @@ self.addEventListener('push', function (e) {
   const m = msg && d.m && typeof d.m === 'object' && typeof d.m.text === 'string' && Number(d.m.id) > 0 && Number(d.m.room) > 0 && ('./?go=msg&room=' + Number(d.m.room)) === d.url ? d.m : null;   // v10.92 새 글 (서버 0.9.22 · 짧은 글만) → 방 저장본에 미리
   if (msg) e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage(m ? { badge: 1, m: m } : { badge: 1 }); } catch (x) {} }); if (m && !l.length) return msgCache(m); }).catch(function () {}));   // v10.89 열린 앱 = 탭 빨간 숫자 바로 · v10.92 앱이 열려 있으면 앱이, 닫혀 있으면 여기서 저장본에   // v10.89 열린 앱 = 탭 빨간 숫자 바로
   if (nt) e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage({ nt: 1 }); } catch (x) {} }); }).catch(function () {}));   // v10.134 열린 앱 = 공지 숫자 바로
+  const kind = msg ? 'msg' : nt ? 'nt' : rq ? 'rq' : ws ? 'ws' : 'report', room = msg ? Number(String(d.url).split('room=')[1]) || 0 : 0;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage({ ring: kind, room: room }); } catch (x) {} }); }).catch(function () {}));   // v10.140 켜져 있는 앱 = 앱이 직접 크게 울림 (알림 점검에서 끔/켬)
   e.waitUntil(self.registration.showNotification(String(d.title || (nt ? '공지사항' : ws ? '근무배정표' : rq ? '새 품의서' : (msg ? 'S&P 워크+ · 대화' : 'S&P 워크+ · 작업보고'))).slice(0, 80), {
     body: String(d.body || (nt ? '새 공지가 올라왔어요.' : msg ? '새 메시지가 왔어요.' : ws ? '근무 수정 요청 소식이 있어요.' : rq ? '새 품의서가 올라왔어요.' : '아직 작업보고를 안 했어요. 눌러서 업무보고를 보내 주세요.')).slice(0, 200),
     icon: 'icon-192.png', badge: 'badge-96.png',   /* 11/07 상단바 작은 아이콘 = 흰 모양 + 투명 (안드로이드가 하얀 네모로 보이던 것) */ tag: String(d.tag || (nt ? 'nt' : ws ? 'ws' : rq ? 'rp-req' : 'report-remind')).slice(0, 40), renotify: true,
+    vibrate: [500, 200, 500, 200, 500, 200, 900], requireInteraction: /Android|iPhone|iPad|iPod/.test((self.navigator && self.navigator.userAgent) || ''), silent: false,   /* 검토 고침: PC = 쌓이지 않게 */   /* v10.140 더 세게: 긴 진동 · 누를 때까지 남김 (폰·브라우저가 받는 만큼) */
     data: { url: url }
   }));
 });
