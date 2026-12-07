@@ -230,6 +230,7 @@
   .mzmmem{max-height:46vh;overflow-y:auto} .mzmmrow{display:flex;align-items:center;gap:12px;padding:6px 0;font-weight:500} .mzmmrow .av{flex:0 0 36px;width:36px;height:36px;border-radius:8px;background:var(--p-soft);color:var(--p-ink);display:flex;align-items:center;justify-content:center;font-weight:700}
   .hsq{padding:14px 16px} .hsq .srch{margin:0}
   /* v10.80 알림 꼭 켜기 (꺼져 있으면 앱을 덮음 · 시트·토스트는 그 위) */
+  .appcard:empty{display:none} .appc ol.apkst{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.65}   /* v10.153 설치 앱 카드 */
   .ngate{position:fixed;inset:0;z-index:19;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));text-align:center;overflow-y:auto}
   .ngate .ngic{width:76px;height:76px;border-radius:8px;background:var(--p-soft);color:var(--p);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
   .ngate .ngic svg{width:40px;height:40px;stroke-width:1.9}
@@ -1569,7 +1570,7 @@
 var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRxmQgBS6vXvrRLq2MY7qvuS98fudUHzuTAk9HXVR/exec";
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.152';   // v10.152 민원: 캡쳐본 없앰 · 전·후 사진 2장 = [사진 찍기]·[사진 선택] (여러 장 · 최대 2장) · 2장 올라가면 자동 처리 완료 · 위 '나에게 배정된 민원' 글 없앰 · 사진 안 보이던 것 (404) 고침 = 서버 주소 붙임 (서버 0.9.63 · 주인 12/07) · v10.151 PC 대화창 Ctrl+V = 캡쳐·사진 붙여 보내기 (미리보기 확인) · 잠금 중 알림 = 안드로이드 절전 설정 안내 (처음 3번 시트 · 알림 점검 글 더함) (주인 12/07) · v10.150 사진 기록 배치 탭: 같은 날·같은 사람 묶음 = 한 카드로 합쳐 보기 (나눠 올려도 · 받기·지우기 = 다 같이 · 주인 12/07) · v10.149 배치 사진 제목 밑 작은 글 없앰 (주인 12/06) · v10.148 배치 사진: 밑 안내 글 없앰 · 올린 뒤 [완료] = 현장 운영 (주인 12/06) · v10.147 민원 (관리 탭 민원등록·민원 목록 · 현장 운영 민원 칸 · 캡쳐·전·후 사진 3장 · 지도 앱 고르기 카카오맵·티맵·네이버지도 · 알림 ./?go=cmp · 서버 0.9.61 · 주인 12/06) · v10.146 배치 위치 = 본사 배치포인트 자리 (줄에 포인트 이름 · 지난 배치도 · 서버 0.9.59 · 주인 12/05) · v10.145 배치 위치 '위치 없는 배치' 까닭 글 고침 (본사 기록 → 저장 전·기기 GPS · 서버 0.9.58 = 기기 GPS 로 위치 · 주인 12/05) · v10.144 배치 위치 지도 줄 = 네이버 지도 (폰 = 네이버 지도 앱 · 없으면 웹 · 카카오맵 대신 · 주인 12/05) · v10.143 배치 사진 (현장 운영 4번째 칸 · 작업한 날 오늘~3일 전 · 원본 그대로 · 9장씩 · 사진 기록 배치 탭 · 안 올리면 다음날 관리자 알림 ./?go=dep) · 작업자 세부 맨 밑 배치 위치 지도 (Leaflet · 카카오맵) · 슬랙으로 보내기 없앰 → [확인]·내용 복사 (서버 0.9.57 · 주인 12/05) · v10.142 다시 로그인해도 이름 유지 (코드마다 이름 기억 · 주인 12/05) · v10.141 비·눈 홈 맨 밑까지 (탭바 위 · 화면 밖 한 장 · 주인 12/05) · v10.140 알림 더 세게 (긴 진동·누를 때까지 남김 · 켜져 있는 앱 = 앱이 직접 큰 소리+진동) + 환경설정 알림 점검 (상태·지금/10초 뒤 시험 알림·폰 설정 안내 · 서버 0.9.53) · v10.139 QR 화면 확대 버튼 1×→2×→3× (줌 되는 카메라 = 진짜 줌 · 안 되면 화면만 크게+가운데만 읽음 · 고른 배율 기억) · v10.138 QR 선명하게 한 번 더 읽기 (뿌연 커버·흐린·연한 QR · 대비 낮은 시험 35 → 79) · v10.137 메인 날씨 칩 = 컬러 이모지 (맑음 해·바람·비 양 물방울 1~3·눈·폭설 눈사람 · 서버 0.9.52 강수량·풍속) · v10.136 QR 더 잘 읽게 (새 판독기 ZXing-C++ · 안드 = 내장과 번갈아 · 1920×1080 · 초점 계속 · 안드 광각 → 큰 렌즈 · 화면 톡 초점 · 요령 글 · 사진 읽기도 · 주인 12/03) · v10.135 현장 운영 = 따로 화면 (홈 칸 · 관리 탭 = 전산 DAILY·작업 정리·ERP·업무보고) · 골라서 복사 없앰 (PC 끌기만) · 위치 허용 안 하면 못 씀 · v10.134 메인화면 공지사항 (첫 칸 · 안 읽은 수 빨간 숫자 · 관리자 이상 쓰기 · 새 공지 알림) · 칸 차례 공지사항·현장 운영·검색·수리기기 입력 · 비·눈 오면 날씨 애니메이션 (폰 위치 · 기상청 · 서버 0.9.51 · 주인 12/03) · v10.133 SWING 홈: 권한 없으면 수리기기 입력 칸·최근 7일 카드 아예 안 보임 (예전 자물쇠 · 검색 한 칸 = 줄 전체 · 주인 12/03) · v10.132 켜기·끄기 스위치 길 = 알약 모양 (네모 6px → 둥근 14px · 손잡이와 한 몸 · 주인 12/02) · v10.131 업무기능 카드 줄 당김·출렁임 = 고장기기 신고 카드도 같이 움직임 (겹침 고침 · 주인 12/02 녹화) · v10.130 환경설정 차량 목록 = 관리자 이상만 (작업자 줄 없음 · 주인 12/02) · v10.129 대화: 꾹 누름 메뉴 = 가운데 카드 + 이모지 줄 (캡처 모양) · 나와의 대화·나에게 · 글 수정 (24시간) · 공지 (방 맨 위) · 서버 0.9.50 (주인 12/01) · v10.128 차량·배터리 사진 다 올림 화면 [처음으로] = 업무 탭 (주인 11/30) · v10.127 아이폰 QR 찍기 잘 되게 (화질 ↑ · 2배 확대 · 가운데 크게 · ZXing 같이 · 고장 기기 입고에 사진으로 읽기 · 주인 11/30) · v10.126 대화 반응 이모지 5가지 (꾹 누름 → 답장 위 · 말풍선 밑 칩 · 서버 0.9.49) · 아래 창 살짝 투명 (주인 11/30) · v10.125 수리 현황 그래프 왼쪽 눈금 (20·40·60 처럼 가로 점선 · 최고일 숫자는 그대로 · 주인 11/29) · v10.124 대화 '모든 방' → '삭제된방기록 (대화내용말소완료)' · 들어갈 때 비밀번호 (5자리 표시 · 서버 msgPin · 0.9.47) · 남의 방 목록 폰에 저장 안 함 (주인 11/26) · v10.123 기기 화면 고객요청 칸 (주소 복사 · 공동현관 비밀번호 · 희망 배송지 · 특이 사항 · 서버 0.9.46 getTaskInfo) · '작업 상세' → '고객요청' (주인 11/26) · v10.122 글꼴 IBM Plex Sans KR + 굵기 한 단계 낮춤·모서리 8px 정리 (인쇄 양식은 그대로 · 주인 11/26) · v10.121 수리 기록 '건 = 수리 기록(기기) 수 · 개 = 수리 항목 줄 수' 안내 글 뺌 (주인 11/21) · v10.120 내 작업 확인 날짜 칸 '●정산 안 함 있음' → '●작업 불량 n건' (서버 0.9.44 날짜 bad · 없으면 안 보임 · 주인 11/20) · v10.119 내 작업 확인: 보는 사람 시트 '연결된 작업자 · 관리자 이상만' 글 뺌 · 달말 예상 = 최근 3일 평균 (서버 0.9.42 · 주인 11/20) · v10.118 작업자(배터리) 역할 · 고장기기 신고 (rpRepPut) · 전산 DAILY 고장신고 전산 (rpRepList·rpRepApply·rpRepClose · 수거대상+고장 · 사유 배터리 교체중 고장 확인) · 서버 0.9.41 · 주인 11/20 · v10.117 미수거 절대 안 함 (SWING 검색 상태 버튼에서 [미수거] 뺌 · 기기이상 판정 수거대상이 어드민에 막히면 어드민 그대로 + 판정만 + 알림 · 서버 0.9.40 · 주인 11/20) · v10.116 고장수거 탭 [미수거] → [수거대상] (확인 창 '수거대상으로 바꾸기') · 기기이상 판정이 어드민에 막혀 미수거로 바뀌면 알림 (서버 0.9.39 · 배터리 교체로 수거된 기기 = 어드민 403 → 미수거 거쳐 수거대상 · 주인 11/20) · v10.115 대화 빨리 받기 (방을 보는 동안 서버가 새 글을 기다렸다 바로 줌 · 0.5초 안 · 상대가 읽음 '1' 도 바로 · 서버 0.9.38 wait · 주인 11/19) · 기기이상 수거해야함 판정 = 어드민 수거대상 + 사유 '기기이상으로 수거해야함' (예전 미수거 · 서버 0.9.38 · 확인 창 글자 · 주인 11/20) · v10.114 고장 기기 입고 (예전 QR 스캔 · 찍기·수기 입력 → [고장 기기 입고 완료] = 서버 rpInPut) · 전산 DAILY 기기입고 → 입고기기 매칭 (작업자가 넣은 QR 을 실물 QR 로 다시 확인 → 입고됨 · 안 되면 사유 · 서버 0.9.36 · 주인 11/18) · v10.113 내 작업 확인 = 관리자 이상 다른 작업자 포인트 보기 ([보는 사람] → 작업자 고르기 · 서버 0.9.35 swmPeer · 주인 11/17) · v10.112 사진 기록 묶음 지우기 (관리자 이상 · 차량 9장 · 배터리 2장 = 묶음째 · [지우기] → 확인 시트 → 서버 vpDel · 지운 묶음에 올리던 사진 = 줄에서 뺌 · 주인 11/17) · v10.111 배터리 사진 = 수량 넣기 (S9·W9 · I9 체크) → 2장 차례 (배터리 · 점퍼용 배터리) · 초광각 · 서버에 자동 올림 (차량 사진과 같은 줄) · '차량 사진 기록' → '사진 기록' (차량·배터리 탭 · SWING = 작업 정리 작업자 관리 앞) · 서버 0.9.33 · design/BAT-PHOTO.md (주인 11/17) · v10.110 차량·배터리 사진 = 찍을 때 찰칵 소리 + 진동 (아이폰 햅틱) · 초광각 렌즈 먼저 + [렌즈 바꾸기] 이 폰에 기억 (주인 11/17) · v10.109 차량 사진 월 백업 zip (차량 사진 기록 [월 백업] → 달 고르기 · 800장씩 나눈 zip 받기·모두 받기 · 관리자 이상 · 서버 vpZipPlan · /vpfile/zip · 주인 11/17) · v10.108 차량 사진 서버 저장 ('차량 사진' = 차량 고르기 → 9장 차례대로 · 2048 · 올리기 줄 IndexedDB · 관리자 이상 '차량 사진 기록' · 서버 0.9.31 vpUp·vpLog · design/VEH-PHOTO.md · 주인 11/17) · v10.107 근무배정표 그 날 칸: '휴무·미정' 한 줄 → '휴무' 줄 · '미정 (근무 안 정함)' 줄 따로 (주인 11/16) · v10.106 보안: 로그인 접속 코드 입력 = ● 가림 (password) · 환경설정에 내 접속 코드 안 보임 (주인 11/16) · 근무배정표 전체 관리 = 한 페이지 (달력 한눈에 · 향남·수원 × 주간·야간 칸 · 이름 → 주 업무지역 + 그 사람 달력에서 날짜 고침 · 고친 뒤 그 자리 그대로 · 서버 0.9.30 wsArea · 주인 11/16) · v10.105 품의서 = SWING 관리자 이상만 (작업자 = 잠긴 카드 · 서버 0.9.29 · 주인 11/16) · v10.104 근무배정표 일반 직원 = [전체 보기] 탭 (다른 사람 근무 · 읽기만 · 내 줄 = 보라 이름 · 서버 0.9.28 · 주인 11/15) · v10.103 근무배정표 카드 = 업무기능 줄 끝 ('근무' 섹션 없앰 · 주인 11/14) · v10.102 근무배정표 (추가기능 '근무' · 관리자 = 사람 넣기·칸 고치기·요청 허락 · 일반 = 이번 주 크게·달력·2일 전 수정 요청 · 서버 0.9.27 · design/SCHEDULE.md · 주인 11/13) · v10.101 고객 매칭 찾기: 같은 이름 고객이 여럿이면 고객마다 한 줄 → 눌러 그 고객 요청 펼침 · 진행 중 요청 없는 같은 이름 고객도 보여 줌 (서버 0.9.26 · 주인 11/13) · v10.100 PC 칩 줄(작업내역 분류 탭 등) 얇은 스크롤바 (주인 11/13) · v10.99 고객 매칭 찾기 = 이 기기 모델도 보냄 (서버 0.9.25 · 같은 모델 먼저 · 같은 이름 다른 고객 많아도 찾음 · 주인 11/11) · v10.98 알림 덮개: 삼성 인터넷으로 열리면 '기본 브라우저 = 크롬' 안내 · 알림 허용 바뀌면 바로 다시 봄 (주인 11/10) · v10.97 추가작업 '강제 배치' 탭 (S9·W9 강제 배치 ± · 작업현황 S9·W9 배치 칸에 더함 · 서버 0.9.24 · 주인 11/10) · v10.96 대화 사진 묶음 = 크게 보기에서 옆으로 넘김 (밀기 · ‹ › · 1/N · 주인 11/08) · v10.95 품의서 위 '마스터 · 부마스터 = 모두 보기' 글 없앰 (주인 11/08) · v10.94 대화 글 속 주소 = 누르면 새 인터넷 창 · 대화 탭 한 번만 그림 (같으면 안 다시 씀 · 모든 방도 저장본) (주인 11/08) ·   // v10.93 품의서 (ERP 카드 · 장바구니·확인 체크 · 마스터·부마스터 모두 보기 · 서버 0.9.23 · 주인 11/08) · v10.92 대화 카톡처럼 (새 메시지 버튼 · 쓰던 글 남김 · 길게 누르기 복사·답장·삭제 · 알림 = 저장본에 미리 · 사진 30장 묶음 · 작은 미리보기 · 서버 0.9.22 · 주인 11/07) · v10.91 대화방 폰 저장
+var APP_VER = '10.153';   // v10.153 안드로이드 설치 앱 (알림 카톡처럼 · SNPNative 다리 · FCM) · 설치 버튼 (안드로이드 크롬 · 열림 또는 마스터) · 새 버전 설치 (주인 12/07) · v10.152 민원: 캡쳐본 없앰 · 전·후 사진 2장 = [사진 찍기]·[사진 선택] (여러 장 · 최대 2장) · 2장 올라가면 자동 처리 완료 · 위 '나에게 배정된 민원' 글 없앰 · 사진 안 보이던 것 (404) 고침 = 서버 주소 붙임 (서버 0.9.63 · 주인 12/07) · v10.151 PC 대화창 Ctrl+V = 캡쳐·사진 붙여 보내기 (미리보기 확인) · 잠금 중 알림 = 안드로이드 절전 설정 안내 (처음 3번 시트 · 알림 점검 글 더함) (주인 12/07) · v10.150 사진 기록 배치 탭: 같은 날·같은 사람 묶음 = 한 카드로 합쳐 보기 (나눠 올려도 · 받기·지우기 = 다 같이 · 주인 12/07) · v10.149 배치 사진 제목 밑 작은 글 없앰 (주인 12/06) · v10.148 배치 사진: 밑 안내 글 없앰 · 올린 뒤 [완료] = 현장 운영 (주인 12/06) · v10.147 민원 (관리 탭 민원등록·민원 목록 · 현장 운영 민원 칸 · 캡쳐·전·후 사진 3장 · 지도 앱 고르기 카카오맵·티맵·네이버지도 · 알림 ./?go=cmp · 서버 0.9.61 · 주인 12/06) · v10.146 배치 위치 = 본사 배치포인트 자리 (줄에 포인트 이름 · 지난 배치도 · 서버 0.9.59 · 주인 12/05) · v10.145 배치 위치 '위치 없는 배치' 까닭 글 고침 (본사 기록 → 저장 전·기기 GPS · 서버 0.9.58 = 기기 GPS 로 위치 · 주인 12/05) · v10.144 배치 위치 지도 줄 = 네이버 지도 (폰 = 네이버 지도 앱 · 없으면 웹 · 카카오맵 대신 · 주인 12/05) · v10.143 배치 사진 (현장 운영 4번째 칸 · 작업한 날 오늘~3일 전 · 원본 그대로 · 9장씩 · 사진 기록 배치 탭 · 안 올리면 다음날 관리자 알림 ./?go=dep) · 작업자 세부 맨 밑 배치 위치 지도 (Leaflet · 카카오맵) · 슬랙으로 보내기 없앰 → [확인]·내용 복사 (서버 0.9.57 · 주인 12/05) · v10.142 다시 로그인해도 이름 유지 (코드마다 이름 기억 · 주인 12/05) · v10.141 비·눈 홈 맨 밑까지 (탭바 위 · 화면 밖 한 장 · 주인 12/05) · v10.140 알림 더 세게 (긴 진동·누를 때까지 남김 · 켜져 있는 앱 = 앱이 직접 큰 소리+진동) + 환경설정 알림 점검 (상태·지금/10초 뒤 시험 알림·폰 설정 안내 · 서버 0.9.53) · v10.139 QR 화면 확대 버튼 1×→2×→3× (줌 되는 카메라 = 진짜 줌 · 안 되면 화면만 크게+가운데만 읽음 · 고른 배율 기억) · v10.138 QR 선명하게 한 번 더 읽기 (뿌연 커버·흐린·연한 QR · 대비 낮은 시험 35 → 79) · v10.137 메인 날씨 칩 = 컬러 이모지 (맑음 해·바람·비 양 물방울 1~3·눈·폭설 눈사람 · 서버 0.9.52 강수량·풍속) · v10.136 QR 더 잘 읽게 (새 판독기 ZXing-C++ · 안드 = 내장과 번갈아 · 1920×1080 · 초점 계속 · 안드 광각 → 큰 렌즈 · 화면 톡 초점 · 요령 글 · 사진 읽기도 · 주인 12/03) · v10.135 현장 운영 = 따로 화면 (홈 칸 · 관리 탭 = 전산 DAILY·작업 정리·ERP·업무보고) · 골라서 복사 없앰 (PC 끌기만) · 위치 허용 안 하면 못 씀 · v10.134 메인화면 공지사항 (첫 칸 · 안 읽은 수 빨간 숫자 · 관리자 이상 쓰기 · 새 공지 알림) · 칸 차례 공지사항·현장 운영·검색·수리기기 입력 · 비·눈 오면 날씨 애니메이션 (폰 위치 · 기상청 · 서버 0.9.51 · 주인 12/03) · v10.133 SWING 홈: 권한 없으면 수리기기 입력 칸·최근 7일 카드 아예 안 보임 (예전 자물쇠 · 검색 한 칸 = 줄 전체 · 주인 12/03) · v10.132 켜기·끄기 스위치 길 = 알약 모양 (네모 6px → 둥근 14px · 손잡이와 한 몸 · 주인 12/02) · v10.131 업무기능 카드 줄 당김·출렁임 = 고장기기 신고 카드도 같이 움직임 (겹침 고침 · 주인 12/02 녹화) · v10.130 환경설정 차량 목록 = 관리자 이상만 (작업자 줄 없음 · 주인 12/02) · v10.129 대화: 꾹 누름 메뉴 = 가운데 카드 + 이모지 줄 (캡처 모양) · 나와의 대화·나에게 · 글 수정 (24시간) · 공지 (방 맨 위) · 서버 0.9.50 (주인 12/01) · v10.128 차량·배터리 사진 다 올림 화면 [처음으로] = 업무 탭 (주인 11/30) · v10.127 아이폰 QR 찍기 잘 되게 (화질 ↑ · 2배 확대 · 가운데 크게 · ZXing 같이 · 고장 기기 입고에 사진으로 읽기 · 주인 11/30) · v10.126 대화 반응 이모지 5가지 (꾹 누름 → 답장 위 · 말풍선 밑 칩 · 서버 0.9.49) · 아래 창 살짝 투명 (주인 11/30) · v10.125 수리 현황 그래프 왼쪽 눈금 (20·40·60 처럼 가로 점선 · 최고일 숫자는 그대로 · 주인 11/29) · v10.124 대화 '모든 방' → '삭제된방기록 (대화내용말소완료)' · 들어갈 때 비밀번호 (5자리 표시 · 서버 msgPin · 0.9.47) · 남의 방 목록 폰에 저장 안 함 (주인 11/26) · v10.123 기기 화면 고객요청 칸 (주소 복사 · 공동현관 비밀번호 · 희망 배송지 · 특이 사항 · 서버 0.9.46 getTaskInfo) · '작업 상세' → '고객요청' (주인 11/26) · v10.122 글꼴 IBM Plex Sans KR + 굵기 한 단계 낮춤·모서리 8px 정리 (인쇄 양식은 그대로 · 주인 11/26) · v10.121 수리 기록 '건 = 수리 기록(기기) 수 · 개 = 수리 항목 줄 수' 안내 글 뺌 (주인 11/21) · v10.120 내 작업 확인 날짜 칸 '●정산 안 함 있음' → '●작업 불량 n건' (서버 0.9.44 날짜 bad · 없으면 안 보임 · 주인 11/20) · v10.119 내 작업 확인: 보는 사람 시트 '연결된 작업자 · 관리자 이상만' 글 뺌 · 달말 예상 = 최근 3일 평균 (서버 0.9.42 · 주인 11/20) · v10.118 작업자(배터리) 역할 · 고장기기 신고 (rpRepPut) · 전산 DAILY 고장신고 전산 (rpRepList·rpRepApply·rpRepClose · 수거대상+고장 · 사유 배터리 교체중 고장 확인) · 서버 0.9.41 · 주인 11/20 · v10.117 미수거 절대 안 함 (SWING 검색 상태 버튼에서 [미수거] 뺌 · 기기이상 판정 수거대상이 어드민에 막히면 어드민 그대로 + 판정만 + 알림 · 서버 0.9.40 · 주인 11/20) · v10.116 고장수거 탭 [미수거] → [수거대상] (확인 창 '수거대상으로 바꾸기') · 기기이상 판정이 어드민에 막혀 미수거로 바뀌면 알림 (서버 0.9.39 · 배터리 교체로 수거된 기기 = 어드민 403 → 미수거 거쳐 수거대상 · 주인 11/20) · v10.115 대화 빨리 받기 (방을 보는 동안 서버가 새 글을 기다렸다 바로 줌 · 0.5초 안 · 상대가 읽음 '1' 도 바로 · 서버 0.9.38 wait · 주인 11/19) · 기기이상 수거해야함 판정 = 어드민 수거대상 + 사유 '기기이상으로 수거해야함' (예전 미수거 · 서버 0.9.38 · 확인 창 글자 · 주인 11/20) · v10.114 고장 기기 입고 (예전 QR 스캔 · 찍기·수기 입력 → [고장 기기 입고 완료] = 서버 rpInPut) · 전산 DAILY 기기입고 → 입고기기 매칭 (작업자가 넣은 QR 을 실물 QR 로 다시 확인 → 입고됨 · 안 되면 사유 · 서버 0.9.36 · 주인 11/18) · v10.113 내 작업 확인 = 관리자 이상 다른 작업자 포인트 보기 ([보는 사람] → 작업자 고르기 · 서버 0.9.35 swmPeer · 주인 11/17) · v10.112 사진 기록 묶음 지우기 (관리자 이상 · 차량 9장 · 배터리 2장 = 묶음째 · [지우기] → 확인 시트 → 서버 vpDel · 지운 묶음에 올리던 사진 = 줄에서 뺌 · 주인 11/17) · v10.111 배터리 사진 = 수량 넣기 (S9·W9 · I9 체크) → 2장 차례 (배터리 · 점퍼용 배터리) · 초광각 · 서버에 자동 올림 (차량 사진과 같은 줄) · '차량 사진 기록' → '사진 기록' (차량·배터리 탭 · SWING = 작업 정리 작업자 관리 앞) · 서버 0.9.33 · design/BAT-PHOTO.md (주인 11/17) · v10.110 차량·배터리 사진 = 찍을 때 찰칵 소리 + 진동 (아이폰 햅틱) · 초광각 렌즈 먼저 + [렌즈 바꾸기] 이 폰에 기억 (주인 11/17) · v10.109 차량 사진 월 백업 zip (차량 사진 기록 [월 백업] → 달 고르기 · 800장씩 나눈 zip 받기·모두 받기 · 관리자 이상 · 서버 vpZipPlan · /vpfile/zip · 주인 11/17) · v10.108 차량 사진 서버 저장 ('차량 사진' = 차량 고르기 → 9장 차례대로 · 2048 · 올리기 줄 IndexedDB · 관리자 이상 '차량 사진 기록' · 서버 0.9.31 vpUp·vpLog · design/VEH-PHOTO.md · 주인 11/17) · v10.107 근무배정표 그 날 칸: '휴무·미정' 한 줄 → '휴무' 줄 · '미정 (근무 안 정함)' 줄 따로 (주인 11/16) · v10.106 보안: 로그인 접속 코드 입력 = ● 가림 (password) · 환경설정에 내 접속 코드 안 보임 (주인 11/16) · 근무배정표 전체 관리 = 한 페이지 (달력 한눈에 · 향남·수원 × 주간·야간 칸 · 이름 → 주 업무지역 + 그 사람 달력에서 날짜 고침 · 고친 뒤 그 자리 그대로 · 서버 0.9.30 wsArea · 주인 11/16) · v10.105 품의서 = SWING 관리자 이상만 (작업자 = 잠긴 카드 · 서버 0.9.29 · 주인 11/16) · v10.104 근무배정표 일반 직원 = [전체 보기] 탭 (다른 사람 근무 · 읽기만 · 내 줄 = 보라 이름 · 서버 0.9.28 · 주인 11/15) · v10.103 근무배정표 카드 = 업무기능 줄 끝 ('근무' 섹션 없앰 · 주인 11/14) · v10.102 근무배정표 (추가기능 '근무' · 관리자 = 사람 넣기·칸 고치기·요청 허락 · 일반 = 이번 주 크게·달력·2일 전 수정 요청 · 서버 0.9.27 · design/SCHEDULE.md · 주인 11/13) · v10.101 고객 매칭 찾기: 같은 이름 고객이 여럿이면 고객마다 한 줄 → 눌러 그 고객 요청 펼침 · 진행 중 요청 없는 같은 이름 고객도 보여 줌 (서버 0.9.26 · 주인 11/13) · v10.100 PC 칩 줄(작업내역 분류 탭 등) 얇은 스크롤바 (주인 11/13) · v10.99 고객 매칭 찾기 = 이 기기 모델도 보냄 (서버 0.9.25 · 같은 모델 먼저 · 같은 이름 다른 고객 많아도 찾음 · 주인 11/11) · v10.98 알림 덮개: 삼성 인터넷으로 열리면 '기본 브라우저 = 크롬' 안내 · 알림 허용 바뀌면 바로 다시 봄 (주인 11/10) · v10.97 추가작업 '강제 배치' 탭 (S9·W9 강제 배치 ± · 작업현황 S9·W9 배치 칸에 더함 · 서버 0.9.24 · 주인 11/10) · v10.96 대화 사진 묶음 = 크게 보기에서 옆으로 넘김 (밀기 · ‹ › · 1/N · 주인 11/08) · v10.95 품의서 위 '마스터 · 부마스터 = 모두 보기' 글 없앰 (주인 11/08) · v10.94 대화 글 속 주소 = 누르면 새 인터넷 창 · 대화 탭 한 번만 그림 (같으면 안 다시 씀 · 모든 방도 저장본) (주인 11/08) ·   // v10.93 품의서 (ERP 카드 · 장바구니·확인 체크 · 마스터·부마스터 모두 보기 · 서버 0.9.23 · 주인 11/08) · v10.92 대화 카톡처럼 (새 메시지 버튼 · 쓰던 글 남김 · 길게 누르기 복사·답장·삭제 · 알림 = 저장본에 미리 · 사진 30장 묶음 · 작은 미리보기 · 서버 0.9.22 · 주인 11/07) · v10.91 대화방 폰 저장
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -2855,6 +2856,9 @@ function msgMediaStep(d){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_medi
 function msgMediaFetch(v){ var c=msgMediaCur(v); if((v.state.blob&&v.state.blobU===c.url)||v.state.dl) return Promise.resolve(v.state.blobU===c.url?v.state.blob:null); v.state.dl=1;   /* v10.96 넘김 = 장마다 (blobU = 그 장 주소) */
   return fetch(msgFileUrl(c.url)).then(function(r){ if(!r.ok) throw new Error('x'); return r.blob(); }).then(function(b){ v.state.dl=0; if(msgMediaCur(v).url!==c.url) return null; v.state.blob=b; v.state.blobU=c.url; return b; },function(){ v.state.dl=0; return null; }); }
 function msgMediaSave(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_media') return; var p=msgMediaCur(v); haptic(8);
+  if(NATIVE){ if(v.state.nsave){ toast('받는 중이에요 · 잠시만요'); return; } var nu=msgFileUrl(p.url), big=function(){ natExt(nu+'&dl=1'); return null; };
+    var have=(v.state.blobU===p.url&&v.state.blob)?Promise.resolve(v.state.blob):(toast('받는 중…'),fetch(nu).then(function(r){ if(!r.ok) throw new Error('x'); var n=Number(r.headers&&r.headers.get?r.headers.get('content-length'):0)||0; return n>NAT_MAX?big():r.blob(); }));
+    v.state.nsave=1; have.then(function(b){ if(!b) return; if(b.size>NAT_MAX){ big(); return; } var ext=(String(b.type).split('/')[1]||'').replace('jpeg','jpg').replace('quicktime','mov'); return natSave(b,'workplus-'+Date.now()+(ext?'.'+ext:'')); }).catch(function(){ toast('받지 못했어요 · 다시 눌러 주세요'); }).then(function(){ v.state.nsave=0; }); return; }   /* v10.153 설치 앱 · 검토: 본 것 다시 씀 · 40MB 넘음 = 받기 전 바깥 브라우저 · 두 번 누름 막음 */
   if(!pushIos()){ var a=document.createElement('a'); a.href=msgFileUrl(p.url)+'&dl=1'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); toast('저장을 시작했어요 · 알림창·다운로드에서 확인'); return; }
   var b=v.state.blobU===p.url?v.state.blob:null, btn=v.el.querySelector('.mzmvdl');
   if(!b){ if(v.state.dl){ toast('받는 중이에요 · 잠시만요'); return; } if(btn) btn.classList.add('busy'); toast('받는 중이에요 · 다 받으면 한 번 더 눌러 주세요');
@@ -3090,7 +3094,7 @@ function msgGo(id){ id=Number(id)||0; if(!AUTH||!appStarted||!id||!msgOn()) retu
 /* ================= v10.80 알림 꼭 켜기 (주인 11/06 '모든 워크+는 알림을 무조건') =================
    이 폰(브라우저)이 알림 허용이 아니면 앱 전체를 덮음 (허용하면 바로 사라지고 조용히 등록 · 폰 설정에서 끄면 앱으로 돌아올 때 다시 덮음)
    못 받는 폰(아이폰 사파리 등) = 홈 화면 앱 안내 · 덮개 위에서도 시트·토스트는 보임 (다른 코드로 접속) */
-function ngateNeed(){ if(!AUTH||!appStarted) return ''; if(!pushOk()) return 'nosup'; var p=Notification.permission; return p==='granted'?'':(p==='denied'?'denied':'ask'); }
+function ngateNeed(){ if(!AUTH||!appStarted) return ''; if(!pushOk()) return 'nosup'; var p=pushPerm(); return p==='granted'?'':(p==='denied'?'denied':'ask'); }
 function ngateSync(){ var k=ngateNeed(), g=$('ngate');
   if(!k){ if(g){ g.remove(); pushSync(); } return; }
   if(!g){ g=document.createElement('div'); g.id='ngate'; g.className='ngate'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); document.body.appendChild(g); }
@@ -3099,6 +3103,7 @@ function ngateSync(){ var k=ngateNeed(), g=$('ngate');
   var and=/Android/.test(navigator.userAgent), ios=pushIos();
   g.innerHTML='<div class="ngic">'+ic('bell')+'</div>'+
     (sam&&k!=='nosup'?ngateSamHtml(k):k==='ask'?'<h2>알림을 켜 주세요</h2><p>워크+는 대화·작업 알림을 꼭 받아야 해요.<br>아래 버튼을 누르고 <b>허용</b>을 눌러 주세요.</p><button class="btn" onclick="pushEnable()">알림 켜기</button>':
+     k==='denied'&&NATIVE?'<h2>알림이 꺼져 있어요</h2><p>워크+는 알림을 켜야 쓸 수 있어요.<br>[설정 열기]를 누르고 <b>알림 허용</b>을 켜 주세요.</p><button class="btn" onclick="natOpenNotif()">설정 열기</button><button class="btn line" style="margin-top:10px" onclick="ngateRe()">다시 확인</button>':   /* v10.153 설치 앱 */
      k==='denied'?'<h2>알림이 꺼져 있어요</h2><p>워크+는 알림을 켜야 쓸 수 있어요.</p><ol>'+
         (and?'<li>폰 <b>설정</b> → <b>애플리케이션</b></li><li><b>S&amp;P 워크+</b> (없으면 <b>Chrome</b>) → <b>알림</b></li><li><b>알림 허용</b> 켜기</li>':
          ios?'<li>아이폰 <b>설정</b> → <b>알림</b></li><li><b>S&amp;P 워크+</b> → <b>알림 허용</b> 켜기</li>':'<li>주소창 왼쪽 <b>자물쇠(사이트 정보)</b> 누르기</li><li><b>알림</b> → <b>허용</b></li>')+
@@ -4010,7 +4015,7 @@ function buildLabels(){ var pages=Math.max(1,Math.min(20,parseInt($('lpages').va
       sh.appendChild(lb); drawQR(lb.querySelector('.qr'),qrUrl(c),px); } pa.appendChild(sh); } }
 function downloadLabels(){ var css=document.querySelector('style').textContent.split('@media print{')[1]||''; css=css.slice(0,css.lastIndexOf('}'));
   var html='<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>SWAP QR 라벨</title><style>body{margin:0;font-family:Pretendard,-apple-system,sans-serif}#printarea{display:block}'+css+'</style></head><body><div id="printarea">'+$('printarea').innerHTML+'</div></body></html>';
-  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); a.download='SWAP_QR라벨.html'; a.click(); }
+  var bl=new Blob([html],{type:'text/html'}); fileSave(bl,'SWAP_QR라벨.html',function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='SWAP_QR라벨.html'; a.click(); }); }   /* v10.153 설치 앱 = 다운로드 폴더 */
 
 /* ================= 추가기능 ================= */
 var ICON_REPORT=ic('cal');   // 업무보고 (SWAP·SWING)
@@ -5238,8 +5243,9 @@ function swSumXlsxOld(){ var v=swSumView(); if(!v||v.state.busy) return; var ym=
   run('swingWorkMonthXlsx',ym).then(function(r){ v.state.busy=false; $('toast').classList.remove('on');
     if(!r||!r.ok){ openSheet('<h3>엑셀을 못 만들었어요</h3><p>'+esc((r&&r.error)||'오류')+'</p>'+(r&&r.url?'<a class="btn" style="text-decoration:none" href="'+esc(r.url)+'" target="_blank" rel="noopener" onclick="closeSheet()">구글 시트 열어서 받기</a>':'<button class="btn" onclick="closeSheet()">확인</button>')); return; }
     try { var bin=atob(r.b64), arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-      var blob=new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), url=URL.createObjectURL(blob), a=document.createElement('a');
-      a.href=url; a.download=r.name||('작업현황_'+ym+'.xlsx'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },30000);
+      var blob=new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      fileSave(blob,r.name||('작업현황_'+ym+'.xlsx'),function(){ var url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download=r.name||('작업현황_'+ym+'.xlsx'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },30000); },true);   /* v10.153 설치 앱 = 다운로드 폴더 */
       haptic([12,40,18]); toast(r.splitting?'받았어요 · 아직 향남·수원으로 나누는 중이라 이번 파일은 예전 합본이에요 — 1~2분 뒤 다시 받아 주세요':(r.left?'받았어요 · 아직 반영 중인 확인 '+r.left+'건은 15분 뒤 다시 받아 주세요':'받았어요 · '+(r.name||''))); } catch(e){ toast('저장 실패: '+e.message); }
     if(swSumView()===v&&v.state.ym===ym) swSumLoadOld(v); })   // 받기 전에 빠진 칸을 채웠을 수 있으니 목록 새로
     .catch(function(e){ v.state.busy=false; toast('엑셀 만들기 실패: '+e.message); }); }
@@ -5341,7 +5347,7 @@ function rpHomeInner(){ var o=rpOut(); if(!o.length) return '';   /* v10.86 [수
   return (o.length?'<button class="rpq'+(e||RP_OUT_MEM?' err':'')+'" onclick="push(\'rp_mine\',{})">'+(s?'<i></i>저장 중 '+s+'건':'')+(s&&e?' · ':'')+(e?'저장 못 한 수리 기록 '+e+'건 · 눌러서 확인':'')+(RP_OUT_MEM?' · 폰 저장 안 됨 (앱을 닫지 마세요)':'')+'</button>':''); }
 function rpHomeSync(){ var e=$('rphome'); if(e) e.innerHTML=rpHomeInner(); var t=$('swtiles'); if(t) t.innerHTML=swHomeTilesInner(); }   /* v10.86 권한이 바뀌면 오른쪽 칸도 */
 /* v10.86 SWING 홈 두 칸 (주인 11/06 "왼쪽에는 검색 오른쪽에는 수리기기 입력 · 반 나눈 것처럼 네모난 박스") — 예전 합계 카드 자리 */
-function swHomeTiles(){ return '<div class="swtiles" id="swtiles">'+swHomeTilesInner()+'</div>'; }
+function swHomeTiles(){ return appCardSlot()+'<div class="swtiles" id="swtiles">'+swHomeTilesInner()+'</div>'; }
 function swHomeTilesInner(){ var sw=SERVER==='swing', rc=sw&&rpCan('repair');   /* v10.134 차례 = 공지사항 · 업무기능 · 검색 · 수리기기 입력 (SWAP = 공지사항 · 업무기능 · 검색은 아래 검색 칸) · 주인 12/03 */
   return ntTile()+'<button class="swtile" onclick="push(\'field\',{})"><span class="swti">'+WK_I+'</span><b>현장 운영</b></button>'+(!sw?'':'<button class="swtile" onclick="push(\'search\',{})"><span class="swti"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><b>검색</b></button>')+
     (rc?'<button class="swtile" onclick="rpStart()"><span class="swti">'+RP_I.qr+'</span><b>수리기기 입력</b></button>'
@@ -6985,8 +6991,9 @@ function swmTab(t){ var v=swSumView(); if(!v||v.state.tab===t) return; haptic(6)
 
 /* ---- 엑셀 받기 (swmXlsx · 금액 = 서버가 부른 사람 권한대로) ---- */
 function swmSaveB64(b64,name){ var bin=atob(b64), arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-  var blob=new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), url=URL.createObjectURL(blob), a=document.createElement('a');
-  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },30000); }
+  var blob=new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  fileSave(blob,name,function(){ var url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },30000); },true); }   /* v10.153 설치 앱 = 다운로드 폴더 */
 function swmXlsx(){ var v=swSumView(); if(!v||v.state.busy) return; var ym=v.state.ym; v.state.busy=true; haptic(10); toast('엑셀 만드는 중…');
   rpRun('swmXlsx',[ym]).then(function(r){ v.state.busy=false; $('toast').classList.remove('on');
       if(!r||!r.ok){ if(r&&r.legacy){ toast('지금은 예전(구글) 작업현황이에요 · 화면을 다시 불러와요'); if(swSumView()===v) swSumLoad(v); return; }
@@ -8317,7 +8324,8 @@ function wllPdfGet(id,how){ var parts=[], meta=null;
     return {id:id,name:String(meta.name||'작업리스트.pdf'),mime:mime,size:Number(meta.size)||arr.length,pages:Number(meta.pages)||0,url:URL.createObjectURL(blob)}; }); }
 function wllPrMine(v,id){ try{ var rr=v.state.run&&v.state.run.r, pd=rr?wllPdfsOf(rr).filter(function(y){ return Number(y.id)===id; })[0]:null; if(!pd) return;   // v10.75 방금 연 것 = 이 화면 출력 기록에 바로 (서버도 남김)
   rr.printed=(rr.printed||[]).concat([{k:pd.kind,by:(AUTH&&AUTH.master)?'마스터':((AUTH&&AUTH.name)||worker||''),at:Date.now(),how:'open'}]); wllDraw(v); }catch(e){} }
-function wllPdfAct(x,how){ if(how==='save'){ var a=document.createElement('a'); a.href=x.url; a.download=x.name; document.body.appendChild(a); a.click(); a.remove(); return true; }
+function wllPdfAct(x,how){ if(NATIVE){ fetch(x.url).then(function(r){ if(!r||!r.ok) throw new Error('x'); return r.blob(); }).then(function(b){ return how==='save'?natSave(b,x.name):natShare([{b:b,name:x.name}],''); }).catch(function(){ toast('PDF를 못 열었어요'); }); return true; }   /* v10.153 설치 앱 = 받기 다운로드 폴더 · 열기 = PDF 앱 고르기 */
+  if(how==='save'){ var a=document.createElement('a'); a.href=x.url; a.download=x.name; document.body.appendChild(a); a.click(); a.remove(); return true; }
   var w=null; try{ w=window.open(x.url,'_blank'); }catch(e){ w=null; } return !!w; }
 function wllBlobFree(v){ var b=v.state.blob||{}; Object.keys(b).forEach(function(k){ try{ URL.revokeObjectURL(b[k].url); }catch(e){} }); v.state.blob={}; }
 /* ⋯ 메뉴 (설계 7-4) — 미리보기 = 어드민·시트·슬랙 안 바꿈 + PDF · 관리 화면 (08:30 · 파일 · 작업예정일 목록) = 예전 환경설정 자리에서 옮김 · 시험 = 마스터급 */
@@ -9251,6 +9259,7 @@ function vpDl(x,l){ if(!l.length){ toast('받을 사진이 없어요'); return; 
     VP_DLC=null; vpSaveFiles(out); }); }
 function vpSaveFiles(out){ var files=null; try{ files=out.map(function(o){ return new File([o.b],o.name,{type:'image/jpeg'}); }); }catch(e){ files=null; }
   if(pushIos()&&files&&navigator.canShare&&navigator.canShare({files:files})){ navigator.share({files:files}).catch(function(){}); return; }
+  if(NATIVE){ natSaveAll(out.map(function(o){ return {b:o.b,name:o.name}; })); return; }   /* v10.153 설치 앱 = 다운로드 폴더 */
   out.forEach(function(o,i){ setTimeout(function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(o.b); a.download=o.name; document.body.appendChild(a); a.click(); setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} a.remove(); },3000); },i*400); });
   toast(out.length+'장 받았어요 · 다운로드 폴더를 확인해 주세요'); }
 
@@ -9297,7 +9306,7 @@ function vpZipName(ym,n,N){ return '사진_'+ym+'_'+n+'of'+N+'.zip'; }
 function vpZipDl(i,quiet){ var v=rpTop('vp_zip'); if(!v||!v.state.plan) return false; var s=v.state, p=s.plan, x=p.parts[i]; if(!x) return false;
   if(Date.now()-p.at>VP_ZOLD){ vpZipLoad(v); toast('받기 주소를 새로 받았어요 · 다시 눌러 주세요'); return false; }
   if(!quiet) haptic(8); var n=Number(x.n)||i+1, a=document.createElement('a'); a.href=vpFile(x.url); a.download=vpZipName(p.ym,n,p.parts.length); a.rel='noopener';
-  document.body.appendChild(a); a.click(); a.remove(); s.got[n]=1;
+  if(NATIVE) natExt(a.href); else { document.body.appendChild(a); a.click(); a.remove(); } s.got[n]=1;   /* v10.153 설치 앱 = 큰 zip 은 바깥 브라우저가 받음 */
   if(!quiet){ toast(n+'/'+p.parts.length+' 받기 시작했어요 · 다운로드 폴더를 확인해 주세요'); vpZipDraw(v); }
   return true; }
 function vpZipAll(){ var v=rpTop('vp_zip'); if(!v||!v.state.plan||v.state.all) return; var s=v.state, p=s.plan, N=p.parts.length;
@@ -9338,9 +9347,11 @@ function swGalShare(){ var v=stack[stack.length-1]; var st=v.state; var all=swPh
   swSharePhotos(all,''); }   // 글자 없이 사진만 공유 (채널은 슬랙에서 고름)
 function swSharePhotos(entries,text){ toast('사진 준비 중…');
   Promise.all(entries.map(function(p){ return swGet(p.id).then(function(b){ return b?new File([b],p.name||swFileName(p.ts),{type:'image/jpeg'}):null; }); })).then(function(files){ files=files.filter(Boolean); if(!files.length){ toast('공유할 사진이 없습니다'); return; }
+    if(NATIVE){ natShare(files.map(function(f){ return {b:f,name:f.name}; }),text).then(function(ok){ if(ok) haptic([12,40,18]); }); return; }   /* v10.153 설치 앱 = 앱 공유 창 */
     if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){ navigator.share({files:files}).then(function(){ haptic([12,40,18]); }).catch(function(e){ if(e&&e.name!=='AbortError') swShareFallback(files,text); }); }
     else swShareFallback(files,text); }); }
-function swShareFallback(files,text){ files.forEach(function(f,i){ setTimeout(function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },2000); }, i*400); });
+function swShareFallback(files,text){ if(NATIVE){ natSaveAll(files.map(function(f){ return {b:f,name:f.name}; })); return; }   /* v10.153 */
+  files.forEach(function(f,i){ setTimeout(function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },2000); }, i*400); });
   toast('이 브라우저는 바로 공유가 안 돼서 사진을 내려받았어요'); }
 function swOpenPhoto(id){ if(!can(SERVER+'.gallery')){ lockToast(); return; } var p=swPhotos().filter(function(x){ return x.id===id; })[0]; if(!p){ toast('사진을 열 수 없습니다'); return; }
   swGet(id).then(function(b){ if(!b){ toast('사진을 열 수 없습니다'); return; } var u=URL.createObjectURL(b);
@@ -9714,11 +9725,16 @@ function stockPickGo(row){ var v=permView('stocksync'); if(!v||!v.state.pick) re
 /* PUSHME = 지난번 받은 내 알림 상태 (알림을 눌러 바로 열 때도 야간·미보고를 알게) · ?go=report&d=날짜 = 알림을 눌러 엶 */
 var PUSHME=(function(){ var p=lsGet('pushme'); return (p&&AUTH&&p.c===lsCodeHash(AUTH.code))?p.me:null; })(), PUSH_WD='일월화수목금토',
     GO_PARAM=(new URLSearchParams(location.search).get('go')||''), GO_D=(new URLSearchParams(location.search).get('d')||'');
-function pushOk(){ return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window; }
+/* v10.153 안드로이드 설치 앱 (SNPNative 다리 · FCM) = NATIVE · 웹 알림·서비스 워커 구독 대신 다리로 (웹은 그대로) */
+var NATIVE=!!(window.SNPNative&&typeof window.SNPNative.ver==='function');
+function pushOk(){ if(NATIVE) return true; return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window; }
+/* 알림 권한 읽기·묻기 (웹 = Notification · 설치 앱 = 다리 notifState·askNotif) */
+function pushPerm(){ if(NATIVE){ var s=''; try{ s=String(window.SNPNative.notifState()); }catch(e){ s=''; } return s==='granted'||s==='denied'?s:'default'; } return Notification.permission; }
+function pushAsk(){ if(NATIVE) return natCall('askNotif',180000).then(function(o){ return (o&&o.state)||pushPerm(); },function(){ return pushPerm(); }); return Notification.requestPermission(); }
 function pushIos(){ return /iPhone|iPad|iPod/.test(navigator.userAgent); }
 function b64uToU8(s){ s=String(s||'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var r=atob(s), u=new Uint8Array(r.length); for(var i=0;i<r.length;i++) u[i]=r.charCodeAt(i); return u; }
 /* 이 폰 구독이 지금 서버 키로 만든 건가 (서버 키가 바뀌면 다시 구독) */
-function pushSameKey(sub,key){ try{ var k=sub.options&&sub.options.applicationServerKey; if(!k||!key) return true; var a=new Uint8Array(k), b=b64uToU8(key); if(a.length!==b.length) return false; for(var i=0;i<a.length;i++){ if(a[i]!==b[i]) return false; } return true; }catch(e){ return true; } }
+function pushSameKey(sub,key){ try{ if(sub&&/^fcm:/.test(String(sub.endpoint||''))) return true; var k=sub.options&&sub.options.applicationServerKey; if(!k||!key) return true; var a=new Uint8Array(k), b=b64uToU8(key); if(a.length!==b.length) return false; for(var i=0;i<a.length;i++){ if(a[i]!==b[i]) return false; } return true; }catch(e){ return true; } }
 function pushDevLabel(){ var u=navigator.userAgent; return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'PC':'폰'; }
 function pushMD(d){ var p=String(d).split('-'); var x=new Date(+p[0],+p[1]-1,+p[2]); return (+p[1])+'/'+(+p[2])+'('+PUSH_WD[x.getDay()]+')'; }
 function pushPlanTxt(pl){ if(!pl) return '지정 안 함'; var w=[1,2,3,4,5,6,0].filter(function(d){ return (pl.wd||[]).indexOf(d)>=0; }).map(function(d){ return PUSH_WD[d]; }).join('');
@@ -9727,14 +9743,17 @@ function pushWhen(pl){ return pl&&pl.sh==='night'?'출근한 다음 날 아침 7
 function pushRule(pl){ return pushWhen(pl)+'부터 그 날짜 업무보고를 보낼 때까지 8시간마다 알림이 와요 (최대 3일).'; }   // v10.31
 /* 서비스 워커 준비 (sw.js 를 못 받았으면 영영 안 끝나서 6초 제한) */
 function pushReady(){ return Promise.race([navigator.serviceWorker.ready,new Promise(function(res,rej){ setTimeout(function(){ rej(new Error('알림 준비가 안 됐어요 · 앱을 껐다 다시 열어 주세요')); },6000); })]); }
-function pushSub(){ if(!pushOk()) return Promise.resolve(null); return pushReady().then(function(reg){ return reg.pushManager.getSubscription(); }).catch(function(){ return null; }); }
+function pushSub(){ if(NATIVE) return natSub(); if(!pushOk()) return Promise.resolve(null); return pushReady().then(function(reg){ return reg.pushManager.getSubscription(); }).catch(function(){ return null; }); }
 /* 앱을 열 때: 내 알림 상태를 받고, 이 폰이 알림을 허용했는데 서버에 없거나 서버 키가 바뀌었으면 조용히 다시 등록 */
 function pushSync(){ if(!AUTH) return Promise.resolve();
   return pushSub().then(function(s){ return run('pushMine',s?s.endpoint:'').then(function(me){ pushMeSet(me); lsSet('pushAt',Date.now());
-      if(!pushOk()||Notification.permission!=='granted') return;
+      if(apkAndWeb()&&me&&me.apk){ if(s&&me.here) return run('pushUnsubscribe',s.endpoint).then(function(m2){ pushMeSet(m2); },function(){}); return; }   /* v10.153 검토: 이 코드에 설치 앱이 있으면 안드로이드 크롬은 등록 안 함·빼기 (두 번 울림 X · 서버 0.9.64 pushMine.apk) */
+      if(!pushOk()||pushPerm()!=='granted') return;
       if(s&&me.here&&(!me.key||pushSameKey(s,me.key))) return;
       return pushEnableQuiet(); /* v10.80 알림 꼭 켜기: 허용된 폰은 늘 등록 (예전: 작업보고 지정 안 됐거나 이 폰에서 끈 폰은 그대로) */ }); }).catch(function(){}).then(function(){ pushRedraw(); }); }
-function pushEnableQuiet(){ return Promise.all([run('pushKey'),pushReady()]).then(function(r){ var key=r[0].key, reg=r[1];
+function pushEnableQuiet(){ if(NATIVE) return natTok().then(function(t){ if(!t) throw new Error('알림 등록 실패 · 앱을 껐다 다시 열어 주세요'); return run('pushSubscribe',{endpoint:'fcm:'+t,keys:{}},'APK'); })   /* v10.153 설치 앱 = FCM 토큰 (서버 0.9.64 push_sub 그대로) */
+  .then(function(me){ if(!me||me.ok===false) throw new Error((me&&me.error)||'알림 등록 실패'); pushMeSet(me); return me; });
+  return Promise.all([run('pushKey'),pushReady()]).then(function(r){ var key=r[0].key, reg=r[1];
     return reg.pushManager.getSubscription().then(function(s){ if(s&&!pushSameKey(s,key)) return s.unsubscribe().then(function(){ return null; }); return s; })
       .then(function(s){ return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(key)}); }); })
   .then(function(sub){ return run('pushSubscribe',sub.toJSON(),pushDevLabel()); })
@@ -9742,10 +9761,10 @@ function pushEnableQuiet(){ return Promise.all([run('pushKey'),pushReady()]).the
 /* [알림 켜기] — 버튼을 누른 그 순간에 권한을 물어야 해서(아이폰) 다른 창을 거치지 않고 바로 부름 */
 function pushEnable(){ haptic(8);
   if(!pushOk()){ pushNoSupport(); return; }
-  if(Notification.permission==='denied'){ toast('이 폰에서 알림이 막혀 있어요 · 폰 설정에서 이 앱 알림을 허용해 주세요'); return; }
-  var ask; try{ ask=Notification.requestPermission(); }catch(e){ ask=null; }
+  if(!NATIVE&&pushPerm()==='denied'){ toast('이 폰에서 알림이 막혀 있어요 · 폰 설정에서 이 앱 알림을 허용해 주세요'); return; }   /* v10.153 설치 앱 = 막혀 있으면 앱이 알림 설정을 엶 (askNotif) */
+  var ask; try{ ask=pushAsk(); }catch(e){ ask=null; }
   toast('알림 켜는 중…');
-  Promise.resolve(ask).then(function(p){ p=p||Notification.permission; if(p!=='granted') throw new Error(p==='denied'?'알림이 막혔어요 · 폰 설정에서 이 앱 알림을 허용해 주세요':'알림을 허용해야 받을 수 있어요'); return pushEnableQuiet(); })
+  Promise.resolve(ask).then(function(p){ p=p||pushPerm(); if(p!=='granted') throw new Error(p==='denied'?'알림이 막혔어요 · 폰 설정에서 이 앱 알림을 허용해 주세요':'알림을 허용해야 받을 수 있어요'); return pushEnableQuiet(); })
     .then(function(){ lsSet('pushoff',0); haptic([10,30,10]); toast('이 폰에서 알림을 켰어요'); pushRedraw(); ngateSync(); })
     .catch(function(e){ toast((e&&e.message)||'알림 켜기 실패'); pushRedraw(); ngateSync(); }); }
 function pushDisable(){ haptic(8);
@@ -9756,7 +9775,7 @@ function pushTestSelf(){ haptic(8); toast('테스트 알림 보내는 중…');
 function pushNoSupport(){ openSheet('<h3>이 폰에서는 알림을 못 받아요</h3><p>'+(pushIos()?'아이폰은 <b>홈 화면에 추가한 앱</b>에서만 알림을 받을 수 있어요 (iOS 16.4 이상). 사파리 아래 <b>공유</b> → <b>홈 화면에 추가</b> 후, 홈 화면의 앱으로 열어서 다시 켜 주세요.':'이 브라우저는 웹 알림을 지원하지 않아요. 크롬으로 열거나 앱을 홈 화면에 설치해 주세요.')+'</p><button class="btn" onclick="closeSheet()">확인</button>'); }
 /* 환경설정 카드 (지정됐거나 이 코드로 알림을 켠 폰이 있거나 마스터일 때) */
 function pushCardShow(){ return !!AUTH&&(isMasterLike()||!!(PUSHME&&(PUSHME.plan||PUSHME.devices))); }   // v10.59 부마스터도
-function pushCardHtml(){ var me=PUSHME||{}, pl=me.plan, ok=pushOk(), perm=ok?Notification.permission:'', on=ok&&!!me.here&&perm==='granted';
+function pushCardHtml(){ var me=PUSHME||{}, pl=me.plan, ok=pushOk(), perm=ok?pushPerm():'', on=ok&&!!me.here&&perm==='granted';
   return '<h3>작업보고 알림</h3>'+   // v10.67 주인 10/26: 제목 아래 부제목 (대상 안내·알림 규칙) 없앰
     ((me.pend||[]).length?'<div class="muted" style="margin:8px 0 0;font-size:13.5px;color:var(--danger)"><b>'+me.pend.map(function(x){ return pushMD(x); }).join(', ')+' 작업보고를 아직 안 했어요</b> · 관리 → 업무보고</div>':'')+
     '<div class="muted" style="margin:8px 0 0;font-size:13.5px">이 폰: <b>'+(!ok?'알림 못 받음'+(pushIos()?' (홈 화면 앱에서만)':''):(on?'알림 켜짐':(perm==='denied'?'알림 막힘 · 폰 설정에서 허용':'알림 꺼짐')))+'</b>'+(me.devices?' · 알림 켠 폰 '+me.devices+'대':'')+'</div>'+
@@ -9769,7 +9788,7 @@ function pushRedraw(){ var v=stack[stack.length-1]; if(!v) return; if(v.name==='
     else if(st.cfg) reportRedraw(v); } }
 /* 지정됐는데 이 폰은 아직 알림을 안 켰으면 하루 한 번 물어봄 (알림 켜기 = 바로 권한 물음) */
 function pushPrompt(){ var me=PUSHME; if(me&&me.here&&!sheetOpen&&typeof ncSetupNudge==='function') ncSetupNudge();   // v10.151 알림 켠 안드로이드 = 절전 설정 안내
-  if(!me||!me.plan||me.here||sheetOpen) return; if(pushOk()&&Notification.permission==='denied') return;
+  if(!me||!me.plan||me.here||sheetOpen) return; if(pushOk()&&pushPerm()==='denied') return;
   var k='pushask:'+todayISO(0); if(lsGet(k)) return; lsSet(k,1);
   if(!pushOk()){ openSheet('<h3>작업보고 알림</h3><p>마스터가 작업보고 알림 대상으로 정했어요 (<b>'+esc(pushPlanTxt(me.plan))+'</b>).<br>'+(pushIos()?'아이폰은 <b>홈 화면에 추가한 앱</b>에서만 알림을 받을 수 있어요. 사파리 <b>공유</b> → <b>홈 화면에 추가</b> 후 그 앱으로 열면 알림을 켤 수 있어요.':'이 브라우저는 알림을 못 받아요. 크롬으로 열거나 앱을 설치해 주세요.')+'</p><button class="btn" onclick="closeSheet()">확인</button>'); return; }
   openSheet('<h3>작업보고 알림을 켜 주세요</h3><p>마스터가 작업보고 알림 대상으로 정했어요 (<b>'+esc(pushPlanTxt(me.plan))+'</b>).<br>업무보고를 안 보내면 '+pushRule(me.plan)+'</p>'+
@@ -9781,14 +9800,131 @@ function pushGoReport(d){ if(!AUTH||!appStarted) return; d=/^\d{4}-\d{2}-\d{2}$/
   if(sheetOpen) closeSheet();
   var go=function(n){ var top=stack[stack.length-1]; if(top&&top.name==='report'){ if(d&&top.state.date!==d) reportOpen(top,d,true); else if(d) top.state.pinned=true; return; } if(animating&&n<10){ setTimeout(function(){ go(n+1); },200); return; } push('report',d?{d:d}:{}); };
   if(SERVER!==sv){ setServer(sv); tabTo('home'); if(hDepth>0) hBack(hDepth); setTimeout(function(){ go(0); },500); } else setTimeout(function(){ go(0); },250); }   // goTab('home') 은 이미 홈이면 아무것도 안 해서 다른 서버 홈이 남음 → 새로 그림
-if('serviceWorker' in navigator){ try{ navigator.serviceWorker.addEventListener('message',function(e){ if(e.data&&e.data.ring){ ringFrom(e.data); return; }   /* v10.140 */ if(e.data&&e.data.badge){ if(e.data.m&&appStarted&&AUTH){ var ov=stack[stack.length-1]; if(!(ov&&ov.name==='msg_room'&&Number(ov.params.id)===Number(e.data.m.room)&&!document.hidden)) msgPushCache(e.data.m); } if(appStarted&&AUTH){ var tv=stack[stack.length-1]; if(tv&&tv.name==='msg'&&tv.refresh) tv.refresh(); else msgBadgeTick(); } return; }   /* v10.89 새 대화 알림 = 탭 빨간 숫자 바로 (30초 안 기다림) */ if(e.data&&e.data.go==='msg'){ var r=0; try{ r=Number(new URL(e.data.url||'',location.href).searchParams.get('room'))||0; }catch(x){} msgGo(r); return; }   // v10.80 메신저 알림
+/* v10.153 서비스 워커 메시지 (e.data) = 이름 붙인 함수 · 설치 앱 알림 (snpnative 이벤트) 도 같은 길 */
+function pushMsgIn(e){ if(e.data&&e.data.ring){ ringFrom(e.data); return; }   /* v10.140 */ if(e.data&&e.data.badge){ if(e.data.m&&appStarted&&AUTH){ var ov=stack[stack.length-1]; if(!(ov&&ov.name==='msg_room'&&Number(ov.params.id)===Number(e.data.m.room)&&!document.hidden)) msgPushCache(e.data.m); } if(appStarted&&AUTH){ var tv=stack[stack.length-1]; if(tv&&tv.name==='msg'&&tv.refresh) tv.refresh(); else msgBadgeTick(); } return; }   /* v10.89 새 대화 알림 = 탭 빨간 숫자 바로 (30초 안 기다림) */ if(e.data&&e.data.go==='msg'){ var r=0; try{ r=Number(new URL(e.data.url||'',location.href).searchParams.get('room'))||0; }catch(x){} msgGo(r); return; }   // v10.80 메신저 알림
   if(e.data&&e.data.nt){ if(appStarted&&AUTH){ ntCountLoad(); var ntv=rpTop('nt'); if(ntv&&!document.hidden) ntLoad(ntv); } return; }   // v10.134 새 공지 알림이 옴 = 숫자 다시
   if(e.data&&e.data.go==='nt'){ var nsv2=''; try{ nsv2=new URL(e.data.url||'',location.href).searchParams.get('sv')||''; }catch(x){} ntGo(nsv2); return; }   // v10.134 공지 알림 누름
   if(e.data&&e.data.go==='dep'){ depGo(); return; }
   if(e.data&&(e.data.go==='cmp'||e.data.go==='cmp_adm')){ cpGoUrl(e.data.url); return; }   // v10.147 민원 알림 (새 민원 = 담당 · 확인 필요 = 관리자)   // v10.143 배치 사진 안 올림 알림 (관리자 이상)
   if(e.data&&e.data.go==='rp_req'){ rpqGo(); return; }
   if(e.data&&e.data.go==='ws'){ var wsv=''; try{ wsv=new URL(e.data.url||'',location.href).searchParams.get('sv')||''; }catch(x){} wsGo(wsv); return; }   // v10.102 근무 수정 요청 알림   // v10.93 새 품의서 알림
-  if(e.data&&e.data.go==='report'){ var d=''; try{ d=new URL(e.data.url||'',location.href).searchParams.get('d')||''; }catch(x){} pushGoReport(d); } }); }catch(e){} }
+  if(e.data&&e.data.go==='report'){ var d=''; try{ d=new URL(e.data.url||'',location.href).searchParams.get('d')||''; }catch(x){} pushGoReport(d); } }
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.addEventListener('message',pushMsgIn); }catch(e){} }
+/* ================= v10.153 안드로이드 설치 앱 (주인 12/07 '카톡처럼 잠금 중에도 알림') =================
+   설치 앱 = 이 웹앱을 WebView 로 엶 + window.SNPNative 다리 (FCM 알림은 앱이 직접 울림) · 아이폰 = 그대로 (홈 화면 앱)
+   다리 → 앱: ver · verName · token(cb) · notifState · askNotif(cb) · batteryOk · askBattery · openNotifSettings · openAppSettings · installApk(url) · saveFile · shareFiles · openExternal
+   앱 → 다리 이벤트 'snpnative' {type:'push'|'go'|'resume'|'token'} · 앱 시작 전 = 버림 */
+var NAT_CB={}, NAT_N=0, NAT_TOK='', NAT_MAX=40*1024*1024, NAT_URL_RE=/^\.\/\?go=[a-z_]+(&[a-z]+=[A-Za-z0-9_-]{1,40})*$/;
+function natCall(m,ms){ return new Promise(function(res,rej){ var S=window.SNPNative, id='n'+(++NAT_N)+'x'+Date.now().toString(36), t=0;
+  if(!S||typeof S[m]!=='function'){ rej(new Error('앱 기능 없음')); return; }
+  NAT_CB[id]=function(o){ clearTimeout(t); res(o); };
+  t=setTimeout(function(){ if(NAT_CB[id]){ delete NAT_CB[id]; rej(new Error('앱 응답 없음')); } },ms||30000);
+  try{ S[m](id); }catch(e){ clearTimeout(t); delete NAT_CB[id]; rej(e); } }); }
+function __snpNativeCb(id,j){ var f=NAT_CB[id]; if(!f) return; delete NAT_CB[id]; var o=j; if(typeof j==='string'){ try{ o=JSON.parse(j); }catch(e){ o=null; } } f(o&&typeof o==='object'?o:{}); }
+function natTokOk(t){ return typeof t==='string'&&/^[A-Za-z0-9_:\-]{20,900}$/.test(t); }
+function natTok(){ if(NAT_TOK) return Promise.resolve(NAT_TOK);
+  return natCall('token',20000).then(function(o){ if(o&&o.ok&&natTokOk(o.token)){ NAT_TOK=o.token; return NAT_TOK; } return ''; },function(){ return ''; }); }
+/* pushSub 모양 (endpoint 'fcm:토큰' · 끄기 = 서버에서만 지움) */
+function natSub(){ return natTok().then(function(t){ if(!t) return null; var ep='fcm:'+t; return { endpoint:ep, keys:{}, unsubscribe:function(){ return Promise.resolve(true); }, toJSON:function(){ return {endpoint:ep,keys:{}}; } }; }); }
+function natVer(){ try{ return Number(window.SNPNative.ver())||0; }catch(e){ return 0; } }
+function natBattery(){ try{ return !!window.SNPNative.batteryOk(); }catch(e){ return true; } }
+function natOpenNotif(){ haptic(6); try{ window.SNPNative.openNotifSettings(); }catch(e){} }
+function natAppSettings(){ haptic(6); try{ window.SNPNative.openAppSettings(); }catch(e){} }
+function natAskBattery(){ haptic(6); try{ window.SNPNative.askBattery(); }catch(e){} }
+function natExt(u){ try{ window.SNPNative.openExternal(String(u)); return true; }catch(e){ return false; } }
+/* 알림 누름 주소 './?go=…' → 서비스 워커 notificationclick 과 같은 {go, url} */
+function natGoOf(rel){ rel=String(rel||''); if(!NAT_URL_RE.test(rel)) return null; var url=''; try{ url=new URL(rel,location.href).href; }catch(e){ return null; }
+  return { go:/[?&]go=msg&/.test(url)?'msg':(/[?&]go=rp_req(&|$)/.test(url)?'rp_req':(/[?&]go=ws&/.test(url)?'ws':(/[?&]go=nt&/.test(url)?'nt':(/[?&]go=dep(&|$)/.test(url)?'dep':(/[?&]go=cmp_adm(&|$)/.test(url)?'cmp_adm':(/[?&]go=cmp(&|$)/.test(url)?'cmp':'report')))))), url:url }; }
+/* 앱이 받은 알림 (앱이 이미 울림) → 서비스 워커가 열린 앱에 보내던 것과 같게: 대화 = 빨간 숫자·방 저장본 · 공지 = 숫자 (앱 소리 X) */
+function natPushOf(d){ if(typeof d==='string'){ try{ d=JSON.parse(d); }catch(e){ d=null; } } if(!d||typeof d!=='object') return null;
+  var u=typeof d.url==='string'?d.url:'';
+  if(/^\.\/\?go=msg&room=\d{1,12}$/.test(u)){ var m=d.m&&typeof d.m==='object'&&typeof d.m.text==='string'&&Number(d.m.id)>0&&Number(d.m.room)>0&&('./?go=msg&room='+Number(d.m.room))===u?d.m:null; return m?{badge:1,m:m}:{badge:1}; }
+  if(/^\.\/\?go=nt&sv=(swap|swing)$/.test(u)) return {nt:1};
+  return null; }
+function natEv(d){ if(!NATIVE||!d||typeof d!=='object') return; var t=d.type, x;
+  if(t==='go'&&!(appStarted&&AUTH)){ x=natGoOf(d.url); if(x) natEv._go=x; return; }   /* 검토: 앱 시작 전 알림 누름 = 마지막 것 기억 → natStart */
+  if(!appStarted||!AUTH) return;
+  if(t==='resume'){ appCardSync(); ngateSync(); if(LG_ST!=='ok') lgateSync(); apkLoad(); if(pushPerm()==='granted'&&!(PUSHME&&PUSHME.here)) pushSync(); return; }
+  if(t==='token'){ if(natTokOk(d.token)){ NAT_TOK=d.token; pushSync(); } return; }
+  if(t==='push'){ x=natPushOf(d.data); if(x) pushMsgIn({data:x}); return; }
+  if(t==='go'){ x=natGoOf(d.url); if(x) pushMsgIn({data:x}); } }
+window.addEventListener('snpnative',function(e){ try{ natEv(e&&e.detail); }catch(x){} });
+/* 받기·공유 (설치 앱 = WebView 는 <a download>·navigator.share 를 못 씀 → 다리) */
+function natB64(b){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ var s=String(r.result||''), i=s.indexOf(','); res(i>=0?s.slice(i+1):''); }; r.onerror=function(){ rej(r.error||new Error('read')); }; r.readAsDataURL(b); }); }
+function natSave(b,name,quiet){ if(!b||(Number(b.size)||0)>NAT_MAX){ toast(b?'파일이 너무 커요 (40MB까지)':'저장하지 못했어요'); return Promise.resolve(false); }
+  return natB64(b).then(function(s){ var ok=String(window.SNPNative.saveFile(String(name||('workplus-'+Date.now())),String(b.type||'application/octet-stream'),s))==='ok';
+    if(!ok) toast('저장하지 못했어요'); else if(!quiet) toast('다운로드 폴더에 저장했어요'); return ok; }).catch(function(){ toast('저장하지 못했어요'); return false; }); }
+/* 여러 개 차례로 (사진 받기) · 끝에 한 번 알림 */
+function natSaveAll(list){ var n=0, i=0; var next=function(){ if(i>=list.length){ toast(n?(n===list.length?n+'개 다운로드 폴더에 저장했어요':n+'개 저장 · '+(list.length-n)+'개 실패'):'저장하지 못했어요'); return Promise.resolve(n); }
+    var o=list[i++]; return natSave(o.b,o.name,true).then(function(ok){ if(ok) n++; return next(); }); }; return next(); }
+/* 받기 한 곳으로: 웹 = 예전 길 (web 함수) 그대로 · 설치 앱 = 다운로드 폴더 */
+function fileSave(b,name,web,quiet){ if(!NATIVE){ web(); return; } natSave(b,name,quiet); }
+function natShare(list,text){ var tot=0; list.forEach(function(o){ tot+=Number(o.b&&o.b.size)||0; }); if(tot>NAT_MAX){ toast('파일이 너무 커요 (40MB까지)'); return Promise.resolve(false); }
+  return Promise.all(list.map(function(o){ return natB64(o.b); })).then(function(bs){
+    var arr=list.map(function(o,i){ return {name:String(o.name||('file'+i)),mime:String(o.b.type||'application/octet-stream'),b64:bs[i]}; });
+    var ok=String(window.SNPNative.shareFiles(JSON.stringify(arr),String(text||'')))==='ok'; if(!ok) toast('공유하지 못했어요'); return ok; }).catch(function(){ toast('공유하지 못했어요'); return false; }); }
+/* ---- 짧은 카드 (홈 위 · 환경설정 · 알림 점검): 알림 허용 → 배터리 제한 풀기 · 새 버전 · (안드로이드 크롬 = 설치 앱 안내) ---- */
+var APK_API='https://snp-api.apertureswap.workers.dev', APK_DL=APK_API+'/apk/workplus.apk', APK_LAST=null;
+function apkAndWeb(){ var u=String(navigator.userAgent||''); return !NATIVE&&/Android/i.test(u)&&!/iPhone|iPad|iPod/.test(u); }
+function apkWant(){ return NATIVE||apkAndWeb(); }
+function apkUrl(d){ var u=d&&typeof d.url==='string'?d.url:''; return u.indexOf(APK_API+'/')===0?u:APK_DL; }
+/* /apk/latest = 6시간에 한 번 (이 폰 저장) · 실패 = 그냥 둠 */
+function apkLoad(){ if(!apkWant()||typeof fetch!=='function') return Promise.resolve(); var c=lsGet('apkl'), at=c?Number(c.at)||0:0, now=Date.now();
+  if(c&&c.d&&typeof c.d==='object') APK_LAST=c.d;
+  if(c&&now-at<21600000&&now>=at){ appCardSync(); return Promise.resolve(); }
+  return fetch(APK_API+'/apk/latest',{method:'GET',credentials:'omit',cache:'no-store'}).then(function(r){ return r&&r.ok?r.json():null; }).then(function(d){
+    d=d&&d.ok===true&&Number(d.ver)>0?{ver:Number(d.ver),name:String(d.name||''),size:Number(d.size)||0,open:d.open===true,note:String(d.note||'').slice(0,80),url:apkUrl(d)}:null;
+    APK_LAST=d; lsSet('apkl',{at:Date.now(),d:d}); appCardSync(); }).catch(function(){}); }
+function apkUpd(){ return !!(NATIVE&&APK_LAST&&Number(APK_LAST.ver)>natVer()); }
+function apkCardOn(){ return !!(apkAndWeb()&&AUTH&&APK_LAST&&(APK_LAST.open===true||!!(AUTH&&AUTH.master))&&!((Number(lsGet('apklater'))||0)>Date.now())); }
+function apkLater(){ haptic(6); lsSet('apklater',Date.now()+3*86400000); appCardSync(); }
+function apkGet(){ haptic(8); location.href=apkUrl(APK_LAST); }
+function apkInstall(){ haptic(8); try{ window.SNPNative.installApk(apkUrl(APK_LAST)); }catch(e){ toast('설치를 시작하지 못했어요'); } }
+function natCard(h,p,b,f){ return '<div class="card appc"><h3>'+h+'</h3><div class="muted" style="margin:6px 0 0;font-size:13.5px">'+p+'</div><div class="row" style="margin-top:12px"><button class="btn sm" onclick="'+f+'">'+b+'</button></div></div>'; }
+function natCardsHtml(){ if(!NATIVE) return ''; var h='';
+  if(apkUpd()) h+=natCard('새 버전이 있어요','설치 앱 '+esc(APK_LAST.name||'')+(APK_LAST.note?' · '+esc(APK_LAST.note):''),'새 버전 설치','apkInstall()');
+  if(pushPerm()!=='granted') h+=natCard('알림을 허용해 주세요','대화·작업 알림을 받으려면 꼭 허용해야 해요.','알림 허용','pushEnable()');
+  else if(!natBattery()) h+=natCard('배터리 제한을 풀어 주세요 (잠금 중에도 알림)','화면이 꺼져 있어도 알림이 바로 와요.','허용하기','natAskBattery()');
+  return h; }
+function apkCardHtml(){ return '<div class="card appc"><h3>알림이 잘 오는 설치 앱</h3><ol class="apkst"><li><b>[설치 파일 받기]</b> 누르기</li><li><b>\'출처를 알 수 없는 앱\'</b> 허용</li><li>설치 후 앱 열고 <b>알림·배터리</b> 허용</li></ol>'+
+  '<div class="muted" style="margin:8px 0 0;font-size:13.5px">설치 앱을 쓰면 크롬 홈 화면 아이콘은 지워도 돼요</div>'+
+  '<div class="row" style="margin-top:12px;gap:8px"><button class="btn line sm" onclick="apkLater()">나중에</button><button class="btn sm" style="flex:2" onclick="apkGet()">설치 파일 받기</button></div></div>'; }
+function appCardInner(){ return NATIVE?natCardsHtml():(apkCardOn()?apkCardHtml():''); }
+function appCardSlot(id){ return apkWant()?'<div class="appcard" id="'+(id||'appcard')+'">'+appCardInner()+'</div>':''; }
+function appCardSync(){ var h=appCardInner(); ['appcard','appcardm'].forEach(function(id){ var e=$(id); if(e&&e.innerHTML!==h) e.innerHTML=h; });
+  if(NATIVE){ var t=stack[stack.length-1]; if(t&&t.name==='ncheck') ncDraw(t); } }
+/* 알림 점검 (설치 앱): 크게 울리게 폰 설정 (Chrome 안내) 대신 짧은 카드 · 앱 소리 카드 없음 (앱이 직접 울림) */
+function natNcFix(v){ var h=v&&v.el?String(v.el.innerHTML||''):'', i=h.indexOf('<div class="card"><h3>앱이 켜져 있을 때'); if(i<0) return;
+  var c=natCardsHtml(); v.el.innerHTML=h.slice(0,i)+(c||'<div class="card"><h3>이 폰 설정</h3><div class="muted" style="margin:6px 0 0;font-size:13.5px">알림·배터리 설정이 다 됐어요. 화면이 꺼져 있어도 알림이 와요.</div></div>'); }
+/* 위치 꺼짐 (설치 앱) = 'S&P 워크+' 앱 위치 권한 + [설정 열기] */
+function natLgateFix(){ var g=$('lgate'); if(!g||g._k!=='denied'||String(g.innerHTML).indexOf('natAppSettings')>=0) return;
+  g.innerHTML='<div class="ngic">'+ic('pin')+'</div><h2>위치가 꺼져 있어요</h2><p>워크+는 위치를 허용해야 쓸 수 있어요.<br><b>S&amp;P 워크+</b> 앱의 위치 권한을 허용해 주세요.</p><ol><li><b>[설정 열기]</b> 누르기</li><li><b>권한</b> → <b>위치</b></li><li><b>앱 사용 중에만 허용</b></li><li>이 화면으로 돌아오기</li></ol>'+
+    '<button class="btn" onclick="natAppSettings()">설정 열기</button><button class="btn line" id="lgbtn" style="margin-top:10px" onclick="lgateRe()">다시 확인</button><button class="lo" onclick="logoutAsk()">다른 코드로 접속</button>'; }
+/* 위치 확인 (설치 앱 · 검토): WebView permissions.query 는 안드로이드 권한과 안 맞음 → 위치를 직접 물어 봄 (허용된 폰 = 창 없이 통과)
+   처음·예전에 허용 안 됨 = 허용 화면 · 거부 바로 뒤·묻는 중 = 다시 안 물음 (권한 창 닫힘 = resume → 또 물음 되풀이 X) */
+var NAT_LGA=0, NAT_LGNO=0;
+function natLgateSync(){ if(!AUTH||!appStarted){ LG_ST=''; lgateDraw(); return; } if(!navigator.geolocation){ LG_ST='ok'; lgateDraw(); return; }
+  if(LG_ST==='ok') return; var n=Date.now();
+  if(n-NAT_LGA<20000||n-NAT_LGNO<5000){ lgateDraw(); return; }
+  if(LG_ST===''&&!lsGet('natlg')){ LG_ST='ask'; lgateDraw(); return; }
+  lgateAsk(); }
+/* 설치 앱일 때만 한 번: 알림 점검·위치 화면 바꿈 · 새 창 (window.open http) = 바깥 브라우저 */
+function natInit(){ NATIVE=!!(window.SNPNative&&typeof window.SNPNative.ver==='function'); if(!NATIVE||natInit._on) return; natInit._on=1;
+  var lgd=lgateDraw; lgateDraw=function(){ lgd(); if(LG_ST==='ok'){ NAT_LGA=0; if(!lsGet('natlg')) lsSet('natlg',1); } natLgateFix(); };
+  var la=lgateAsk; lgateAsk=function(){ NAT_LGA=Date.now(); la(); };
+  var ln=lgateNo; lgateNo=function(h){ NAT_LGA=0; NAT_LGNO=Date.now(); lsSet('natlg',0); ln(h); };
+  lgateSync=natLgateSync;
+  var ncd=ncDraw; ncDraw=function(v){ ncd(v); natNcFix(v); };
+  ncPhoneState=function(){ var me=PUSHME||{}, perm=pushPerm(); return { ok:true, perm:perm, on:!!me.here&&perm==='granted', devices:me.devices||0 }; };
+  ncLater=function(){ haptic(8); var st=ncPhoneState(); if(!st.on){ toast('먼저 이 폰에서 알림을 켜 주세요'); return; }
+    run('pushTestMe','later').then(function(r){ if(!r||r.ok===false) throw new Error((r&&r.error)||'못 보냈어요');
+      if(!r.later){ toast(r.devices?(r.sent?r.sent+'대에 바로 보냈어요 (10초 미루기 안 됨)':'못 보냈어요'):'알림을 켠 폰이 없어요'); return; }
+      openSheet('<h3>10초 뒤에 시험 알림이 와요</h3><p>지금 <b>홈 버튼</b>을 눌러 앱을 닫고, 폰 화면을 꺼 두고 기다려 보세요.<br>울리면 잘 된 거예요. 안 오면 <b>배터리 제한</b>을 풀어 주세요.</p><button class="btn" onclick="closeSheet()">확인</button>'); })
+    .catch(function(e){ toast((e&&e.message)||'못 보냈어요'); }); };
+  var wo=window.open; window.open=function(u){ var s=''; try{ s=new URL(String(u||''),location.href).href; }catch(e){ s=''; }
+    if(/^https?:\/\//i.test(s)&&natExt(s)) return { closed:false, close:function(){}, focus:function(){} }; return wo?wo.apply(window,arguments):null; }; }
+/* 로그인 뒤 한 번 (startApp): 새 버전·설치 안내 확인 · 카드 */
+function natStart(){ if(!AUTH||!appStarted) return; apkLoad(); if(NATIVE) appCardSync(); if(NATIVE&&natEv._go){ var g=natEv._go; natEv._go=null; pushMsgIn({data:g}); } }
 
 /* ---- 마스터 (v10.59 + 부마스터): 환경설정 → 작업보고 알림 (사람마다 근무·출근 요일·날짜 예외) · v10.56 추가기능에서 환경설정 마스터 줄로 옮김 (주인 요청 6) ---- */
 var ICON_BELL=ic('bell');   // v10.55 그룹 C 4-1: 노란 색 그림 → 같은 세트 종
@@ -9837,7 +9973,7 @@ function ncGuide(ios){
     li('방해 금지 예외','설정 → 알림 → 방해 금지 → 앱 추가 → <b>S&amp;P 워크+</b>·<b>Chrome</b>')+
     li('기본 브라우저 = Chrome','앱 알림은 Chrome 을 거쳐 와요 · 설정 → 애플리케이션 → 기본 앱 선택 → 브라우저 앱 → <b>Chrome</b> · 폰 업데이트 뒤엔 위 절전 설정이 바뀔 수 있으니 한 번 더 확인')+'</ul>'; }
 /* v10.151 안드로이드 = 화면 꺼져도 알림 울리게 폰 설정 안내 (주인 12/07 '잠금 중엔 안 울리고 앱을 열어야 옴' = 삼성 절전이 Chrome 을 재움 · 코드로 못 바꿈) · 알림 켠 폰만 · 하루 한 번 · 3번까지 · [다 했어요] = 그만 */
-function ncSetupNudge(){ if(!AUTH||!appStarted||sheetOpen||stack.length!==1) return; var me=PUSHME; if(!me||!me.here||pushIos()||!/Android/i.test(navigator.userAgent)) return; if(!pushOk()||Notification.permission!=='granted') return;
+function ncSetupNudge(){ if(NATIVE||!AUTH||!appStarted||sheetOpen||stack.length!==1) return;   /* v10.153 설치 앱 = Chrome 절전 안내 대신 짧은 카드 (natCardsHtml) */ var me=PUSHME; if(!me||!me.here||pushIos()||!/Android/i.test(navigator.userAgent)) return; if(!pushOk()||pushPerm()!=='granted') return;
   if(lsGet('ncset')) return; var k='ncsetask:'+todayISO(0), c=Number(lsGet('ncsetn'))||0; if(lsGet(k)||c>=3) return; lsSet(k,1); lsSet('ncsetn',c+1);
   openSheet('<h3>화면 꺼져도 알림 울리게</h3><p>삼성 폰은 배터리를 아끼려고 <b>Chrome</b>을 재워서, 화면이 꺼져 있으면 알림이 안 오고 앱을 열어야 와요.<br>아래 두 가지만 해 주세요 (1분).</p>'+
     '<ul class="hist"><li><span><b>절전 예외</b> · 설정 → 배터리 → 백그라운드 사용 제한 → <b>절전 예외 앱</b>에 <b>Chrome</b>·<b>S&amp;P 워크+</b> 추가 (절전 앱·딥 절전 앱에 있으면 빼기)</span></li>'+
@@ -9939,6 +10075,7 @@ VIEWS.me={ render:function(v){ v.refresh=function(){ VIEWS.me.render(v); return 
     '<div class="card"><h3>서버</h3><div class="seg" style="margin:10px 0 0">'+['swap','swing'].map(function(sv){ var ok=canServer(sv); return '<button class="'+(SERVER===sv?'on':'')+'" '+(ok?'':'disabled style="opacity:.35"')+' onclick="switchServer(\''+sv+'\')">'+sv.toUpperCase()+'</button>'; }).join('')+'</div>'+(canServer('swap')&&canServer('swing')?'':'<p class="muted" style="margin:8px 0 0;font-size:13px">이 코드는 '+SERVER.toUpperCase()+' 서버만 쓸 수 있어요.</p>')+'</div>'+   // v10.67 주인 10/26: '… 화면을 쓰는 중이에요.' 없앰 (한 서버만 되는 코드 안내만 남김)
     '<div class="melb">'+(isAdminUp()?'관리':'목록')+'</div>'+mg+
     opsCardHtml()+   // v10.61 서버 알림 카드 (마스터급 · 관리 줄 아래)
+    (NATIVE?appCardSlot('appcardm'):'')+   /* v10.153 설치 앱 짧은 카드 */
     (pushCardShow()?'<div class="card" id="pushcard">'+pushCardHtml()+'</div>':'')+   // 작업보고 알림 (v10.30)
     (SERVER==='swing'?swSettingsCard():'')+
     (SERVER==='swap'?'<div class="card"><h3>쓰는 법</h3><ul class="hist">'+
@@ -10339,6 +10476,7 @@ function startApp(){ if(appStarted) return; appStarted=true;
   setTimeout(function(){ (KV_BIGP||Promise.resolve()).then(lsPrune); },3000);   // 작업보고 알림 상태 · 지정됐는데 이 폰이 안 켰으면 물어봄 (v10.30) · 정리는 큰 저장본을 다 읽은 뒤 (v10.43)
   if(window.indexedDB&&AUTH&&(AUTH.servers||[]).indexOf('swing')>=0) setTimeout(swPhotoRevive,6000);   // v10.46 숨어 버린 사진을 사진모음에 다시 (SWING 쓰는 사람만 · 사진 DB 를 괜히 만들지 않게)
   setTimeout(vpQKick,2500);   // v10.108 못 올린 차량 사진 (앱 다시 켬 · 로그인 뒤 언제든)
+  if(typeof natStart==='function') setTimeout(natStart,2200);   /* v10.153 설치 앱 새 버전·안드로이드 설치 안내 (/apk/latest 6시간에 한 번) */
   setTimeout(function(){ (KV_BIGP||Promise.resolve()).then(function(){ try{ ['sync:swap','sync:swing','swix'].forEach(function(k){ if(lsHas(k)) lsDelKey('swapc:'+k); }); }catch(e){} }); },3500);   // v10.74 미리받기 없앰 → 남은 기록(sync:서버)·기기 목록(swix) 지움 (큰 저장본을 다 읽은 뒤)
   if(MINV) setTimeout(function(){ minVerGo(); },1500); }   // v10.47 login 답에 minVer 가 있었으면 앱이 다 뜬 뒤 새로 읽기 (로그인 화면에선 안 함 · 안쪽 화면이면 돌아올 때)
 function boot(){ document.body.classList.remove('booting'); try{ history.replaceState({d:0},''); }catch(e){}
@@ -10349,9 +10487,10 @@ function boot(){ document.body.classList.remove('booting'); try{ history.replace
   else { if(AUTH&&!AUTH.auto){ AUTH=null; try{ localStorage.removeItem('swapAuth'); }catch(e){} } showLogin(bye||''); } }
 
 /* ================= 시작 ================= */
+natInit();   /* v10.153 설치 앱 (SNPNative) 이면 한 번 */
 /* PWA: 설치 프롬프트 잡아두기 + 서비스워커 등록 */
 var installEvt=null;
-window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); installEvt=e; var b=$('installbtn'); if(b) b.style.display=''; });
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); if(NATIVE) return; installEvt=e; var b=$('installbtn'); if(b) b.style.display=''; });
 window.addEventListener('appinstalled',function(){ installEvt=null; toast('홈 화면에 설치됐어요'); var b=$('installbtn'); if(b) b.style.display='none'; });
 function installApp(){ if(installEvt){ installEvt.prompt(); installEvt.userChoice.then(function(){ installEvt=null; }); return; }
   var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
