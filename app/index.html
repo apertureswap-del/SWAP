@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>S&amp;P 워크+ 설치</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- v10.156 QR 주소 (주인 12/07): 아이폰 = 웹앱 (../?from=qr · 처음이면 홈 화면 추가 안내) · 안드로이드 = 설치 화면 · 설치 앱 안·PC = 웹앱 -->
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:#191f28;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+  .wrap{max-width:440px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));text-align:center}
+  [hidden]{display:none!important}
+  .logo{width:88px;height:88px;border-radius:20px;box-shadow:0 6px 20px rgba(25,31,40,.14);margin:0 auto 18px;display:block}
+  h1{margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:-.5px}
+  .sub{margin:0 0 22px;color:#5b6573;font-size:15px;line-height:1.5}
+  .btn{display:block;width:100%;padding:17px;border-radius:8px;background:#7820e8;color:#fff;font-weight:700;font-size:17px;text-decoration:none;text-align:center;border:0}
+  .btn:active{background:#5b12b8}
+  .btn.line{background:#fff;color:#333d4b;box-shadow:inset 0 0 0 1.5px #b0b8c1;font-size:15px;padding:13px;margin-top:10px}
+  .hint{margin:0 0 18px;padding:14px;border-radius:8px;background:#fff4e5;color:#8a4b00;font-size:15px;line-height:1.5;text-align:left}
+  .steps{list-style:none;margin:22px 0 0;padding:0;text-align:left}
+  .steps li{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:15.5px;line-height:1.45;border-top:1px solid #e5e8eb}
+  .steps li:first-child{border-top:0}
+  .steps i{flex:0 0 28px;height:28px;border-radius:50%;background:#f1e9ff;color:#7820e8;font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .note{margin:18px 0 0;color:#5b6573;font-size:13.5px;line-height:1.5}
+  .web{display:inline-block;margin-top:22px;padding:8px 6px;color:#5b6573;font-size:14px}
+  .go{color:#5b6573;font-size:15px}
+</style>
+</head>
+<body>
+<main class="wrap" id="wait">
+  <img class="logo" src="../icon-192.png" alt="" width="88" height="88">
+  <p class="go" id="waitt">여는 중…</p>
+  <noscript>
+    <h1>S&amp;P 워크+</h1>
+    <p class="sub">아이폰·PC는 웹앱으로, 안드로이드는 설치 파일로 열어 주세요.</p>
+    <a class="btn" href="../">웹앱 열기</a>
+    <a class="btn line" href="https://snp-api.apertureswap.workers.dev/apk/workplus.apk">안드로이드 설치 파일 받기</a>
+  </noscript>
+</main>
+<main class="wrap" id="and" hidden>
+  <img class="logo" src="../icon-192.png" alt="" width="88" height="88">
+  <h1>S&amp;P 워크+ 설치</h1>
+  <p class="sub">안드로이드 폰에 워크+ 앱을 설치해 주세요.</p>
+  <div class="hint" id="inapp" hidden>
+    <b>카카오톡 안에서 열렸다면:</b> 오른쪽 위 <b>⋮</b> → <b>'다른 브라우저로 열기'</b>를 눌러 주세요.
+    <a class="btn line" id="tochrome" href="#">크롬으로 열기</a>
+  </div>
+  <a class="btn" id="dl" href="https://snp-api.apertureswap.workers.dev/apk/workplus.apk">설치 파일 받기</a>
+  <ol class="steps">
+    <li><i>1</i><span><b>[설치 파일 받기]</b> 누르기</span></li>
+    <li><i>2</i><span><b>'출처를 알 수 없는 앱'</b> 허용 → <b>설치</b></span></li>
+    <li><i>3</i><span>앱 열고 <b>알림·배터리</b> 허용</span></li>
+  </ol>
+  <p class="note">설치 앱을 쓰면 크롬 홈 화면 아이콘은 지워도 돼요</p>
+  <a class="web" href="../">설치 없이 웹으로 열기</a>
+</main>
+<script>
+/* QR 주소 갈림길 (ES5 · 바깥 파일 없음) — 아이폰·아이패드 = 웹앱 (처음이면 홈 화면 추가 안내) · 안드로이드 = 설치 화면 · 설치 앱 안·PC = 웹앱 */
+var QR_APK='https://snp-api.apertureswap.workers.dev/apk/workplus.apk';
+function qrKind(ua,touch,nat){ ua=String(ua||'');
+  if(/ SNPApp\//.test(ua)||nat) return 'app';
+  if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&touch>1)) return 'ios';
+  if(/Android/i.test(ua)) return 'and';
+  return 'pc'; }
+function qrInApp(ua){ return /KAKAOTALK|NAVER|\bLine\/|Instagram|FBAN|FBAV|; wv\)/i.test(String(ua||'')); }
+function qrChrome(href){ var h=String(href||'').split('#')[0], u=h.replace(/^https?:\/\//,''); return 'intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(h)+';end'; }
+/* 아이폰 카카오톡 안 = 사파리로 내보냄 (안 되면 1.5초 뒤 그대로 웹앱) · 주소 = 이 폴더의 위 (…/SWAP/?from=qr) */
+function qrKakaoOut(href){ var h=String(href||'').split(/[?#]/)[0].replace(/[^\/]*$/,'').replace(/[^\/]+\/$/,''); return 'kakaotalk://web/openExternal?url='+encodeURIComponent(h+'?from=qr'); }
+function qrGo(){ var n=window.navigator||{}, ua=n.userAgent||'', k=qrKind(ua,Number(n.maxTouchPoints)||0,!!window.SNPNative);
+  if(k==='ios'){ if(/KAKAOTALK/i.test(ua)){ location.replace(qrKakaoOut(location.href)); setTimeout(function(){ location.replace('../?from=qr'); },1500); return k; } location.replace('../?from=qr'); return k; }
+  if(k!=='and'){ location.replace('../'); return k; }
+  document.getElementById('wait').hidden=true; document.getElementById('and').hidden=false;
+  if(qrInApp(ua)){ document.getElementById('inapp').hidden=false; document.getElementById('tochrome').href=qrChrome(location.href); }
+  return k; }
+qrGo();
+</script>
+</body>
+</html>
