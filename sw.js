@@ -41,7 +41,8 @@ self.addEventListener('push', function (e) {
   const nt = !msg && !rq && !ws && typeof d.url === 'string' && /^\.\/\?go=nt&sv=(swap|swing)$/.test(d.url);   // v10.134 새 공지 · 누르면 공지사항
   const dp = !msg && !rq && !ws && !nt && d.url === './?go=dep';   // v10.143 배치 사진 안 올림 (SWING 관리자 이상) · 누르면 사진 기록 배치 탭
   const cp = !msg && !rq && !ws && !nt && !dp && typeof d.url === 'string' && /^\.\/\?go=cmp(_adm)?(&id=\d{1,12})?$/.test(d.url);   // v10.147 민원 (새 민원 = 담당 · 확인 필요 = SWING 관리자 이상) · 누르면 민원 화면
-  const url = msg || rq || ws || nt || dp || cp ? d.url : ((typeof d.url === 'string' && /^\.\/\?go=report(&d=\d{4}-\d{2}-\d{2})?$/.test(d.url)) ? d.url : './?go=report');   // 우리 앱 안 주소만
+  const ot = !msg && !rq && !ws && !nt && !dp && !cp && d.url === './?go=out';   // v10.177 출고완료 안 찍은 기기 (SWAP 관리자 이상 · 매일 17시) · 누르면 SWAP 출고준비완료 목록
+  const url = msg || rq || ws || nt || dp || cp || ot ? d.url : ((typeof d.url === 'string' && /^\.\/\?go=report(&d=\d{4}-\d{2}-\d{2})?$/.test(d.url)) ? d.url : './?go=report');   // 우리 앱 안 주소만
   const m = msg && d.m && typeof d.m === 'object' && typeof d.m.text === 'string' && Number(d.m.id) > 0 && Number(d.m.room) > 0 && ('./?go=msg&room=' + Number(d.m.room)) === d.url ? d.m : null;   // v10.92 새 글 (서버 0.9.22 · 짧은 글만) → 방 저장본에 미리
   if (msg) e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage(m ? { badge: 1, m: m } : { badge: 1 }); } catch (x) {} }); if (m && !l.length) return msgCache(m); }).catch(function () {}));   // v10.89 열린 앱 = 탭 빨간 숫자 바로 · v10.92 앱이 열려 있으면 앱이, 닫혀 있으면 여기서 저장본에   // v10.89 열린 앱 = 탭 빨간 숫자 바로
   if (nt) e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage({ nt: 1 }); } catch (x) {} }); }).catch(function () {}));   // v10.134 열린 앱 = 공지 숫자 바로
@@ -86,7 +87,7 @@ self.addEventListener('notificationclick', function (e) {
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
     for (let i = 0; i < list.length; i++) {
       const w = list[i];
-      if (w.url.indexOf(self.registration.scope) === 0 && 'focus' in w) { try { w.postMessage({ go: /[?&]go=msg&/.test(url) ? 'msg' : (/[?&]go=rp_req(&|$)/.test(url) ? 'rp_req' : (/[?&]go=ws&/.test(url) ? 'ws' : (/[?&]go=nt&/.test(url) ? 'nt' : (/[?&]go=dep(&|$)/.test(url) ? 'dep' : (/[?&]go=cmp_adm(&|$)/.test(url) ? 'cmp_adm' : (/[?&]go=cmp(&|$)/.test(url) ? 'cmp' : 'report')))))), url: url }); } catch (x) {} return w.focus(); }
+      if (w.url.indexOf(self.registration.scope) === 0 && 'focus' in w) { try { w.postMessage({ go: /[?&]go=msg&/.test(url) ? 'msg' : (/[?&]go=rp_req(&|$)/.test(url) ? 'rp_req' : (/[?&]go=ws&/.test(url) ? 'ws' : (/[?&]go=nt&/.test(url) ? 'nt' : (/[?&]go=dep(&|$)/.test(url) ? 'dep' : (/[?&]go=cmp_adm(&|$)/.test(url) ? 'cmp_adm' : (/[?&]go=cmp(&|$)/.test(url) ? 'cmp' : (/[?&]go=out(&|$)/.test(url) ? 'out' : 'report'))))))), url: url }); } catch (x) {} return w.focus(); }
     }
     return self.clients.openWindow ? self.clients.openWindow(url) : null;
   }));
