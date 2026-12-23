@@ -34,6 +34,7 @@ self.addEventListener('fetch', function (e) {
 self.addEventListener('push', function (e) {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
+  const quiet = !!d && (d.q === 1 || d.q === '1' || d.q === true);   // v10.299 조용히 (서버 0.9.178 q:1 · 밤 9시 뒤 사무직·주간조) = 소리·진동 X · 알림·빨간 숫자는 그대로
   // v10.80 메신저 알림: url './?go=msg&room=방' · 방마다 하나로 쌓임 (tag 'msg-방') · 누르면 그 방
   const msg = typeof d.url === 'string' && /^\.\/\?go=msg&room=\d{1,12}$/.test(d.url);
   const rq = !msg && d.url === './?go=rp_req';   // v10.93 새 품의서 (마스터·부마스터) · 누르면 품의서 목록
@@ -47,11 +48,11 @@ self.addEventListener('push', function (e) {
   if (msg) e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage(m ? { badge: 1, m: m } : { badge: 1 }); } catch (x) {} }); if (m && !l.length) return msgCache(m); }).catch(function () {}));   // v10.89 열린 앱 = 탭 빨간 숫자 바로 · v10.92 앱이 열려 있으면 앱이, 닫혀 있으면 여기서 저장본에   // v10.89 열린 앱 = 탭 빨간 숫자 바로
   if (nt) e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage({ nt: 1 }); } catch (x) {} }); }).catch(function () {}));   // v10.134 열린 앱 = 공지 숫자 바로
   const kind = msg ? 'msg' : nt ? 'nt' : rq ? 'rq' : ws ? 'ws' : dp ? 'dep' : cp ? 'cmp' : 'report', room = msg ? Number(String(d.url).split('room=')[1]) || 0 : 0;
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage({ ring: kind, room: room }); } catch (x) {} }); }).catch(function () {}));   // v10.140 켜져 있는 앱 = 앱이 직접 크게 울림 (알림 점검에서 끔/켬)
+  if (!quiet) e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { l.forEach(function (c) { try { c.postMessage({ ring: kind, room: room }); } catch (x) {} }); }).catch(function () {}));   // v10.299 조용히 = 안 보냄 (옛 앱도 안 울림)   // v10.140 켜져 있는 앱 = 앱이 직접 크게 울림 (알림 점검에서 끔/켬)
   e.waitUntil(self.registration.showNotification(String(d.title || (cp ? '민원' : dp ? '배치 사진 안 올림' : nt ? '공지사항' : ws ? '근무배정표' : rq ? '새 품의서' : (msg ? 'S&P 워크+ · 대화' : 'S&P 워크+ · 작업보고'))).slice(0, 80), {
     body: String(d.body || (cp ? '민원 소식이 있어요.' : dp ? '배치 사진을 안 올린 작업자가 있어요.' : nt ? '새 공지가 올라왔어요.' : msg ? '새 메시지가 왔어요.' : ws ? '근무 수정 요청 소식이 있어요.' : rq ? '새 품의서가 올라왔어요.' : '아직 작업보고를 안 했어요. 눌러서 업무보고를 보내 주세요.')).slice(0, 200),
     icon: 'icon-192.png', badge: 'badge-96.png',   /* 11/07 상단바 작은 아이콘 = 흰 모양 + 투명 (안드로이드가 하얀 네모로 보이던 것) */ tag: String(d.tag || (cp ? 'cmp' : dp ? 'dep' : nt ? 'nt' : ws ? 'ws' : rq ? 'rp-req' : 'report-remind')).slice(0, 40), renotify: true,
-    vibrate: [500, 200, 500, 200, 500, 200, 900], requireInteraction: /Android|iPhone|iPad|iPod/.test((self.navigator && self.navigator.userAgent) || ''), silent: false,   /* 검토 고침: PC = 쌓이지 않게 */   /* v10.140 더 세게: 긴 진동 · 누를 때까지 남김 (폰·브라우저가 받는 만큼) */
+    vibrate: quiet ? undefined : [500, 200, 500, 200, 500, 200, 900], requireInteraction: /Android|iPhone|iPad|iPod/.test((self.navigator && self.navigator.userAgent) || ''), silent: quiet,   /* v10.299 조용히 = 진동 칸 없음 (silent 와 같이 주면 브라우저가 거절) */   /* 검토 고침: PC = 쌓이지 않게 */   /* v10.140 더 세게: 긴 진동 · 누를 때까지 남김 (폰·브라우저가 받는 만큼) */
     data: { url: url }
   }));
 });
