@@ -148,7 +148,11 @@
   .view.mzmrv{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
   .mzmrv .mzmrhead{flex:0 0 auto}
   .mzmlist>:first-child{margin-top:auto}   /* v10.90 글이 적으면 입력 칸 바로 위에 (카톡처럼) */
-  .mzmlist{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -20px;padding:4px 14px 12px;display:flex;flex-direction:column;gap:3px}
+  .mzmlist{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -20px;padding:4px 14px calc(8px + 1.375em);display:flex;flex-direction:column;gap:3px}
+  .mztyp{position:absolute;left:14px;z-index:2;display:flex;align-items:center;max-width:calc(100% - 28px);padding:0 10px 0 8px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--line);font-size:12.5px;font-weight:600;line-height:1.76;color:var(--muted);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+  .mztyp.on{opacity:1;visibility:visible;transition:opacity .15s,visibility 0s}
+  .mztyp .n{min-width:0;overflow:hidden;text-overflow:ellipsis} .mztyp .w{flex:0 0 auto;padding-left:.28em} .mztyp i{flex:0 0 auto;font-style:normal;animation:mztypd 1.2s infinite both} .mztyp i:nth-of-type(2){animation-delay:.2s} .mztyp i:nth-of-type(3){animation-delay:.4s}
+  @keyframes mztypd{0%,100%{opacity:.3}40%{opacity:1}}
   .mzmcmp{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;margin:0 -20px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line)}
   .mzmcmp textarea{flex:1;min-height:44px;max-height:120px;resize:none;border:0;border-radius:8px;background:var(--fill);padding:11px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);outline:none}
   .mzmcmp textarea{scrollbar-width:none} .mzmcmp textarea::-webkit-scrollbar{display:none}   /* v10.85 입력 칸 스크롤 화살표 없앰 (PC · 주인 11/06 "거슬려" · 길면 휠·손가락으로 그대로 스크롤) */
@@ -680,7 +684,8 @@
   .cpjob .cpqr{font-size:20px} .cpmd{margin:4px 0 0;font-size:13px;color:var(--ink2)} .cpaddr{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:12px 0 0;padding:10px 12px;border:0;border-radius:8px;background:var(--fill);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer} .cpaddr span{flex:1;min-width:0} .cpaddr em{font-style:normal;font-size:13px;font-weight:700;color:var(--p)} .cpaddr.off{cursor:default;color:var(--ink2)}
   .cplink{border:0;background:none;padding:8px 2px;min-height:36px;color:var(--p);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer} .cpnote,.cpmeta{margin:10px 0 0;font-size:14px;color:var(--ink2)}
   .cpph h3 small{font-size:12px;font-weight:600;color:var(--ink2);margin-left:6px} .cpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .cptile{display:flex;flex-direction:column;gap:6px;min-width:0} .cptile img,.cptile>i{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--fill)} .cptile a{display:block}
-  .cprg{display:grid;gap:8px} .cprg.n2{grid-template-columns:1fr 1fr} .cprt{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--fill);cursor:zoom-in;-webkit-tap-highlight-color:transparent} .cprt img,.cprt>i{display:block;width:100%;aspect-ratio:1/1;object-fit:cover} .cprg.n1 .cprt img,.cprg.n1 .cprt>i{aspect-ratio:4/3;max-height:220px} .cprw{cursor:default} .cprw>i{display:flex;align-items:center;justify-content:center;gap:4px} .cprw b{width:6px;height:6px;border-radius:50%;background:#8b929b} .cpvw{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent} .cptile>i{display:flex;align-items:center;justify-content:center;color:var(--ink2)} .cptile b{font-size:13px;font-weight:700} .cpts{font-size:12px;color:var(--ink2)} .cptile.ok .cpts{color:#1b7a3a;font-weight:700} .cptile .btn.sm{padding:9px 6px;font-size:13px;min-height:40px} .cpbtn{display:flex;flex-direction:column;gap:6px} .cpqrh{margin:-4px 0 10px;font-size:12px;color:var(--ink2)} .cpbtn2{gap:8px;margin-top:14px} .cpbtn2 .btn{flex:1;margin:0}   /* v10.152 민원 전·후 2칸 · [사진 찍기] [사진 선택] */
+ /* v10.314 기기 위치 카드 */ .swloc{margin:10px 0 0;padding:12px 14px 14px} .swloc .slh{display:flex;align-items:center;gap:10px;min-height:30px} .swloc .slt{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .swloc .slt b{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin-left:2px} .swloc .slp{flex:0 0 auto;display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:15px;font-size:14.5px;font-weight:700} .swloc .slp.ok{background:var(--lime);color:var(--green)} .swloc .slp.bad{background:#fdecec;color:var(--danger)} .swloc .slp.unk{background:var(--fill);color:var(--muted)} .swloc .sls{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--muted)} .swloc .sls.old{display:inline-flex;align-items:center;height:24px;margin-top:6px;padding:0 10px;border-radius:12px;background:var(--amber);color:var(--ink2);font-size:13px;font-weight:700} .swloc .slw{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle} .swloc .slw i{width:6px;height:6px;border-radius:50%;background:#8b929b} .swloc .slm{position:relative;height:112px;margin-top:8px;border-radius:8px;overflow:hidden;background:var(--fill);z-index:0;cursor:pointer} .swloc .slm .lmk .lmt{padding:5px 9px;font-size:12.5px} .swloc .slmek{background:none;border:0} .swloc .slme{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#2f6fed;box-shadow:0 0 0 3px #fff,0 1px 4px rgba(0,0,0,.3)} .swloc .slme:before{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(47,111,237,.14)} .swloc .slme.blur:before{width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(47,111,237,.1)} .swloc .lmk.dn .lmt{bottom:auto;top:9px} .swloc .slm .leaflet-control-attribution{font-size:9px;line-height:1.4;padding:0 4px;background:rgba(255,255,255,.75)} @media (min-width:900px){.swloc .slm{height:160px}}
+  .cprg{display:grid;gap:8px} .cprg.n2{grid-template-columns:1fr 1fr} .cprt{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--fill);cursor:zoom-in;-webkit-tap-highlight-color:transparent} .cprt img,.cprt>i{display:block;width:100%;aspect-ratio:1/1;object-fit:cover} .cprg.n1 .cprt img,.cprg.n1 .cprt>i{aspect-ratio:4/3;max-height:220px} @media (min-width:600px){.cprg.n1 .cprt{max-width:294px}} .cprw{cursor:default} .cprw>i{display:flex;align-items:center;justify-content:center;gap:4px} .cprw b{width:6px;height:6px;border-radius:50%;background:#8b929b} .cpvw{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent} .cptile>i{display:flex;align-items:center;justify-content:center;color:var(--ink2)} .cptile b{font-size:13px;font-weight:700} .cpts{font-size:12px;color:var(--ink2)} .cptile.ok .cpts{color:#1b7a3a;font-weight:700} .cptile .btn.sm{padding:9px 6px;font-size:13px;min-height:40px} .cpbtn{display:flex;flex-direction:column;gap:6px} .cpqrh{margin:-4px 0 10px;font-size:12px;color:var(--ink2)} .cpbtn2{gap:8px;margin-top:14px} .cpbtn2 .btn{flex:1;margin:0}   /* v10.152 민원 전·후 2칸 · [사진 찍기] [사진 선택] */
   .cpgone{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--fill);color:var(--ink2);font-size:14px} .cpgone svg{width:20px;height:20px;flex:0 0 20px}   /* v10.185 */
   .cpai{margin:12px 0 0;font-size:13.5px;color:var(--ink2)} .cpai.bad{padding:10px 12px;border-radius:8px;background:#fff3d6;color:#8a5a00;font-weight:600} .cpai.ok{color:#1b7a3a;font-weight:600} .cpaiok{color:#1b7a3a} .cpold{margin:10px 0 0;font-size:13px} .cpmon{display:flex;align-items:baseline;gap:6px;margin:12px 4px 0;font-size:15px;font-weight:700;color:var(--ink)} .cpmon span{font-size:13px;font-weight:600;color:var(--ink2)} .cpmon:first-child{margin-top:2px}   /* v10.185 크게·진하게 + 건수 */ .cpmon:first-child{margin-top:0}
   /* v10.186 직원 위치 */ .lcul{margin:8px 0 14px;padding-left:20px;font-size:14px;color:var(--ink2);line-height:1.6} .lchd{display:flex;align-items:center;justify-content:space-between;gap:8px} .lchd h3{margin:0} .lchd h3 small{font-size:12px;font-weight:600;color:var(--ink2)} .lclist{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px} .lcrow{display:flex;flex-direction:column;gap:4px;width:100%;min-height:48px;text-align:left;padding:12px 14px;border:0;border-radius:var(--r);background:var(--fill);color:inherit;font:inherit;cursor:pointer} .card .lcrow{background:var(--fill)} .lcrow.old{opacity:.55} .lcrow.off{opacity:.5;cursor:default} .lcn{display:flex;align-items:center;gap:6px;flex-wrap:wrap} .lcn b{font-size:16px;font-weight:700;color:var(--ink)} .lcm{font-size:14px;color:var(--ink2)} .lcm em{font-style:normal;font-weight:700;color:var(--p)} .lcst{flex-direction:row;align-items:center;justify-content:space-between} .lcst>em{font-style:normal;font-size:13px;font-weight:700;color:var(--p)} .lcmv{padding:4px 14px;font-size:13px;color:var(--ink2)} .lcnote{font-size:12.5px;margin:8px 4px} .lcwho .lb{margin:14px 0 6px} .lcwho .lb:first-child{margin-top:0} .lcwho .seg{margin-bottom:8px} .lcpt{margin:6px 0 0;font-size:13px} .lctm{gap:8px;margin:0} .lctm .input{flex:1;min-width:0} .lcwho #lc_go{margin-top:16px} .lcday{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px} .lcday .btn.sm{flex:0 0 auto;width:auto;min-width:48px} .lcsum{margin:0 4px 8px;font-size:15px;font-weight:700}
@@ -1745,6 +1750,7 @@
   .rpvfind .btn svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   /* 3-6 전산 변경 막대: 고객 이름 · 떠 있는 동안 화면 아래 여백 +48px (body.stbon) · 끝나면 '완료' 1초 */
   body.stbon .view{padding-bottom:calc(var(--tab-h) + 28px + 48px)}
+  body.stbon .view.mzmrv{padding-bottom:calc(env(safe-area-inset-bottom) + 38px + 1.22em)}   /* 대화방 = 막대 높이 (13px 글 한 줄 + 위아래 9px) + 밑 12px + 틈 8px 만 · 큰 글씨면 같이 늘어남 */
   .stbar.done{background:var(--green-ink)} .stbar.done i{display:none}
   /* 7-2 작업자 관리: 목록 = 이름 · 지점 · 사용중/꺼짐 (줄을 누르면 편집 시트) */
   .wkrow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 4px;border-top:1px solid var(--line);text-align:left;color:var(--ink)} .wkrow:first-of-type{border-top:0}
@@ -2226,7 +2232,7 @@ var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRx
 try{ (function(){ var n=navigator, lo=(n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4); if(lo) document.documentElement.classList.add('lowfx'); })(); }catch(e){}
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.312';   // v10.312 수원시 민원 사진 (민원인 사진 따로 카드 · 서버 rep_photos)   // v10.311 대화 사진 크게 보기 = 아래 양 끝 동그라미 [저장]·[공유] · 묶음 = 작은 사진 줄·저장 작은 창
+var APP_VER = '10.314';   // v10.313 대화방 '○○○ 입력중...'   // v10.312 수원시 민원 사진 (민원인 사진 따로 카드 · 서버 rep_photos)   // v10.311 대화 사진 크게 보기 = 아래 양 끝 동그라미 [저장]·[공유] · 묶음 = 작은 사진 줄·저장 작은 창
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -3411,7 +3417,7 @@ function msgAppBadge(){ natBadge(MSG.badge); try{ if(navigator.setAppBadge){ if(
 function msgBadgeTick(){ clearTimeout(MSG.badgeT); MSG.badgeT=setTimeout(msgBadgeTick,30000); if(!msgOn()||document.hidden) return;
   var v=stack[stack.length-1]; if(v&&(v.name==='msg'||v.name==='msg_room')) return;   // 메신저 화면은 그 화면이 받음
   rpRun('msgBadge',[]).then(function(r){ msgBadgeSet(r.n); }).catch(function(){}); }
-function msgAway(v){ if(v&&v.state&&v.state.room&&v.state.room.mine&&msgOn()) rpRun('msgRoom',msgRoomArgs(v.params.id,{away:1})).catch(function(){}); }   // 방을 안 봄 → 서버 seen 지움 (그 뒤 글 = 바로 알림)
+function msgAway(v){ var aw=!!(v&&v.state&&v.state.room&&v.state.room.mine&&msgOn()); if(aw) msgTypSent(v); else msgTypStop(v); if(aw) rpRun('msgRoom',msgRoomArgs(v.params.id,{away:1})).catch(function(){}); }   // 방을 안 봄 → 서버 seen 지움 (그 뒤 글 = 바로 알림)
 document.addEventListener('visibilitychange',function(){ if(document.hidden){ var hv=stack[stack.length-1]; if(appStarted&&AUTH&&hv&&hv.name==='msg_room') msgAway(hv); return; } if(!appStarted||!AUTH) return; msgBadgeTick(); var v=stack[stack.length-1]; if(v&&v.msgPoll) v.msgPoll(); });
 
 /* ---- v10.84 메신저 방 목록 세로 슬라임 (주인 11/06 "대화방들 땡기는 모션을 우리 슬라임 모션으로") — 추가기능 카드 줄 슬라임(XS · xRubber)과 같은 숫자를 세로로
@@ -3593,7 +3599,7 @@ VIEWS.msg_room={ render:function(v){ v.state.msgs=[]; v.state.members=[]; v.stat
   v.onLeave=function(){ clearTimeout(v._t); msgAway(v); setTimeout(kbFit,0); };
   v.onResume=function(){ msgRoomPoll(v,true); };
   v.msgPoll=function(){ msgRoomPoll(v,true); };
-  v.el.innerHTML='<div class="mzmrhead">'+title('대화','')+'</div><div class="mzmntc" hidden></div><div class="nupbar" hidden></div><div class="mzmlist">'+spin()+'</div><button class="mzmnew" hidden onclick="msgToBot()"></button><div class="mzmcmp"></div>';
+  v.el.innerHTML='<div class="mzmrhead">'+title('대화','')+'</div><div class="mzmntc" hidden></div><div class="nupbar" hidden></div><div class="mzmlist">'+spin()+'</div><div class="mztyp" aria-live="polite"><span class="n"></span><span class="w">입력중</span><i>.</i><i>.</i><i>.</i></div><button class="mzmnew" hidden onclick="msgToBot()"></button><div class="mzmcmp"></div>';
   v.el.querySelector('.mzmlist').addEventListener('scroll',function(){ v.state.atBot=this.scrollHeight-this.scrollTop-this.clientHeight<90; if(v.state.atBot&&v.state.newN) msgNewHide(v); if(this.scrollTop<60&&v.state.more&&!v.state.oldBusy&&v.state.ready) msgRoomOlder(v); },{passive:true});
   msgLpBind(v);
   msgRoomLoad(v); }};
@@ -3612,8 +3618,26 @@ function msgRoomLoad(v){ var c=v.state.hit||v.state.room?null:msgRoomCache(v.par
   .catch(function(e){ if(c) v.state.polling=false; if(stack.indexOf(v)<0) return; var net=e&&(e.net||e.timeout||e.off);
     if(c){ if(net){ msgRoomNext(v,6000); return; } lsDelKey('swapc:msgr:'+v.params.id); toast(e.message); var bye=function(n){ if(stack[stack.length-1]!==v) return; if(animating&&n<30){ setTimeout(function(){ bye(n+1); },100); return; } pop(); }; bye(0); return; }   // 저장본으로 보는 중: 인터넷 없으면 그대로 두고 다시 · 방에서 빠졌음 등 = 저장본 지우고 목록으로
     v.el.querySelector('.mzmlist').innerHTML=errBox(e); if(e&&(e.net||e.timeout)) msgRoomNext(v,6000); }); }
+/* v10.313 입력중 — 보내기 = msgTyping [방] (글자가 바뀔 때만 4.5초에 한 번 · 비우거나 보내면 stop 한 번 · 기다리지 않음 · 글 내용 X) · 받기 = msgRoom 답 typing [{u,n}] · 줄 = 목록 맨 밑 늘 있는 칸 (글이 안 튐) */
+var MSG_TYP_GAP=4500, MSG_TYP_TTL=12000;   /* 서버가 7초 지나면 뺌 · 앱은 받은 때부터 12초 (기다리기 7초 + 늦음 · 치는 중 안 깜빡임) */
+function msgTypOk(v){ var s=v&&v.state; return !!(s&&s.room&&s.room.mine&&!s.room.self&&!msgIsBotRoom(s)&&!s.typOff); }
+function msgTypSend(v,on){ var id=v.params.id, s=v.state; setTimeout(function(){ try{ rpRun('msgTyping',[id,!!on]).then(function(r){ if(r&&r.on===false) s.typOff=true; },function(e){ if(!(e&&(e.net||e.timeout||e.off))) s.typOff=true; }); }catch(e){} },0); }
+function msgTypIn(t){ var v=stack[stack.length-1]; if(!t||!v||v.name!=='msg_room'||!msgTypOk(v)) return; var val=String(t.value||''); if(val===t._tv) return; t._tv=val; var s=v.state;
+  if(!val.trim()){ msgTypStop(v); return; }
+  var n=Date.now(); if(s.typOn&&n-(s.typAt||0)<MSG_TYP_GAP&&n>=(s.typAt||0)) return; s.typAt=n; s.typOn=true; msgTypSend(v,true); }
+function msgTypStop(v){ var s=v&&v.state; if(!s||!s.typOn) return; s.typOn=false; s.typAt=0; if(msgTypOk(v)) msgTypSend(v,false); }
+function msgTypSent(v){ var s=v.state; s.typOn=false; s.typAt=0; }   /* 보냄 = 서버가 msgSend 때 지움 (따로 안 보냄) */
+function msgTypTake(v,r,how){ var s=v.state, l=Array.isArray(r.ty)?r.ty:[], sent={}; if(how==='after') (r.msgs||[]).forEach(function(m){ if(m&&m.by!=null) sent[m.by]=1; }); s.tk=typeof r.tk==='string'?r.tk:null;
+  s.typ=l.filter(function(x){ return x&&x.id!=null&&x.id!==MSG.me&&!sent[x.id]&&String(x.name||'').trim(); }).slice(0,20).map(function(x){ return {u:x.id,n:String(x.name).trim()}; }); s.typUntil=Date.now()+MSG_TYP_TTL;
+  clearTimeout(v._typT); if(s.typ.length) v._typT=setTimeout(function(){ if(stack.indexOf(v)>=0) msgTypDraw(v); },MSG_TYP_TTL+50); }
+function msgTypNm(n){ var c=Array.from(String(n)); return c.length>9?c.slice(0,9).join('')+'…':c.join(''); }
+function msgTypWho(s){ var n=Date.now(), l=s&&s.typ&&n<(s.typUntil||0)&&n>(s.typUntil||0)-MSG_TYP_TTL-1000?s.typ:[]; if(!l.length) return ''; return l.length>2?msgTypNm(l[0].n)+' 외 '+(l.length-1)+'명':l.map(function(x){ return msgTypNm(x.n); }).join(', '); }
+function msgTypText(s){ var w=msgTypWho(s); return w?w+' 입력중...':''; }
+function msgTypDraw(v){ var row=v.el.querySelector('.mztyp'); if(!row) return; var w=msgTypWho(v.state), nw=v.el.querySelector('.mzmnew'), on=!!w&&!(nw&&!nw.hidden), had=row.classList.contains('on');
+  if(on){ var n=row.querySelector('.n'); if(n.textContent!==w) n.textContent=w; var cp=v.el.querySelector('.mzmcmp'), b=((cp?(cp.offsetParent===v.el?v.el.clientHeight-cp.offsetTop:cp.offsetHeight):60)+4)+'px'; if(row.style.bottom!==b) row.style.bottom=b; if(!had){ row.classList.add('on'); row.removeAttribute('aria-hidden'); } }
+  else if(had){ row.classList.remove('on'); row.setAttribute('aria-hidden','true'); } }
 function msgLastId(v){ var m=v.state.msgs; return m.length?m[m.length-1].id:0; }
-function msgRoomTake(v,r,how){ if(r) msgFimgFix(r.msgs); var s=v.state; s.room=r.room; s.members=r.members||[]; s.bot=r.bot&&typeof r.bot==='object'?r.bot:null; if(r.me){ MSG.me=r.me; natAuthSet(); } s.media=!!r.media; if(how!=='cache'){ s.srv=true; if(r&&r.room&&r.room.mine) natRoomRead(v); }   /* v10.285 읽음 = 그 방 설치 앱 알림 지움 + 아이콘 숫자 다시 */   /* v10.86 사진·영상 저장소 준비됨 (서버 0.9.20) */
+function msgRoomTake(v,r,how){ if(r) msgFimgFix(r.msgs); var s=v.state; if(r&&(how==='after'||how==='init'||how==='fresh')) msgTypTake(v,r,how); s.room=r.room; s.members=r.members||[]; s.bot=r.bot&&typeof r.bot==='object'?r.bot:null; if(r.me){ MSG.me=r.me; natAuthSet(); } s.media=!!r.media; if(how!=='cache'){ s.srv=true; if(r&&r.room&&r.room.mine) natRoomRead(v); }   /* v10.285 읽음 = 그 방 설치 앱 알림 지움 + 아이콘 숫자 다시 */   /* v10.86 사진·영상 저장소 준비됨 (서버 0.9.20) */
   s.add=0; if(how!=='cache'&&how!=='before'){ s.w=!!r.w; s.rk=typeof r.rk==='string'?r.rk:null; }   /* v10.115 빨리 받기 (서버 0.9.38 wait · rk = 남들 읽음) */
   if(how==='init'||how==='cache'){ s.msgs=r.msgs; s.more=r.more; s.dt=Number(r.dt)||0; s.rt=Number(r.rt)||0; s.et=Number(r.et)||0; }
   else if(how==='fresh'){ var lc=msgLastId(v); r.msgs.forEach(function(m){ if(m.id>lc&&!m.sys&&m.by!==MSG.me) s.add++; }); s.msgs=r.msgs; s.more=r.more; s.cache=false; s.dt=Number(r.dt)||0; s.rt=Number(r.rt)||0; s.et=Number(r.et)||0; }   /* v10.91 서버 것으로 바꿈 (사진 주소도 새로 · 위 글은 [이전 글 더 보기]) */
@@ -3635,8 +3659,8 @@ function msgRoomPoll(v,force){ clearTimeout(v._t); if(stack.indexOf(v)<0) return
   if(!v.state.room){ msgRoomLoad(v); return; }
   var last=msgLastId(v); v.state.polling=true; v.state.again=false;
   var q=last?{after:last}:{}; if(last){ q.dsince=v.state.dt||1; q.rsince=v.state.rt||1; q.esince=v.state.et||1; }   /* v10.129 수정·공지도 */   /* v10.126 반응도 */   /* 검토 고침: 아직 지운 글 없는 방(dt 0)도 물음 → 첫 지움도 옴 */
-  var wt=!!(last&&v.state.w&&stack[stack.length-1]===v&&!document.hidden), t0=Date.now(); if(wt){ q.wait=MSG_WAIT; if(v.state.rk!=null) q.rk=v.state.rk; }
-  rpRun('msgRoom',msgRoomArgs(v.params.id,q)).then(function(r){ v.state.polling=false; if(stack.indexOf(v)<0) return; if(wt) v.state.fast=!(Date.now()-t0<800&&!(r.msgs&&r.msgs.length)&&!(r.dels&&r.dels.length)&&!(r.rxs&&r.rxs.length)&&!(r.eds&&r.eds.length)&&!v.state.again&&r.rk===q.rk); msgRoomTake(v,r,last?'after':'init'); if(v.state.again) msgRoomPoll(v,true); })
+  var wt=!!(last&&v.state.w&&stack[stack.length-1]===v&&!document.hidden), t0=Date.now(); if(wt){ q.wait=MSG_WAIT; if(v.state.rk!=null) q.rk=v.state.rk; if(v.state.tk!=null) q.tk=v.state.tk; }
+  rpRun('msgRoom',msgRoomArgs(v.params.id,q)).then(function(r){ v.state.polling=false; if(stack.indexOf(v)<0) return; if(wt) v.state.fast=!(Date.now()-t0<800&&!(r.msgs&&r.msgs.length)&&!(r.dels&&r.dels.length)&&!(r.rxs&&r.rxs.length)&&!(r.eds&&r.eds.length)&&!v.state.again&&r.rk===q.rk&&(typeof r.tk!=='string'||r.tk===q.tk)); msgRoomTake(v,r,last?'after':'init'); if(v.state.again) msgRoomPoll(v,true); })
     .catch(function(e){ v.state.polling=false; if(stack.indexOf(v)<0) return;
       if(e&&(e.net||e.timeout||e.off)){ msgRoomNext(v,6000); return; }
       toast(e.message); if(stack[stack.length-1]===v) pop(); }); }   // 방에서 빠졌음 등 → 목록으로
@@ -3646,12 +3670,12 @@ function msgRoomDraw(v,how){ var s=v.state, r=s.room; if(!r) return;
   msgNoticeDraw(v); natUpBar(v);   /* v10.129 공지 · v10.295 못 보낸 것 */
   if(hd._k!==hk){ hd._k=hk; hd.innerHTML=title(esc(rn),sub,'<button class="mzmmenu" onclick="msgRoomMenu()" aria-label="방 메뉴">⋯</button>'); }
   var cp=v.el.querySelector('.mzmcmp'), ck=(r.mine?'1':'0')+(s.media?'m':'')+(msgIsBotRoom(s)?'b':'');   /* v10.259 스웤이 방 = 입력 칸 글 다름 */
-  if(cp._k!==ck){ var tx0=cp.querySelector('#mtx'), keepTx=tx0?tx0.value:null; cp._k=ck; cp.innerHTML=r.mine?(s.media?'<button class="mzmatt" onclick="msgAttach()" aria-label="사진·동영상·파일 보내기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>':'')+'<textarea id="mtx" rows="1" maxlength="2000" placeholder="'+(msgIsBotRoom(s)?'스웤이에게 물어보기':'메시지 입력')+'" aria-label="메시지 입력" enterkeyhint="send" onkeydown="msgTxKey(event,this)" onbeforeinput="msgTxBefore(event,this)" oninput="msgTxIn(event,this)"'+(s.media?' onpaste="msgTxPaste(event)"':'')+'></textarea><button class="mzmsend" onclick="msgSendGo()" aria-label="보내기"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></button>'
+  if(cp._k!==ck){ var tx0=cp.querySelector('#mtx'), keepTx=tx0?tx0.value:null; cp._k=ck; cp.innerHTML=r.mine?(s.media?'<button class="mzmatt" onclick="msgAttach()" aria-label="사진·동영상·파일 보내기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>':'')+'<textarea id="mtx" rows="1" maxlength="2000" placeholder="'+(msgIsBotRoom(s)?'스웤이에게 물어보기':'메시지 입력')+'" aria-label="메시지 입력" enterkeyhint="send" onkeydown="msgTxKey(event,this)" onbeforeinput="msgTxBefore(event,this)" oninput="msgTxIn(event,this)" oncompositionupdate="msgTypIn(this)"'+(s.media?' onpaste="msgTxPaste(event)"':'')+'></textarea><button class="mzmsend" onclick="msgSendGo()" aria-label="보내기"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></button>'
       :'<div class="mzmro">'+(isMaster()?'보기만 할 수 있어요 · 보내기는 멤버만':'읽기만 할 수 있어요')+'</div>';
-    var tx=cp.querySelector('#mtx'); if(tx){ var dr=keepTx!=null?keepTx:((lsGet('msgd:'+r.id)||{}).t||''); if(dr){ tx.value=dr; msgTxGrow(tx); } } if(!r.mine) s.re=null; msgReBar(v); }   /* v10.92 쓰던 글 그대로 (방을 나갔다 와도) */
+    var tx=cp.querySelector('#mtx'); if(tx){ var dr=keepTx!=null?keepTx:((lsGet('msgd:'+r.id)||{}).t||''); if(dr){ tx.value=dr; msgTxGrow(tx); } tx._tv=String(tx.value||''); } if(!r.mine) s.re=null; msgReBar(v); }   /* v10.92 쓰던 글 그대로 (방을 나갔다 와도) */
   var el=v.el.querySelector('.mzmlist'), bottom=el.scrollHeight-el.scrollTop-el.clientHeight<90, fromEnd=el.scrollHeight-el.scrollTop, y=el.scrollTop;
   if((how==='after'||how==='fresh')&&!bottom&&s.add){ s.newN=(s.newN||0)+s.add; msgNewShow(v); }   /* v10.92 위 글을 보는 중 새 글 = 아래 버튼 */
-  var lh=msgListHtml(v); if(lh===el._h&&how!=='init'&&how!=='cache'){ return; } el._h=lh; el.innerHTML=lh;
+  var lh=msgListHtml(v); if(lh===el._h&&how!=='init'&&how!=='cache'){ msgTypDraw(v); return; } el._h=lh; el.innerHTML=lh; msgTypDraw(v);
   if(how==='before') el.scrollTop=el.scrollHeight-fromEnd;
   else if(how==='init'||how==='cache'||how==='send'||((how==='after'||how==='fresh')&&bottom)){ el.scrollTop=el.scrollHeight; if(s.newN) msgNewHide(v); }
   else el.scrollTop=y;
@@ -3718,11 +3742,11 @@ function msgTxBr(e){ return !!e&&(e.inputType==='insertLineBreak'||e.inputType==
 function msgTxBefore(e,t){ if(!msgTxBr(e)||t._sh) return; e.preventDefault(); if(t._ks&&Date.now()-t._ks<400) return; msgSendGo(); }
 function msgTxIn(e,t){ if(msgTxBr(e)&&!t._sh){ var p=t.selectionStart, v=String(t.value||''); if(p>0&&v.charAt(p-1)==='\n') t.value=v.slice(0,p-1)+v.slice(p);
     if(!(t._ks&&Date.now()-t._ks<400)){ msgSendGo(); return; } }
-  t._sh=false; msgTxGrow(t); var rv=stack[stack.length-1]; if(rv&&rv.name==='msg_room') msgDraftSave(rv,t.value); }
+  t._sh=false; msgTxGrow(t); var rv=stack[stack.length-1]; if(rv&&rv.name==='msg_room') msgDraftSave(rv,t.value); msgTypIn(t); if(rv&&rv.name==='msg_room') msgTypDraw(rv); }
 function msgSendGo(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room'||!v.state.room||!v.state.room.mine) return; var t=v.el.querySelector('#mtx'); if(!t) return;
   var text=String(t.value||'').replace(/\s+$/,''); if(!text.trim()) return;
   if(text.length>2000){ toast('글은 2000자까지 보낼 수 있어요'); return; }
-  t.value=''; msgTxGrow(t); t.focus(); haptic(6); msgDraftSave(v,'');
+  t.value=''; t._tv=''; msgTxGrow(t); t.focus(); haptic(6); msgDraftSave(v,''); msgTypSent(v);
   var p={k:++MSG_PK,text:text.replace(/^\s+/,''),at:Date.now(),cx:runCx(),re:v.state.re||null}; v.state.re=null; msgReBar(v); v.state.pend.push(p); msgRoomDraw(v,'send'); msgSendOne(v,p); }
 function msgSendOne(v,p){ p.fail=false; rpWrite('msgSend',p.re?[v.params.id,p.text,{re:p.re.id}]:[v.params.id,p.text],p.cx).then(function(r){ p.id=r.id; p.at=r.at||p.at; if(stack.indexOf(v)>=0){ msgRoomDraw(v,'keep'); msgRoomPoll(v,true); } })
     .catch(function(e){ if(p.re&&/답장할 글을 못 찾았어요/.test(String(e&&e.message))){ p.re=null; p.cx=runCx(); toast('답장할 글이 지워져서 그냥 보내요'); msgSendOne(v,p); return; }   /* 검토 고침: 답장 글이 지워짐 = 답장 없이 (새 rid) */
@@ -4389,8 +4413,8 @@ function msgDraftSave(v,t){ var id=v&&v.params&&v.params.id; if(!id) return; t=S
 /* 새 메시지 버튼: 위 글을 보는 중 남의 새 글 → 아래에 '이름: 글 ↓' · 누르면 맨 아래 */
 function msgNewShow(v){ var b=v.el.querySelector('.mzmnew'), s=v.state; if(!b) return; var m=null; for(var i=s.msgs.length-1;i>=0;i--){ if(!s.msgs[i].sys&&s.msgs[i].by!==MSG.me){ m=s.msgs[i]; break; } }
   var cp=v.el.querySelector('.mzmcmp'); b.style.bottom=((cp?cp.offsetHeight:60)+10)+'px';
-  b.innerHTML='<span class="t">'+(m?esc(m.name)+': '+esc(m.del?'삭제된 메시지':(m.kind==='img'||m.kind==='vid'||m.kind==='file'?msgKindText(m):String(m.text||'').replace(/\s+/g,' '))):'새 메시지')+'</span><span class="a">'+(s.newN>1?s.newN+' ':'')+'↓</span>'; b.hidden=false; }
-function msgNewHide(v){ v.state.newN=0; var b=v.el.querySelector('.mzmnew'); if(b) b.hidden=true; }
+  b.innerHTML='<span class="t">'+(m?esc(m.name)+': '+esc(m.del?'삭제된 메시지':(m.kind==='img'||m.kind==='vid'||m.kind==='file'?msgKindText(m):String(m.text||'').replace(/\s+/g,' '))):'새 메시지')+'</span><span class="a">'+(s.newN>1?s.newN+' ':'')+'↓</span>'; b.hidden=false; msgTypDraw(v); }
+function msgNewHide(v){ v.state.newN=0; var b=v.el.querySelector('.mzmnew'); if(b) b.hidden=true; msgTypDraw(v); }
 function msgToBot(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room') return; haptic(6); var el=v.el.querySelector('.mzmlist'); el.scrollTop=el.scrollHeight; v.state.atBot=true; msgNewHide(v); }
 /* 한 번에 보낸 사진 묶음: 같은 사람 · 1분 안 · 같은 날 · 보낸 것(보내는 중 X) · 지운 것·지난 것 X → 2장 이상이면 한 말풍선 */
 function msgImgOk(m){ return m&&m.kind==='img'&&m.id&&!m.pend&&!m.del&&m.file&&!m.file.gone&&!!m.file.url; }
@@ -4401,9 +4425,9 @@ function msgImgRun(all,i){ var a=all[i]; if(!msgImgOk(a)) return [a]; var out=[a
 function msgReHtml(r){ var t=r.gone?'지난 글':r.del?'삭제된 메시지':(r.kind==='img'?'사진':r.kind==='vid'?'동영상':r.kind==='file'?'파일':String(r.text||''));
   return '<span class="mzmre" onclick="event.stopPropagation();msgJump('+(Number(r.id)||0)+')"><b>'+esc(r.name||'')+'</b><span>'+esc(t.replace(/\s+/g,' '))+'</span></span>'; }
 function msgReBar(v){ var cp=v.el.querySelector('.mzmcmp'); if(!cp) return; var b=v._rb&&v._rb.parentNode===cp?v._rb:null, r=v.state.re;
-  if(!r||!v.state.room||!v.state.room.mine){ if(b) b.remove(); v._rb=null; return; }
+  if(!r||!v.state.room||!v.state.room.mine){ if(b){ b.remove(); msgTypDraw(v); } v._rb=null; return; }
   if(!b){ b=v._rb=document.createElement('div'); b.className='mzmrebar'; cp.insertBefore(b,cp.firstChild); }
-  b.innerHTML='<div class="t"><b>'+esc(r.name)+'에게 답장</b><span>'+esc(r.text.replace(/\s+/g,' '))+'</span></div><button onclick="msgReCancel()" aria-label="답장 취소">×</button>'; }
+  b.innerHTML='<div class="t"><b>'+esc(r.name)+'에게 답장</b><span>'+esc(r.text.replace(/\s+/g,' '))+'</span></div><button onclick="msgReCancel()" aria-label="답장 취소">×</button>'; msgTypDraw(v); }
 function msgReCancel(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room') return; v.state.re=null; msgReBar(v); }
 function msgJump(id){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room'||!id) return; var s=v.state; haptic(6); s.hit=id; clearTimeout(v._hitT);
   if(s.msgs.some(function(m){ return m.id===id; })) msgRoomDraw(v,'keep');
@@ -5075,8 +5099,10 @@ function stBar(){ stkSync(); var cur=tagView(), here=cur?String(cur.params.code|
   b.innerHTML='<i></i><span>'+(unk?'전산 변경 확인 안 됨 '+unk+'건 · 누르면 다시 확인':(o.length===1?'전산 변경 중… '+esc(stWho(o[0]))+' → '+esc(stName(o[0].s)):'전산 변경 중… '+o.length+'대'))+'</span>';
   b.classList.add('on'); stBarPad(true); }
 /* 막대가 떠 있는 동안 화면 아래 여백 +48px (아래 고정 자리가 있는 화면은 그 화면 여백도 · rpDockOn) */
-function stBarPad(on){ var was=false; try{ was=document.body.classList.contains('stbon'); document.body.classList.toggle('stbon',!!on); }catch(e){}
-  if(was!==!!on&&!rpDkT){ var d=$('rpdock'); if(d&&d.classList&&d.classList.contains('on')) rpDockOn(true); } }
+function stBarPad(on){ var was=false, tv=stack[stack.length-1], ml=tv&&tv.name==='msg_room'?tv.el.querySelector('.mzmlist'):null, mb=!!(ml&&ml.scrollHeight-ml.scrollTop-ml.clientHeight<90); try{ was=document.body.classList.contains('stbon'); document.body.classList.toggle('stbon',!!on); }catch(e){}
+  if(was!==!!on&&mb) ml.scrollTop=ml.scrollHeight;   /* 대화방 맨 아래 보던 중 = 막대 뜨고 꺼져도 맨 아래 */
+  if(was!==!!on&&!rpDkT){ var d=$('rpdock'); if(d&&d.classList&&d.classList.contains('on')) rpDockOn(true); }
+  if(was!==!!on&&tv&&tv.name==='msg_room') msgTypDraw(tv); }
 function stBarTap(){ haptic(8); if(stList().some(function(p){ return p.ph==='unk'; })){ toast('다시 확인하는 중…'); stKick(true); } }
 /* 확인 안 됨·기다리는 중 → 지금 확인 (앱으로 돌아옴 · 연결됨 · "다시 확인") */
 function stKick(force){ if(!AUTH) return; var n=Date.now(); stList().forEach(function(p){
@@ -5916,7 +5942,8 @@ function swSameDay(ts){ var d=new Date(ts), n=new Date(); return d.getFullYear()
 /* ================= 검색 (QR 기록 · 사진) ================= */
 VIEWS.sw_search={ render:function(v){ reanim(v); if(!srchCan()){ v.el.innerHTML=srchNo(); return; }   /* v10.157 권한 없음 = 막음 */
   v.state.q=v.state.q||''; v.state.open=false;
-  v.onResume=function(){ if(v.state.pendingQ){ var q=v.state.pendingQ; v.state.pendingQ=null; v.state.q=q; var i=$('swq'); if(i) i.value=q; swSearchRun(v); } };
+  v.onResume=function(){ if(v.state.pendingQ){ var q=v.state.pendingQ; v.state.pendingQ=null; v.state.q=q; var i=$('swq'); if(i) i.value=q; swSearchRun(v); } else swLocSync(v); };   /* v10.314 위에 화면 있는 동안 받은 내 위치 = 돌아오면 그림 */
+  v.onLeave=function(){ setTimeout(function(){ swLocMapDrop(v); },400); };
   v.el.innerHTML=title('검색','QR · IMEI 로 기기 찾기','<button class="hbtn ghost" onclick="swSearchReset()"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>새로고침</button>')+
     '<div class="srch swsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="input" id="swq" placeholder="QR (예: DCGAABQ) 또는 IMEI" value="'+esc(v.state.q)+'" autocomplete="off" autocapitalize="characters" oninput="swSearchTyped(this.value)">'+
     '<button class="qrbtn" onclick="swSearchScan()" aria-label="QR 찍기">'+ic('scan')+'</button></div>'+
@@ -5924,22 +5951,22 @@ VIEWS.sw_search={ render:function(v){ reanim(v); if(!srchCan()){ v.el.innerHTML=
   $('swq').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.target.blur(); swSearchRun(v); } });
   if(v.state.res) swSearchDrawCard(v); else swSearchDrawLocal(v);
   if(!v.state.q) setTimeout(function(){ var i=$('swq'); if(i&&stack.indexOf(v)>=0) i.focus(); },450); }};
-function swSearchReset(){ haptic(8); var v=stack[stack.length-1]; v.state.q=''; v.state.res=null; VIEWS.sw_search.render(v); toast('검색을 초기화했어요'); }
-function swSearchTyped(val){ var v=stack[stack.length-1]; v.state.q=val; v.state.res=null; swSearchDrawLocal(v); }
+function swSearchReset(){ haptic(8); var v=stack[stack.length-1]; swLocMapDrop(v); v.state.q=''; v.state.res=null; v.state.me=null; VIEWS.sw_search.render(v); toast('검색을 초기화했어요'); }
+function swSearchTyped(val){ var v=stack[stack.length-1]; v.state.q=val; v.state.res=null; v.state.me=null; swLocMapDrop(v); swSearchDrawLocal(v); }
 function swSearchScan(){ haptic(8); push('scan',{swingq:true}); }   // 찍으면 handleScanned 가 QR 값을 검색창에 넣고 검색
 function swSearchRun(v){ v=v||stack[stack.length-1]; var q=String(v.state.q||'').trim().toUpperCase(); if(!q){ toast('QR 또는 IMEI 를 입력해 주세요'); return; }
-  var box=$('swres'); if(!box) return; v.state.res={loading:true}; v.state.open=false;
+  var box=$('swres'); if(!box) return; swLocMapDrop(v); v.state.res={loading:true}; v.state.open=false; v.state.me=null; v.state.mapFail=0;
   var mh=swQrMapGet(q);   // v10.42 전에 찾아본 기기면 어드민 접속 링크를 바로 (배터리·상태·위치는 어드민에서 받는 중 · 상태 변경은 받은 뒤에)
   box.innerHTML=(mh?swSearchSkel(mh):'')+'<div class="card"><div class="loadlogo" style="padding:18px 0 10px">'+curLogo()+'<span>'+(mh?'배터리·상태 확인 중':'향남 → 수원 순서로 찾는 중')+'</span><span class="muted" style="font-size:12px;margin-top:4px">어드민 서버에서 바로 찾아요 · 새 검색이 안 되면 기기 목록을 새로 받느라 20~30초 걸릴 수 있어요</span></div></div>';
   var seq=v.state.seq=(v.state.seq||0)+1;
-  run('swingSearch',q).then(function(r){ if(stack.indexOf(v)<0||v.state.seq!==seq) return; v.state.res=r; if(r&&r.found&&r.card) swQrMapPut(r.card); swSearchDrawCard(v); if(r.found) haptic([10,30,10]); })
+  run('swingSearch',q,{loc:true}).then(function(r){ if(stack.indexOf(v)<0||v.state.seq!==seq) return; v.state.res=r; if(r&&r.found&&r.card) swQrMapPut(r.card); swSearchDrawCard(v); if(r.found) haptic([10,30,10]); })
     .catch(function(e){ if(stack.indexOf(v)<0||v.state.seq!==seq) return; v.state.res={ok:false,error:e.message}; swSearchDrawCard(v); }); }
 function swBattClass(b){ return b===null?'':(b>=60?'ok':(b>=30?'mid':'low')); }
 /* SWING 기기 아바타: 어드민 지도 마커와 같은 킥보드/자전거/모페드 아이콘 (S* 킥보드 · W* 자전거 · I* 모페드, 모르면 킥보드) */
 var SW_VEH={kick:"M186.226 57h-13.811V45H196.03l.977 4.803 15.413 75.725 3.215 15.799A26.375 26.375 0 0 1 228.5 138c14.636 0 26.5 11.864 26.5 26.5S243.136 191 228.5 191 202 179.136 202 164.5c0-4.754 1.252-9.216 3.444-13.074l-1.615-7.938-7.498 13.052-.033.056-.033.055-14.754 24.449-1.75 2.9h-69.316a26.408 26.408 0 0 1-17.945 7C77.865 191 66 179.136 66 164.5S77.865 138 92.5 138c8.189 0 15.511 3.715 20.372 9.551h74.783l12.554-21.85L186.226 57zm-13.239 115h-55.063a26.521 26.521 0 0 0 1.076-7.5c0-1.691-.158-3.346-.461-4.949h61.96L172.987 172zM92.5 179c8.008 0 14.5-6.492 14.5-14.5S100.508 150 92.5 150 78 156.492 78 164.5 84.492 179 92.5 179zM243 164.5c0 8.008-6.492 14.5-14.5 14.5s-14.5-6.492-14.5-14.5 6.492-14.5 14.5-14.5 14.5 6.492 14.5 14.5z",bike:"M140.37 59h-3.975l-1.55 3.66-21.363 50.435a38.549 38.549 0 0 0-9.049-1.071C83.207 112.024 66 129.231 66 150.457s17.207 38.433 38.433 38.433 38.433-17.207 38.433-38.433c0-13.847-7.322-25.983-18.306-32.748l3.387-7.998 31.995 42.973 1.8 2.416h16.67c2.292 19.037 18.501 33.79 38.155 33.79 21.226 0 38.433-17.207 38.433-38.433s-17.207-38.433-38.433-38.433c-18.71 0-34.297 13.37-37.73 31.076h-7.241l10.889-42.828 9.981-1.288-1.535-11.901-28.034 3.617 1.536 11.901 5.25-.677-8.291 32.612-28.02-37.633L144.344 71h13.895V59H140.37zm50.171 96.1c2.194 12.385 13.012 21.79 26.026 21.79 14.599 0 26.433-11.835 26.433-26.433 0-14.599-11.834-26.433-26.433-26.433-12.046 0-22.21 8.057-25.396 19.076h15.01A11.987 11.987 0 0 1 216 138c6.627 0 12 5.373 12 12s-5.373 12-12 12a12 12 0 0 1-10.865-6.9h-14.594zm-81.834-30.732-5.958 14.066c-5.931.728-10.524 5.783-10.524 11.91 0 6.628 5.372 12 12 12 6.627 0 12-5.372 12-12 0-2.716-.903-5.222-2.425-7.233l6-14.164c6.7 4.795 11.066 12.642 11.066 21.51 0 14.598-11.834 26.433-26.433 26.433S78 165.055 78 150.457c0-14.599 11.835-26.433 26.433-26.433 1.455 0 2.883.118 4.274.344z",moped:"M95 58a8 8 0 0 1 8-8h25a8 8 0 0 1 8 8v16c0 .256-.012.51-.036.76l6.987 7.523C147.203 78.377 152.829 76 159 76c6.26 0 11.96 2.446 16.232 6.454l9.768-9.07V58a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-23.644l-11.58 10.753c.239.734.445 1.484.617 2.247H206v12h-23.854c-.424 1.579-1 3.095-1.71 4.529 2.503 1.542 5.442 3.609 7.67 6.006 8.122 8.736 12.866 19.465 12.773 31.369-.093 11.805-4.934 24.088-14.699 36.12-1.514 2.09-3.992 4.767-7.18 7.766V218c0 10.493-8.507 19-19 19s-19-8.507-19-19v-25.36c-3.179-2.883-5.743-5.465-7.306-7.613-9.766-12.033-14.609-24.317-14.701-36.123-.094-11.904 4.651-22.633 12.773-31.369 1.822-1.96 4.118-3.699 6.263-5.111a24.644 24.644 0 0 1-2.175-5.424H111V95h24.607c.176-.783.389-1.552.636-2.305L126.312 82H103a8 8 0 0 1-8-8V58zm58 130.142.457-.534-.457-.392V172a7 7 0 1 1 14 0v15.45l-.586.504.586.684V218a7 7 0 1 1-14 0v-29.858zm26-13.441V172c0-10.493-8.507-19-19-19s-19 8.507-19 19v2.875c-7.029-9.476-9.947-18.305-10.008-26.065-.066-8.446 3.242-16.305 9.563-23.104 1.336-1.438 3.544-2.995 5.832-4.358A23.532 23.532 0 0 0 159 125c5 0 9.643-1.561 13.487-4.232l.161.092.165.095c2.52 1.451 5.037 3.173 6.504 4.751 6.321 6.799 9.629 14.658 9.562 23.104-.06 7.713-2.943 16.481-9.879 25.891zM107 62v8h17v-8h-17zm90 8v-8h16v8h-16zm-38 43c6.395 0 12-5.362 12-12.5S165.395 88 159 88s-12 5.362-12 12.5 5.605 12.5 12 12.5z"};
 function swVehKind(model){ var m=String(model||'').trim().toUpperCase(); if(/^W/.test(m)) return 'bike'; if(/^I/.test(m)) return 'moped'; return 'kick'; }
 function swVehAv(model){ var k=swVehKind(model); return '<div class="av veh" title="'+esc(model||'')+'"><svg viewBox="30 3 261 261"><circle cx="160.5" cy="133.5" r="120.5" fill="#000" stroke="#333" stroke-width="14"/><path fill-rule="evenodd" clip-rule="evenodd" d="'+SW_VEH[k]+'" fill="#fff"/></svg></div>'; }
-function swSearchDrawCard(v){ var r=v.state.res; var box=$('swres'); if(!box||!r) return;
+function swSearchDrawCard(v){ var r=v.state.res; var box=$('swres'); if(!box||!r) return; swLocMapDrop(v);
   if(r.loading) return;
   if(!r.ok){ box.innerHTML='<div class="card"><div class="empty" style="color:var(--danger)">'+esc(r.error||'조회 실패')+'</div></div>'; return; }
   if(!r.found){ box.innerHTML='<div class="card"><div class="empty">"'+esc(v.state.q)+'" 기기를 향남·수원 어드민에서 못 찾았어요.'+(r.missing&&r.missing.length?'<br><span class="muted" style="font-size:12px">'+esc(r.missing.join(', '))+' 계정은 아직 설정 전</span>':'')+(r.notes&&r.notes.length?'<br><span class="muted" style="font-size:12px">'+esc(r.notes.join(' · '))+'</span>':'')+'</div></div>'; return; }
@@ -5949,8 +5976,61 @@ function swSearchDrawCard(v){ var r=v.state.res; var box=$('swres'); if(!box||!r
       '<div class="chips2"><span class="ch band">'+esc(c.band||'-')+'</span><span class="ch batt '+swBattClass(b)+'"><i></i>'+(b===null?'--':b+'%')+'</span><span class="ch '+(c.online?'on':'off')+'"><i></i>'+(c.online?'온라인':'오프라인')+'</span></div></div>'+
       '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>'+
       '<a class="go" href="'+esc(c.adminUrl)+'" target="_blank" rel="noopener" onclick="haptic(10)"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>어드민<br>접속</a></div>'+
-    '<p class="muted" style="margin:8px 6px 0;font-size:12px">'+esc(c.account)+' 계정으로 조회 · IMEI '+esc(c.imei)+(c.statusLabel||c.status?' · '+esc(c.statusLabel||c.status):'')+(c.isRiding?' · 라이딩 중':'')+(c.broken?' · <span style="color:var(--danger)">고장</span>':'')+(c.gpsUpdatedAt?' · GPS '+esc(String(c.gpsUpdatedAt).replace('T',' ').slice(5,16)):'')+'</p>'+
-    '<div id="swstat" style="'+(open?'':'display:none')+'">'+swStatusPanel(c)+'</div>'; }
+    '<p class="muted" style="margin:8px 6px 0;font-size:12px">'+esc(c.account)+' 계정으로 조회 · IMEI '+esc(c.imei)+(c.statusLabel||c.status?' · '+esc(c.statusLabel||c.status):'')+(c.isRiding?' · 라이딩 중':'')+(c.broken?' · <span style="color:var(--danger)">고장</span>':'')+(c.gpsUpdatedAt?' · GPS '+esc(swGpsTxt(c.gpsUpdatedAt)):'')+'</p>'+
+    swLocHtml(v)+'<div id="swstat" style="'+(open?'':'display:none')+'">'+swStatusPanel(c)+'</div>'; swLocMap(v); swLocAsk(v); }
+/* v10.314 (주인 12/28) 기기 위치 카드 — 서버 0.9.224 loc{lat,lng,at} (운행 중·모름 = 서버가 좌표 안 줌 · locWhy) · loc 칸 없음 (옛 서버) = 카드 X
+   내 위치 = 이 폰 안에서만 견줌 (서버·지도 주소·저장 X) · 지도 = 기기 가운데 배율 고정 (내 위치로 지도 조각 안 받음 · 내 점은 칸 안일 때만) · 좌표 폰 저장 X */
+var SW_LOC_OK_M=100, SW_LOC_ACC_M=100, SW_LOC_OLD_MS=12*3600000, SW_LOC_Z=16;
+function swGpsMs(t){ t=String(t||'').trim(); if(!t) return 0; if(!/(Z|[+-]\d{2}:?\d{2})$/i.test(t)) t+='Z'; var x=new Date(t).getTime(); return isNaN(x)?0:x; }
+function swGpsTxt(t){ var ms=swGpsMs(t); if(!ms) return String(t).replace('T',' ').slice(5,16); var d=new Date(ms), p=function(n){ return (n<10?'0':'')+n; }; return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+function swLocOf(r){ if(!r||!r.found||!r.card||!('loc' in r)) return null; var c=r.card, L=r.loc, la=L?Number(L.lat):NaN, ln=L?Number(L.lng):NaN;
+  if(c.isRiding||r.locWhy==='ride') return {why:'ride'};
+  if(!L||!isFinite(la)||!isFinite(ln)||(!la&&!ln)) return {why:'none'};
+  return {lat:la,lng:ln,at:Number(L.at)||0}; }
+function swLocLen(m){ m=Math.round(m); return m>=1000?(Math.round(m/100)/10)+'km':m+'m'; }
+function swLocAgo(at){ var d=Date.now()-at; if(!at||d<SW_LOC_OLD_MS) return ''; var h=Math.floor(d/3600000); return h>=24?Math.floor(h/24)+'일 전':h+'시간 전'; }
+function swLocHead(v){ var d=swLocOf(v.state.res); if(!d) return ''; var me=v.state.me, t, p=null, ago='';
+  if(d.why) t=d.why==='ride'?'운행 중':'기기 위치 없음';
+  else { ago=swLocAgo(d.at);
+    if(!me) t='위치 확인 중<span class="slw" role="img" aria-label="받는 중"><i></i><i></i><i></i></span>';
+    else if(me.fail) t='내 위치 못 받음';
+    else { var m=vpGeoM(d,me); t='내 위치와 <b>'+swLocLen(m)+'</b>'; p=me.acc>SW_LOC_ACC_M?['unk','확인 안 됨']:(m<=SW_LOC_OK_M?['ok','일치']:['bad','다름']); } }
+  return '<div class="slh"><div class="slt">'+t+'</div>'+(p?'<span class="slp '+p[0]+'">'+p[1]+'</span>':'')+'</div>'+(ago?'<div class="sls old">GPS '+ago+'</div>':''); }
+function swLocHtml(v){ var d=swLocOf(v.state.res); if(!d) return '';
+  return '<div class="card swloc" id="swloc"><div id="swloc_h">'+swLocHead(v)+'</div>'+(!d.why&&!v.state.mapFail?'<div class="slm" id="sw_lmap" role="button" aria-label="기기 위치 지도 열기" onclick="swLocGo()"></div>':'')+'</div>'; }
+function swLocSync(v){ var e=$('swloc_h'); if(!e||rpTop('sw_search')!==v) return; e.innerHTML=swLocHead(v); swLocMeDraw(v); }
+function swLocMapDrop(v){ var s=v&&v.state; if(s&&s.lmap){ try{ s.lmap.remove(); }catch(e){} s.lmap=null; s.lme=null; s.lpin=null; } }
+function swLocNoMap(v){ var s=v.state, el=$('sw_lmap'); swLocMapDrop(v); s.mapFail=1; if(el&&el.parentNode) el.parentNode.removeChild(el); }   /* 지도 못 불러옴 = 칸 없앰 (글 X) */
+function swLocMap(v){ var s=v.state, d=swLocOf(s.res), el0=$('sw_lmap'), seq=s.seq; if(!d||d.why||!el0) return;
+  lfLoad().then(function(Lf){ var el=$('sw_lmap'); if(el!==el0||stack.indexOf(v)<0||s.seq!==seq||s.lmap) return;
+    if(!Lf){ swLocNoMap(v); return; }
+    try{ var m=Lf.map(el,{zoomControl:false,dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,tap:false}), ok=0, bad=0; swLocView(m,d);
+      Lf.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).on('tileload',function(){ ok++; }).on('tileerror',function(){ if(++bad>=4&&!ok&&s.lmap===m) swLocNoMap(v); }).on('load',function(){ if(!ok&&bad) setTimeout(function(){ if(!ok&&s.lmap===m) swLocNoMap(v); },0); }).addTo(m);
+      var k=lmPin('lmk','기기'), di=function(h,zi){ return Lf.marker([d.lat,d.lng],{icon:Lf.divIcon({className:k.cls,html:h,iconSize:[0,0],iconAnchor:[0,0]}),interactive:false,keyboard:false,zIndexOffset:zi}).addTo(m); };
+      di('<i></i>',500); s.lpin=di('<span class="lmt">기기</span>',1000);   /* 쌓는 차례 = 이름표 > 기기 보라 점 > 내 파란 점 (디자인 1 · 0m 면 파란 원 가운데 보라 점) */
+      try{ m.attributionControl.setPrefix(false); }catch(e){} s.lmap=m; swLocMeDraw(v);
+      setTimeout(function(){ if(s.lmap===m){ try{ m.invalidateSize(); swLocView(m,d); swLocMeDraw(v); }catch(e){} } },420); }   /* 밀려 들어오는 화면 = 다 들어온 뒤 크기 다시 (가운데·배율 그대로) */
+    catch(e){ swLocNoMap(v); } }); }
+function swLocView(m,d){ m.setView([d.lat,d.lng],SW_LOC_Z,{animate:false}); var h=m.getSize?m.getSize().y:0; if(h) m.panBy([0,-Math.round(h*0.05)],{animate:false}); }   /* 기기 가운데 · 배율 16 하나 · 기기 = 칸 55% 높이 (이름표 자리) · 내 위치와 상관없음 (지도 조각 주소 = 늘 같음) */
+function swLocMeDraw(v){ var s=v.state, m=s.lmap, d=swLocOf(s.res), me=s.me, Lf=window.L; if(!m||!d||d.why||!Lf) return;
+  (s.lme||[]).forEach(function(x){ try{ m.removeLayer(x); }catch(e){} }); s.lme=[];
+  var pe=s.lpin&&s.lpin.getElement&&s.lpin.getElement(); if(pe) pe.classList.remove('dn');
+  if(!me||me.fail) return; var p=[me.lat,me.lng];
+  try{ var c=m.latLngToContainerPoint(p), z=m.getSize(), q=m.latLngToContainerPoint([d.lat,d.lng]);
+    if(!(c.x>=10&&c.y>=10&&c.x<=z.x-10&&c.y<=z.y-10)){ if(!(vpGeoM(d,me)<=SW_LOC_OK_M)) return;   /* 칸 밖 = 안 그림 · 일치 거리 안인데 칸 밖 = 가장자리에 붙여 (지도는 안 옮김) */
+      c={x:Math.min(Math.max(c.x,10),z.x-10),y:Math.min(Math.max(c.y,10),z.y-10)}; var e2=m.containerPointToLatLng([c.x,c.y]); p=[e2.lat,e2.lng]; }
+    var dx=c.x-q.x, dy=c.y-q.y;
+    if(pe&&Math.abs(dx)<34&&dy>-46&&dy<-2) pe.classList.add('dn');   /* 내 점이 이름표 자리 (핀 위) = 이름표를 핀 밑으로 */
+    s.lme.push(Lf.polyline([[d.lat,d.lng],p],{color:'#5b6573',weight:1.6,opacity:.7,dashArray:'4 4',interactive:false}).addTo(m));
+    s.lme.push(Lf.marker(p,{icon:Lf.divIcon({className:'slmek',html:'<span class="slme'+(me.acc>SW_LOC_ACC_M?' blur':'')+'"></span>',iconSize:[0,0],iconAnchor:[0,0]}),interactive:false,keyboard:false,zIndexOffset:0}).addTo(m)); }catch(e){} }
+function swLocAsk(v){ var s=v.state, seq=s.seq, res0=s.res, d=swLocOf(s.res); if(!d||d.why||s.me||s.meAsk===seq) return; s.meAsk=seq;
+  var done=function(o){ if(stack.indexOf(v)<0||s.seq!==seq||s.res!==res0) return; if(s.me&&!s.me.fail&&o.fail) return; s.me=o; swLocSync(v); };
+  var g=navigator.geolocation; if(LG_ST==='denied'||!g||typeof g.getCurrentPosition!=='function'){ done({fail:1}); return; }
+  var t=setTimeout(function(){ done({fail:1}); },9000);   /* 답이 안 오는 폰 */
+  try{ g.getCurrentPosition(function(p){ clearTimeout(t); var c=p&&p.coords, la=c&&Number(c.latitude), ln=c&&Number(c.longitude); done(c&&isFinite(la)&&isFinite(ln)?{lat:la,lng:ln,acc:(c.accuracy!=null&&isFinite(Number(c.accuracy)))?Number(c.accuracy):1e9}:{fail:1}); },
+      function(){ clearTimeout(t); done({fail:1}); },{enableHighAccuracy:true,timeout:8000,maximumAge:30000}); }
+  catch(e){ clearTimeout(t); done({fail:1}); } }
+function swLocGo(){ var v=rpTop('sw_search'), d=v&&swLocOf(v.state.res); if(!d||d.why) return; cpMapAsk(d.lat,d.lng,'기기 위치'); }   /* 기기 좌표만 (내 위치 X) */
 /* 기기 상태 변경 (어드민 기기 상세 "기기 기록" 버튼과 동일) */
 var SW_STATUS_BTNS=[['Ready','배치됨'],['WaitingForCapture','수거대상'],['WaitingForChangeBattery','배터리교체대상'],['WaitingForReallocate','재배치 대상'],['Cargo','입고됨']];   /* v10.117 미수거 뺌 (주인 11/20 '미수거는 절대 설정 안 해' · 서버 0.9.40 도 거절) */
 function swStatusPanel(c){ var cur=c.status, lk=!isAdminUp(); var h='<div class="card" style="margin-top:12px"><h3>기기 상태 변경</h3><p class="muted" style="margin:0 0 10px;font-size:13px">현재 <b>'+esc(c.statusLabel||cur||'-')+'</b>'+(c.broken?' · <span style="color:var(--danger)">고장 상태</span>':'')+(lk?'. 상태 변경은 관리자 이상만 할 수 있어요.':'. 누르면 어드민 기기 기록에 그대로 반영돼요.')+'</p><div class="fgrid'+(lk?' swlk':'')+'" style="margin-bottom:0">';   // v10.73 관리자 이상만 (주인 10/31) · 아니면 흐리게 + 누르면 안내 (서버 0.9.8 도 거절)
@@ -5963,11 +6043,11 @@ function swStatusAsk(type){ if(!isAdminUp()){ haptic(8); toast('기기 상태 �
     (askReason?'<input class="input" id="sw_reason" placeholder="'+(needReason?'고장 사유 (필수)':'사유 (선택)')+'" style="margin-bottom:12px">':'')+
     '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">취소</button><button class="btn sm" '+(type==='Broken'?'style="background:var(--danger)"':'')+' onclick="swStatusGo(\''+type+'\')">'+esc(label)+'</button></div>');
   if(needReason) setTimeout(function(){ var i=$('sw_reason'); if(i) i.focus(); },380); }   // 사유 필수(고장)일 때만 키보드 자동으로 올림
-function swStatusGo(type){ if(!isAdminUp()) return; var v=stack[stack.length-1]; var c=v.state.res&&v.state.res.card; if(!c) return; var reason=($('sw_reason')?$('sw_reason').value:'').trim();
+function swStatusGo(type){ if(!isAdminUp()) return; var v=stack[stack.length-1]; var c=v.state.res&&v.state.res.card, res0=v.state.res; if(!c) return; var reason=($('sw_reason')?$('sw_reason').value:'').trim();
   if(type==='Broken'&&!reason){ toast('고장 사유를 적어 주세요'); return; }
   needWorker(function(){ closeSheet(function(){ var box=$('swres'); if(box) box.innerHTML='<div class="card"><div class="loadlogo" style="padding:18px 0 10px">'+curLogo()+'<span>어드민에 반영하는 중</span></div></div>';
-    run('swingSetStatus',c.imei,type,reason,worker,{account:c.account||c.band||'',qr:c.qr||'',model:c.model||''}).then(function(r){ if(stack.indexOf(v)<0) return; if(!r.ok){ toast(r.error); swSearchDrawCard(v); return; } haptic([12,40,18]); if(r.card){ v.state.res.card=r.card; } else { c.status=type; c.statusLabel=r.label||type; if(type==='Broken') c.broken=true; if(type==='Fixed') c.broken=false; } v.state.open=true; swSearchDrawCard(v); toast(r.label+' 처리 완료'+(r.logged===false?' · 이력 기록은 잠시 뒤 자동 저장':'')); })
-      .catch(function(e){ if(stack.indexOf(v)<0) return; toast('실패: '+(e&&e.message||e)); swSearchDrawCard(v); }); }); }); }
+    run('swingSetStatus',c.imei,type,reason,worker,{account:c.account||c.band||'',qr:c.qr||'',model:c.model||''}).then(function(r){ if(stack.indexOf(v)<0) return; var oth=v.state.res!==res0, nm=esc(c.qr||c.imei)+' · ';   /* v10.314 그 사이 다른 기기 검색 = 카드는 안 건드리고 알림만 (어느 기기인지 붙여) */ if(!r.ok){ toast((oth?nm:'')+r.error); if(!oth) swSearchDrawCard(v); return; } haptic([12,40,18]); if(oth){ toast(nm+r.label+' 처리 완료'); return; } if(r.card){ v.state.res.card=r.card; } else { c.status=type; c.statusLabel=r.label||type; if(type==='Broken') c.broken=true; if(type==='Fixed') c.broken=false; } v.state.open=true; swSearchDrawCard(v); toast(r.label+' 처리 완료'+(r.logged===false?' · 이력 기록은 잠시 뒤 자동 저장':'')); })
+      .catch(function(e){ if(stack.indexOf(v)<0) return; var oth=v.state.res!==res0; toast((oth?esc(c.qr||c.imei)+' · ':'')+'실패: '+(e&&e.message||e)); if(!oth) swSearchDrawCard(v); }); }); }); }
 /* v10.42 SWING 기기 QR→IMEI 지도 (이 폰 · 200대): QR·IMEI·기종·계정·지역·어드민 주소만 — 위치·배터리·상태는 안 남김 (라이딩 중 위치는 고객 위치) */
 function swQrMapGet(q){ q=String(q||'').trim().toUpperCase(); var m=lsGet('sw_qrmap')||{}; return m[q]||null; }   // v10.74 미리 받은 기기 목록(swix) 없앰 → 전에 찾아본 기기만
 function swQrMapPut(c){ if(!c||!c.imei) return; var m=lsGet('sw_qrmap')||{}, e={qr:String(c.qr||'').toUpperCase(),imei:String(c.imei),model:c.model||'',account:c.account||'',band:c.band||'',adminUrl:c.adminUrl||'',at:Date.now()};
