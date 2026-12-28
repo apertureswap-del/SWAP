@@ -153,6 +153,13 @@
   .mztyp.on{opacity:1;visibility:visible;transition:opacity .15s,visibility 0s}
   .mztyp .n{min-width:0;overflow:hidden;text-overflow:ellipsis} .mztyp .w{flex:0 0 auto;padding-left:.28em} .mztyp i{flex:0 0 auto;font-style:normal;animation:mztypd 1.2s infinite both} .mztyp i:nth-of-type(2){animation-delay:.2s} .mztyp i:nth-of-type(3){animation-delay:.4s}
   @keyframes mztypd{0%,100%{opacity:.3}40%{opacity:1}}
+  /* v10.316 입력중 또렷하게 (디자인 1 시안 B) · 대화방 (.mzmrv) 안만 · 테두리·글자·점 = SWAP·SWING 모두 보라 #7820e8 */
+  .mzmrv .mzmlist{padding-bottom:calc(8px + 2.2em)}
+  .mzmrv .mztyp{padding:0 13px 0 11px;background:#fff;box-shadow:0 0 0 1.5px #7820e8,0 2px 8px rgba(25,31,40,.12);font-size:15px;font-weight:700;line-height:1.9;color:var(--ink)}
+  .mzmrv .mztyp .w{color:#7820e8;padding-left:.3em}
+  .mzmrv .mztyp i{width:6px;height:6px;margin-left:4px;border-radius:50%;background:#7820e8;font-size:0;animation:mztypb 1.2s infinite both} .mzmrv .mztyp .w+i{margin-left:7px} .mzmrv .mztyp i:nth-of-type(2){animation-delay:.2s} .mzmrv .mztyp i:nth-of-type(3){animation-delay:.4s}
+  @keyframes mztypb{0%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  @media (min-width:900px){ .mzmrv .mzmlist{padding-bottom:calc(10px + 2.4em)} .mzmrv .mztyp{font-size:17px;padding:0 15px 0 13px} .mzmrv .mztyp i{width:7px;height:7px;margin-left:5px} .mzmrv .mztyp .w+i{margin-left:8px} }
   .mzmcmp{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;margin:0 -20px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line)}
   .mzmcmp textarea{flex:1;min-height:44px;max-height:120px;resize:none;border:0;border-radius:8px;background:var(--fill);padding:11px 16px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);outline:none}
   .mzmcmp textarea{scrollbar-width:none} .mzmcmp textarea::-webkit-scrollbar{display:none}   /* v10.85 입력 칸 스크롤 화살표 없앰 (PC · 주인 11/06 "거슬려" · 길면 휠·손가락으로 그대로 스크롤) */
@@ -2232,7 +2239,7 @@ var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRx
 try{ (function(){ var n=navigator, lo=(n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4); if(lo) document.documentElement.classList.add('lowfx'); })(); }catch(e){}
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.315';   // v10.315 대화 꾹 누름 카드 글자 다시 보임 (v10.311 사진 저장 창 .mzpop 이름 겹침 → 사진 보기 화면 안만)   // v10.313 대화방 '○○○ 입력중...'   // v10.312 수원시 민원 사진 (민원인 사진 따로 카드 · 서버 rep_photos)   // v10.311 대화 사진 크게 보기 = 아래 양 끝 동그라미 [저장]·[공유] · 묶음 = 작은 사진 줄·저장 작은 창
+var APP_VER = '10.316';   // v10.316 입력중 신호 거절 뒤 3분 쉬고 다시 (예전 = 그 방 닫을 때까지 멈춤) · 답장 띠 열 때 맨 밑 그대로 · 입력중 알약 또렷하게 (B)   // v10.315 대화 꾹 누름 카드 글자 다시 보임 (v10.311 사진 저장 창 .mzpop 이름 겹침 → 사진 보기 화면 안만)   // v10.313 대화방 '○○○ 입력중...'   // v10.312 수원시 민원 사진 (민원인 사진 따로 카드 · 서버 rep_photos)   // v10.311 대화 사진 크게 보기 = 아래 양 끝 동그라미 [저장]·[공유] · 묶음 = 작은 사진 줄·저장 작은 창
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -3619,9 +3626,11 @@ function msgRoomLoad(v){ var c=v.state.hit||v.state.room?null:msgRoomCache(v.par
     if(c){ if(net){ msgRoomNext(v,6000); return; } lsDelKey('swapc:msgr:'+v.params.id); toast(e.message); var bye=function(n){ if(stack[stack.length-1]!==v) return; if(animating&&n<30){ setTimeout(function(){ bye(n+1); },100); return; } pop(); }; bye(0); return; }   // 저장본으로 보는 중: 인터넷 없으면 그대로 두고 다시 · 방에서 빠졌음 등 = 저장본 지우고 목록으로
     v.el.querySelector('.mzmlist').innerHTML=errBox(e); if(e&&(e.net||e.timeout)) msgRoomNext(v,6000); }); }
 /* v10.313 입력중 — 보내기 = msgTyping [방] (글자가 바뀔 때만 4.5초에 한 번 · 비우거나 보내면 stop 한 번 · 기다리지 않음 · 글 내용 X) · 받기 = msgRoom 답 typing [{u,n}] · 줄 = 목록 맨 밑 늘 있는 칸 (글이 안 튐) */
-var MSG_TYP_GAP=4500, MSG_TYP_TTL=12000;   /* 서버가 7초 지나면 뺌 · 앱은 받은 때부터 12초 (기다리기 7초 + 늦음 · 치는 중 안 깜빡임) */
-function msgTypOk(v){ var s=v&&v.state; return !!(s&&s.room&&s.room.mine&&!s.room.self&&!msgIsBotRoom(s)&&!s.typOff); }
-function msgTypSend(v,on){ var id=v.params.id, s=v.state; setTimeout(function(){ try{ rpRun('msgTyping',[id,!!on]).then(function(r){ if(r&&r.on===false) s.typOff=true; },function(e){ if(!(e&&(e.net||e.timeout||e.off))) s.typOff=true; }); }catch(e){} },0); }
+var MSG_TYP_GAP=4500, MSG_TYP_TTL=12000, MSG_TYP_REST=180000, MSG_TYP_REST_OFF=300000;   /* 서버가 7초 지나면 뺌 · 앱은 받은 때부터 12초 (기다리기 7초 + 늦음 · 치는 중 안 깜빡임) */
+function msgTypOk(v){ var s=v&&v.state; return !!(s&&s.room&&s.room.mine&&!s.room.self&&!msgIsBotRoom(s)&&!msgTypResting(s)); }
+function msgTypResting(s){ var n=Date.now(), a=s.typOffAt||0, m=s.typOffMs||0; return !!a&&n>=a&&n-a<m; }
+function msgTypRest(s,ms){ s.typOffAt=Date.now(); s.typOffMs=ms; s.typOn=false; s.typAt=0; }
+function msgTypSend(v,on){ var id=v.params.id, s=v.state; setTimeout(function(){ try{ rpRun('msgTyping',[id,!!on]).then(function(r){ if(r&&r.on===false) msgTypRest(s,MSG_TYP_REST_OFF); },function(e){ if(!(e&&(e.net||e.timeout||e.off))) msgTypRest(s,MSG_TYP_REST); }); }catch(e){} },0); }
 function msgTypIn(t){ var v=stack[stack.length-1]; if(!t||!v||v.name!=='msg_room'||!msgTypOk(v)) return; var val=String(t.value||''); if(val===t._tv) return; t._tv=val; var s=v.state;
   if(!val.trim()){ msgTypStop(v); return; }
   var n=Date.now(); if(s.typOn&&n-(s.typAt||0)<MSG_TYP_GAP&&n>=(s.typAt||0)) return; s.typAt=n; s.typOn=true; msgTypSend(v,true); }
@@ -4424,10 +4433,10 @@ function msgImgRun(all,i){ var a=all[i]; if(!msgImgOk(a)) return [a]; var out=[a
 /* 답장 인용 (말풍선 안 · 누르면 그 글로) */
 function msgReHtml(r){ var t=r.gone?'지난 글':r.del?'삭제된 메시지':(r.kind==='img'?'사진':r.kind==='vid'?'동영상':r.kind==='file'?'파일':String(r.text||''));
   return '<span class="mzmre" onclick="event.stopPropagation();msgJump('+(Number(r.id)||0)+')"><b>'+esc(r.name||'')+'</b><span>'+esc(t.replace(/\s+/g,' '))+'</span></span>'; }
-function msgReBar(v){ var cp=v.el.querySelector('.mzmcmp'); if(!cp) return; var b=v._rb&&v._rb.parentNode===cp?v._rb:null, r=v.state.re;
+function msgReBar(v){ var cp=v.el.querySelector('.mzmcmp'); if(!cp) return; var b=v._rb&&v._rb.parentNode===cp?v._rb:null, r=v.state.re, ml=v.el.querySelector('.mzmlist'), mb=!!(ml&&ml.scrollHeight-ml.scrollTop-ml.clientHeight<90);   /* v10.316 띠 열고 닫을 때 맨 밑 보던 중이면 맨 밑 그대로 */
   if(!r||!v.state.room||!v.state.room.mine){ if(b){ b.remove(); msgTypDraw(v); } v._rb=null; return; }
   if(!b){ b=v._rb=document.createElement('div'); b.className='mzmrebar'; cp.insertBefore(b,cp.firstChild); }
-  b.innerHTML='<div class="t"><b>'+esc(r.name)+'에게 답장</b><span>'+esc(r.text.replace(/\s+/g,' '))+'</span></div><button onclick="msgReCancel()" aria-label="답장 취소">×</button>'; msgTypDraw(v); }
+  b.innerHTML='<div class="t"><b>'+esc(r.name)+'에게 답장</b><span>'+esc(r.text.replace(/\s+/g,' '))+'</span></div><button onclick="msgReCancel()" aria-label="답장 취소">×</button>'; if(mb) ml.scrollTop=ml.scrollHeight; msgTypDraw(v); }
 function msgReCancel(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room') return; v.state.re=null; msgReBar(v); }
 function msgJump(id){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_room'||!id) return; var s=v.state; haptic(6); s.hit=id; clearTimeout(v._hitT);
   if(s.msgs.some(function(m){ return m.id===id; })) msgRoomDraw(v,'keep');
