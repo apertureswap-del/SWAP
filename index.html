@@ -402,7 +402,14 @@
   .shrbad b{font-size:13.5px;color:var(--danger)} .shrbad em{font-style:normal;font-weight:600;overflow-wrap:anywhere}
   .mzvact{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px;z-index:3} .mzvact .mzmvdl{position:static}   /* v10.272 [공유][저장] */
   .mzmvsh{height:44px;padding:0 16px 0 12px;border-radius:8px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;gap:6px;transition:opacity .2s} .mzmvsh svg{width:22px;height:22px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .mzzon .mzmvsh{opacity:0;pointer-events:none} .mzmsho .mzvcnt{top:calc(68px + env(safe-area-inset-top))}   /* 단추 둘 = 숫자는 밑 줄 */
+  .mzzon .mzmvsh{opacity:0;pointer-events:none}
+  .mzcb{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;padding:0;background:rgba(58,58,60,.94);box-shadow:0 2px 8px rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;z-index:4;transition:opacity .2s;-webkit-tap-highlight-color:transparent} .mzcb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round} .mzcb.busy{opacity:.6} .mzsv{left:16px} .mzsh{right:16px}   /* v10.311 */
+  .mzthumbs{position:absolute;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom));height:44px;display:flex;gap:6px;padding:0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;z-index:3;transition:opacity .2s} .mzthumbs::-webkit-scrollbar{display:none} .mzth{flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:6px;overflow:hidden;background:#2a2d33;opacity:.55;position:relative} .mzth:first-child{margin-left:auto} .mzth:last-child{margin-right:auto} .mzth img{width:100%;height:100%;object-fit:cover;display:block} .mzth.on{opacity:1} .mzth.on::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:6px;box-shadow:inset 0 0 0 2px #fff}
+  .mzcnt{position:absolute;left:84px;right:84px;bottom:calc(16px + env(safe-area-inset-bottom));line-height:52px;text-align:center;color:#fff;font-size:14px;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:3;pointer-events:none;transition:opacity .2s}
+  .mzpop{position:absolute;left:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);background:#2c2c2e;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden;z-index:5;display:flex;flex-direction:column} .mzpop[hidden]{display:none} .mzpopon .mzvnav{opacity:0;pointer-events:none} .view.mzmview.mzvid{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}   /* 영상 한 개 = 조작 줄이 동그라미 위 */ @media (hover:none){ .mzmany .mzvnav{display:none} } .mzpop button{min-height:52px;padding:14px 20px;border:0;background:transparent;color:#fff;font-size:16px;font-weight:500;text-align:left;white-space:nowrap;font-family:inherit} .mzpop button:active{background:#3a3a3c}
+  .mzzon .mzcb,.mzzon .mzthumbs,.mzzon .mzcnt{opacity:0;pointer-events:none} .mzmany .mzvs{bottom:calc(132px + env(safe-area-inset-bottom))}   /* 묶음 = 사진이 작은 사진 줄 위에서 끝남 */
+  body:has(.view.mzmview:not(.under)) .toast{bottom:calc(env(safe-area-inset-bottom) + 84px)} body:has(.view.mzmany:not(.under)) .toast{bottom:calc(env(safe-area-inset-bottom) + 160px)}
+  @media (max-height:500px){ .mzthumbs{display:none} .mzmany .mzvs{bottom:0} body:has(.view.mzmany:not(.under)) .toast{bottom:calc(env(safe-area-inset-bottom) + 84px)} } .mzmsho .mzvcnt{top:calc(68px + env(safe-area-inset-top))}   /* 단추 둘 = 숫자는 밑 줄 */
   .item .av.mzmgrp svg{width:24px;height:24px;margin:0;stroke-width:1.9}
   /* v10.227 새 대화·초대: 사람 고르면 바로 아래에 떠 있는 말풍선 버튼 (밑까지 안 내려도 됨 · 주인 12/12) */
   .stickybar.mzmgo{padding-top:30px;background:linear-gradient(to top,var(--bg) 0%,var(--bg) 40%,rgba(242,244,246,0) 100%)}   /* v10.228 말풍선 뒤 옅은 흰 그라데이션 · 밑 목록 줄이 말풍선에 안 겹쳐 보이게 (주인 12/12) */ .mzmgo .card.mzmgoc{margin:0;padding:0;background:none;box-shadow:none;border:0;display:flex;justify-content:center}
@@ -2219,7 +2226,7 @@ var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRx
 try{ (function(){ var n=navigator, lo=(n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4); if(lo) document.documentElement.classList.add('lowfx'); })(); }catch(e){}
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.310';   // v10.310 교체 전 빈칸 = 기다림 점 3개 · 기록 없음 – (서버 b0w · 옛 서버 = 다 –)
+var APP_VER = '10.311';   // v10.311 대화 사진 크게 보기 = 아래 양 끝 동그라미 [저장]·[공유] · 묶음 = 작은 사진 줄·저장 작은 창
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -3873,10 +3880,9 @@ function msgMediaOpen(id){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_roo
 /* 지금 보는 것 (넘김이면 그 장) */
 function msgMediaCur(v){ var p=v.params; return p.items&&p.items.length>1?(p.items[v.state.i||0]||p.items[0]):p; }
 VIEWS.msg_media={ render:function(v){ var p=v.params, u=msgFileUrl(p.url); v.el.classList.add('mzmview');
-  var dl='<button class="mzmvdl" onclick="msgMediaSave()" aria-label="'+(p.kind==='vid'?'동영상':'사진')+' 저장"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>저장</button>';   /* v10.88 주인 11/07 "다운로드 가능하게" */
-  if(p.items&&p.items.length>1) dl=shoViewBtn('',p.kind)+'<div class="mzvbot"><button class="mzmvdl" onclick="msgMediaSave()" aria-label="이 사진 저장">'+DL_SVG+'이 사진 저장</button><button class="mzmvdl mzmvall" onclick="msgMediaAll()" aria-label="'+p.items.length+'장 모두 저장">'+DL_SVG+p.items.length+'장 모두 저장</button></div>'; else   /* v10.279 안 B */
-  dl=shoViewBtn(dl,p.kind); v.el.classList.toggle('mzmsho',dl.indexOf('mzvact')>=0);   /* v10.272 [공유] */
-  if(p.items&&p.items.length>1){ msgMediaSlides(v,dl); return; }
+  var multi=!!(p.items&&p.items.length>1), dl=msgMvBar(p,multi,shoMine()&&shoCan(p.kind,''));   /* v10.311 아래 양 끝 동그라미 [저장]·[공유] · 묶음 = 작은 사진 줄·'N장 중 i번'·저장 작은 창 */
+  v.el.classList.toggle('mzmany',multi); v.el.classList.toggle('mzvid',!multi&&p.kind==='vid'); v.onBack=function(){ return msgMvPop(v,false); }; msgMvOut(v);
+  if(multi){ msgMediaSlides(v,dl); return; }
   v.el.innerHTML=   /* 닫기 = 앱 왼쪽 위 뒤로 (따로 × 없음) */
     (p.kind==='vid'?'<video src="'+esc(u)+'"'+(p.poster?' poster="'+esc(msgFileUrl(p.poster))+'"':'')+' controls autoplay playsinline preload="metadata"></video>':'<img src="'+esc(hcSrc(p,u))+'" alt=""'+hcAttr(p)+'>')+dl;
   v.state.blob=null; if(p.kind!=='vid') mzZoom(v.el); if(pushIos()&&p.kind!=='vid') msgMediaFetch(v);   /* v10.194 확대 ·  아이폰 = 공유 시트(사진 저장)는 누른 순간에 파일이 있어야 함 → 사진은 미리 받아 둠 */
@@ -3887,7 +3893,7 @@ function msgMediaSlides(v,dl){ var p=v.params, its=p.items, n=its.length, at=Mat
       return '<div class="mzvsl">'+(x.kind==='vid'?'<video src="'+u+'"'+(x.poster?' poster="'+esc(msgFileUrl(x.poster))+'"':'')+' controls playsinline preload="metadata"></video>':'<img src="'+esc(hcSrc(x,msgFileUrl(x.url)))+'" alt=""'+hcAttr(x)+(Math.abs(k-at)>1?' loading="lazy"':'')+'>')+'</div>'; }).join('')+'</div>'+
     '<button class="mzvnav l" onclick="msgMediaStep(-1)" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'+
     '<button class="mzvnav r" onclick="msgMediaStep(1)" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>'+
-    '<div class="mzvcnt"></div>'+dl;
+    dl;
   var s=v.el.querySelector('.mzvs'), go=function(){ s.scrollLeft=v.state.i*s.clientWidth; };
   go(); requestAnimationFrame(go); msgMediaMark(v); mzZoom(v.el);   /* v10.194 확대 */
   var t=null; s.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(function(){ var w=s.clientWidth||1, i=Math.max(0,Math.min(n-1,Math.round(s.scrollLeft/w))); if(i!==v.state.i){ v.state.i=i; mzReset(v); msgMediaMark(v); } },60); },{passive:true});
@@ -3895,12 +3901,32 @@ function msgMediaSlides(v,dl){ var p=v.params, its=p.items, n=its.length, at=Mat
   window.addEventListener('resize',rz); document.addEventListener('keydown',key);
   v.onLeave=function(){ window.removeEventListener('resize',rz); document.removeEventListener('keydown',key); [].forEach.call(v.el.querySelectorAll('video'),function(vd){ try{ vd.pause(); }catch(e){} }); }; }
 /* 지금 장 표시: 숫자 · 끝이면 그쪽 버튼 숨김 · 다른 장 동영상 멈춤 · 아이폰 = 이 장 미리 받기 */
-function msgMediaMark(v){ var n=v.params.items.length, i=v.state.i, c=v.el.querySelector('.mzvcnt'); if(c) c.textContent=(i+1)+' / '+n;
+function msgMediaMark(v){ var n=v.params.items.length, i=v.state.i, c=v.el.querySelector('.mzcnt'); if(c) c.textContent=n+'장 중 '+(i+1)+'번'; msgMvPop(v,false); msgMvThumb(v);
   var l=v.el.querySelector('.mzvnav.l'), r=v.el.querySelector('.mzvnav.r'); if(l) l.hidden=i<=0; if(r) r.hidden=i>=n-1;
   [].forEach.call(v.el.querySelectorAll('.mzvsl'),function(sl,k){ var vd=sl.querySelector('video'); if(vd&&k!==i){ try{ vd.pause(); }catch(e){} } });
   var cur=msgMediaCur(v); if(v.state.blobU!==cur.url){ v.state.blob=null; v.state.dl=0; } if(pushIos()&&cur.kind!=='vid') msgMediaFetch(v); }
-function msgMediaStep(d){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_media'||!v.params.items) return; var n=v.params.items.length, i=Math.max(0,Math.min(n-1,(v.state.i||0)+d)), s=v.el.querySelector('.mzvs'); if(!s||i===v.state.i) return; haptic(6); mzReset(v);
+function msgMediaStep(d){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_media'||!v.params.items) return; var n=v.params.items.length, i=Math.max(0,Math.min(n-1,(v.state.i||0)+d)), s=v.el.querySelector('.mzvs'); if(!s||i===v.state.i) return; haptic(6); mzReset(v); v.state.i=i; msgMediaMark(v);
   try{ s.scrollTo({left:i*s.clientWidth,behavior:'smooth'}); }catch(e){ s.scrollLeft=i*s.clientWidth; } }
+/* v10.311 크게 보기 아래 (카톡처럼): [저장] 왼쪽 · [공유] 오른쪽 (되는 폰·내가 있는 방만 · 전과 같음) · 묶음 = [저장] 누름 → 바로 위 작은 창 (전체 / 이 사진만) · 바깥 누름·넘김·확대·뒤로 = 창만 닫힘 */
+function msgMvBar(p,multi,sh){
+  return (multi?'<div class="mzthumbs">'+p.items.map(function(x,k){ var im=((x.kind==='vid'||x.heic)&&!x.poster)?'':'<img src="'+esc(msgFileUrl(x.poster||x.url))+'" alt="" loading="lazy">';   /* HEIC = 미리보기 있을 때만 (변환 줄 안 씀) */
+      return '<button class="mzth" onclick="msgMvGo('+k+')" aria-label="'+(k+1)+'번 사진">'+im+'</button>'; }).join('')+'</div><div class="mzcnt" aria-live="polite"></div>':'')+
+    '<button class="mzcb mzsv" onclick="msgMvSave()" aria-label="저장"'+(multi?' aria-haspopup="menu" aria-expanded="false"':'')+'><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></button>'+
+    (sh?'<button class="mzcb mzsh" onclick="shoMedia()" aria-label="공유"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M8 11.5H6v9h12v-9h-2"/></svg></button>':'')+
+    (multi?'<div class="mzpop" role="menu" hidden><button role="menuitem" onclick="msgMvPick(1)">묶음사진 전체 저장</button><button role="menuitem" onclick="msgMvPick(0)">이 사진만 저장</button></div>':''); }
+/* 작은 창 열기·닫기 (바뀌었으면 true = 뒤로 가기는 창만 닫음) */
+function msgMvPop(v,open,keep){ if(v&&!v.name){ var tv=stack[stack.length-1]; if(tv&&tv.el===v.el) v=tv; } var el=v&&v.el, pp=el&&el.querySelector('.mzpop'), b=el&&el.querySelector('.mzsv'); if(!pp||pp.hidden===!open) return false; pp.hidden=!open; if(el.classList) el.classList.toggle('mzpopon',!!open);
+  if(open&&!v.hx&&!(ignorePop>0)){ hPush(); v.hx=1; } else if(!open&&v.hx&&!keep){ v.hx=0; hBack(1); }   /* 폰 뒤로 = 창만 (기록 한 칸) · 다른 길로 닫으면 그 칸 되돌림 · 고른 뒤 (keep) = 칸 그대로 (받기 이동이 안 끊기게 · 다음 뒤로·pop 이 씀) */
+  if(b) b.setAttribute('aria-expanded',open?'true':'false'); return true; }
+function msgMvOut(v){ v.el.addEventListener('click',function(e){ var t=e.target; if(t&&t.closest&&t.closest('.mzpop,.mzsv')) return; msgMvPop(v,false); }); }
+function msgMvSave(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_media') return; var pp=v.el.querySelector('.mzpop'); if(!pp){ msgMediaSave(); return; } haptic(6); msgMvPop(v,pp.hidden); }
+function msgMvPick(all){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_media') return; msgMvPop(v,false,true); if(all) msgMediaAll(); else msgMediaSave(); }
+function msgMvGo(k){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_media'||!v.params.items) return; var s=v.el.querySelector('.mzvs'); if(!s||k===v.state.i) return; haptic(6); mzReset(v); v.state.i=k; msgMediaMark(v);   /* 가는 동안 저장·공유 = 고른 장 */
+  try{ s.scrollTo({left:k*s.clientWidth,behavior:'smooth'}); }catch(e){ s.scrollLeft=k*s.clientWidth; } }
+/* 지금 장 = 흰 테두리 · 줄이 넘치면 지금 장이 보이게 */
+function msgMvThumb(v){ var r=v.el.querySelector('.mzthumbs'); if(!r) return; var i=v.state.i, on=null;
+  [].forEach.call(r.children,function(b,k){ var y=k===i; b.classList.toggle('on',y); if(y){ b.setAttribute('aria-current','true'); on=b; } else b.removeAttribute('aria-current'); });
+  if(on&&r.scrollWidth>r.clientWidth) r.scrollLeft=Math.max(0,on.offsetLeft-(r.clientWidth-on.offsetWidth)/2); }
 /* v10.194 사진 크게 보기 확대 (주인 12/10 "대화 사진 확대가 안 돼") — 대화 사진(한 장·묶음 msg_media)·사진 기록(vp_view) 같이 씀
  *  두 손가락 벌리기 = 1~5배 (손가락 가운데 기준) · 두 번 누름 = 2.5배 ↔ 원래 · 확대 중 한 손가락 = 옮기기 (그동안 옆 넘김·뒤로 밀기 안 먹음) · 원래 크기 = 예전 그대로 (밀어서 넘김·뒤로)
  *  설치 앱(WebView)·아이폰 홈 화면 앱은 페이지 확대가 안 됨 → 앱이 직접 셈 (메뉴얼 크게 보기 nt_mpg 와 같은 셈) · PC = 두 번 누름·끌기 · 동영상·버튼 위 = 안 건드림
@@ -3911,7 +3937,7 @@ function mzZoom(box){ if(!box) return null; if(box._mz) return box._mz; if(!box.
   var scr=function(){ return box.querySelector('.mzvs'); };
   var cur=function(){ var sc=scr(); if(!sc) return box.querySelector('img'); var w=sc.clientWidth||1, sl=sc.children[Math.max(0,Math.round(sc.scrollLeft/w))]; return sl?sl.querySelector('img'):null; };
   var W=function(){ return box.clientWidth||innerWidth; }, H=function(){ return box.clientHeight||innerHeight; };
-  var put=function(an){ var sc=scr(); if(z.im&&an!=null){ z.im.style.transition=an?'transform .25s cubic-bezier(.2,.8,.2,1)':''; }   /* true = 부드럽게 · false = 손가락 따라 바로 · 안 줌 = 그대로 */ if(z.im) z.im.style.transform=z.s>1?'translate('+z.x+'px,'+z.y+'px) scale('+z.s+')':''; if(sc) sc.style.overflowX=(z.s>1||(g&&g.k===2))?'hidden':''; box.classList.toggle('mzzon',z.s>1); };   /* v10.195 mzzon = 위아래 버튼·글자 숨김 (CSS) */
+  var put=function(an){ var sc=scr(); if(z.im&&an!=null){ z.im.style.transition=an?'transform .25s cubic-bezier(.2,.8,.2,1)':''; }   /* true = 부드럽게 · false = 손가락 따라 바로 · 안 줌 = 그대로 */ if(z.im) z.im.style.transform=z.s>1?'translate('+z.x+'px,'+z.y+'px) scale('+z.s+')':''; if(sc) sc.style.overflowX=(z.s>1||(g&&g.k===2))?'hidden':''; box.classList.toggle('mzzon',z.s>1); if(z.s>1&&box.querySelector('.mzpop:not([hidden])')) msgMvPop({el:box},false); };   /* v10.195 mzzon = 위아래 버튼·글자 숨김 (CSS) */
   var fit=function(fin,live){ z.s=Math.max(live?0.8:1,Math.min(5,z.s)); if(z.s<1){ z.x=0; z.y=0; return; } if(z.s<=1||(fin&&z.s<1.05)){ z.s=1; z.x=0; z.y=0; return; }   /* v10.195 줄이는 중 = 0.8배까지 (놓으면 튕겨 돌아옴) */
     var iw=(z.im&&z.im.offsetWidth)||W(), ih=(z.im&&z.im.offsetHeight)||H(), mx=Math.max(0,(iw*z.s-W())/2), my=Math.max(0,(ih*z.s-H())/2);
     z.x=Math.max(-mx,Math.min(mx,z.x)); z.y=Math.max(-my,Math.min(my,z.y)); };
@@ -3954,7 +3980,7 @@ function msgMediaSave(){ var v=stack[stack.length-1]; if(!v||v.name!=='msg_media
     var have=(v.state.blobU===p.url&&v.state.blob)?Promise.resolve(v.state.blob):(toast('받는 중…'),fetch(nu).then(function(r){ if(!r.ok) throw new Error('x'); var n=Number(r.headers&&r.headers.get?r.headers.get('content-length'):0)||0; return n>NAT_MAX?big():r.blob(); }));
     v.state.nsave=1; have.then(function(b){ if(!b) return; if(b.size>NAT_MAX){ big(); return; } if(p.fimg) b=msgRetype(b,p.mime); var ext=(String(b.type).split('/')[1]||'').replace('jpeg','jpg').replace('quicktime','mov'); return natSave(b,'workplus-'+Date.now()+(ext?'.'+ext:'')); }).catch(function(){ toast('받지 못했어요 · 다시 눌러 주세요'); }).then(function(){ v.state.nsave=0; }); return; }   /* v10.153 설치 앱 · 검토: 본 것 다시 씀 · 40MB 넘음 = 받기 전 바깥 브라우저 · 두 번 누름 막음 */
   if(!pushIos()){ var a=document.createElement('a'); a.href=msgFileUrl(p.url)+'&dl=1'+(p.fimg?'&n='+encodeURIComponent(dlMediaItem(p).name):''); a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); toast('저장을 시작했어요 · 알림창·다운로드에서 확인'); return; }
-  var b=v.state.blobU===p.url?v.state.blob:null, btn=v.el.querySelector('.mzmvdl');
+  var b=v.state.blobU===p.url?v.state.blob:null, btn=v.el.querySelector('.mzsv');
   if(!b){ if(v.state.dl){ toast('받는 중이에요 · 잠시만요'); return; } if(btn) btn.classList.add('busy'); toast('받는 중이에요 · 다 받으면 한 번 더 눌러 주세요');
     msgMediaFetch(v).then(function(x){ if(btn) btn.classList.remove('busy'); if(stack[stack.length-1]!==v) return; toast(x?'다 받았어요 · [저장] 을 눌러 주세요':'받지 못했어요 · 다시 눌러 주세요'); }); return; }
   if(p.fimg) b=msgRetype(b,p.mime);   /* v10.287 */
@@ -4327,9 +4353,6 @@ function shoCan(kind,name){ if(NATIVE) return !!(window.SNPNative&&typeof window
   var nm=kind==='img'?'a.jpg':kind==='vid'?'a.mp4':String(name||'파일'); try{ return !!navigator.canShare({files:[new File(['x'],nm,{type:shoMime(nm,'')})]}); }catch(e){ return false; } }
 function shoRoom(){ for(var i=stack.length-1;i>=0;i--) if(stack[i].name==='msg_room') return stack[i]; return null; }
 function shoMine(){ var r=shoRoom(); return !!(r&&r.state.room&&r.state.room.mine); }
-/* 크게 보기 단추 */
-function shoViewBtn(dl,kind){ if(!shoMine()||!shoCan(kind,'')) return dl;
-  return '<div class="mzvact"><button class="mzmvsh" onclick="shoMedia()" aria-label="'+(kind==='vid'?'동영상':'사진')+' 공유"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M8 11.5H6v9h12v-9h-2"/></svg>공유</button>'+dl+'</div>'; }
 /* 꾹 누른 카드 줄 (없으면 null) */
 function shoMenuRow(m,mine){ if(!m||!mine||m.del||m.sys||m.kind==='card') return null; var media=m.kind==='img'||m.kind==='vid'||m.kind==='file';
   if(media){ if(!m.file||m.file.gone||!m.file.url||!shoCan(m.kind,m.file.name)) return null; } else if(!/\S/.test(String(m.text||''))||!shoCan('text')) return null;
