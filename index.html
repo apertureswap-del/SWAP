@@ -39,6 +39,7 @@
   b,strong{font-weight:600}
 
   .app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:600px;margin:0 auto;background:var(--bg)}
+  body.booting{background:#08070c}   /* v10.320 새로 읽는 순간 = 로그인 바탕 (흰 화면 X) */
   body.booting .app{visibility:hidden}   /* v10.43 폰 저장소를 여는 동안(보통 0.1초) 화면·아래 메뉴를 안 보이게 — 로그인 확인 전에 앞사람 화면을 누를 수 없게 */
   .stage{position:relative;flex:1;overflow:hidden}
   .view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);overscroll-behavior-y:contain;
@@ -2254,7 +2255,7 @@ var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRx
 try{ (function(){ var n=navigator, lo=(n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4); if(lo) document.documentElement.classList.add('lowfx'); })(); }catch(e){}
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.319';   // v10.319 새 판 뒤 로그인 두 번 X (새로 읽은 뒤 = 로고만 · 로그인 답 minVer = 메인 전에 새로 읽기)
+var APP_VER = '10.321';   // v10.321 민원 사진 잠금 = 화면 나갔다 와도 그대로
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -2487,6 +2488,7 @@ function minVerNow(){ var k='swapMinVer', v=MINV; MINV='';
   api2Put(k,v); if(api2Get(k)!==v) return false;
   if(!AUTH.auto){ try{ var n=String(Date.now()); sessionStorage.setItem('swapMinVerGo',n); if(sessionStorage.getItem('swapMinVerGo')!==n) return false; }catch(e){ return false; } }
   try{ natAuthSet(); }catch(e){}
+  try{ var lg=$('login'); if(lg&&lg.style.display!=='none') lg.classList.add('lquiet'); }catch(e){}   /* v10.320 새 파일 받는 동안 = 로고만 */
   var q=location.search.replace(/[?&]r=\d+/g,'').replace(/^&/,'?');
   location.replace(location.pathname+q+(q?'&':'?')+'r='+Date.now()); return true; }
 /* v10.319 로그인 답에 minVer = 메인 그리기 전에 새로 읽기 (true = 떠남 · 같은 규칙 · 못 하면 그냥 메인 → 뜬 뒤 minVerGo) · 주소 그대로 = 알림·바로 가기 화면 이어 감 */
@@ -2763,7 +2765,8 @@ function viewDirty(v){ if(!v||v._leaveOk||!v.state) return false; var s=v.state;
   return false; }
 var LEAVE={go:null,v:null};
 function leaveAsk(go){ var v=stack[stack.length-1]; if(!viewDirty(v)||sheetOpen) return false; haptic([10,40,10]); LEAVE.go=go; LEAVE.v=v;
-  openSheet('<h3>입력한 내용을 버릴까요?</h3><p>지금 나가면 '+(v.name==='rp_new'?(v.params.edit?'고친 내용이':'고른 수리 항목과 특이사항이'):v.name==='rp_ord'?'고른 외주 물품이':((v.name==='sw_mblk'||v.name==='sw_mday')?'고친 작업현황 칸이':(v.name==='org_edit'?'고친 조직도가':'등록하던 내용이')))+' 저장되지 않아요.</p>'+
+  openSheet((v.name==='cp_reg'&&v.state.putLost?'<h3>등록됐을 수 있어요</h3><p>먼저 [등록]을 다시 눌러 주세요</p>':   /* v10.321 민원 사진 잠김 = 서버엔 등록됐을 수 있음 */
+    '<h3>입력한 내용을 버릴까요?</h3><p>지금 나가면 '+(v.name==='rp_new'?(v.params.edit?'고친 내용이':'고른 수리 항목과 특이사항이'):v.name==='rp_ord'?'고른 외주 물품이':((v.name==='sw_mblk'||v.name==='sw_mday')?'고친 작업현황 칸이':(v.name==='org_edit'?'고친 조직도가':'등록하던 내용이')))+' 저장되지 않아요.</p>')+
     '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">계속 입력</button><button class="btn sm" style="background:var(--danger)" onclick="leaveGo()">버리기</button></div>');
   return true; }
 function leaveGo(){ var v=LEAVE.v, go=LEAVE.go; LEAVE.go=null; LEAVE.v=null; if(v) v._leaveOk=true; closeSheet(function(){ if(go&&stack[stack.length-1]===v) go(); }); }
@@ -3626,6 +3629,7 @@ VIEWS.msg_room={ render:function(v){ v.state.msgs=[]; v.state.members=[]; v.stat
   v.msgPoll=function(){ msgRoomPoll(v,true); };
   v.el.innerHTML='<div class="mzmrhead">'+title('대화','')+'</div><div class="mzmntc" hidden></div><div class="nupbar" hidden></div><div class="mzmlist">'+spin()+'</div><div class="mztyp" aria-live="polite"><span class="n"></span><span class="w">입력중</span><i>.</i><i>.</i><i>.</i></div><button class="mzmnew" hidden onclick="msgToBot()"></button><div class="mzmcmp"></div>';
   v.el.querySelector('.mzmlist').addEventListener('scroll',function(){ v.state.atBot=this.scrollHeight-this.scrollTop-this.clientHeight<90; if(v.state.atBot&&v.state.newN) msgNewHide(v); if(this.scrollTop<60&&v.state.more&&!v.state.oldBusy&&v.state.ready) msgRoomOlder(v); if(v.state.dbot) mzdBot(v); },{passive:true});
+  ['load','loadedmetadata'].forEach(function(k){ v.el.querySelector('.mzmlist').addEventListener(k,function(){ if(v.state.dbot) mzdBot(v); },true); });   /* v10.321 사진·영상이 늦게 떠 높이 바뀜 = [↓] 다시 잼 */
   msgLpBind(v);
   msgRoomLoad(v); }};
 /* v10.91 대화방 폰 저장 (주인 11/07): 방마다 최근 글 50개·멤버·방 정보 → 들어가면 바로 그림 · 뒤에서 서버 것으로 맞춤 · 찾기로 들어온 건 예전처럼 · 로그아웃·코드 바뀜 = 지움 (LS_USER_RE · kvClear) */
@@ -3762,7 +3766,7 @@ document.addEventListener('focusin',function(e){ if(kbCoarse()&&kbTyping(e.targe
 document.addEventListener('focusout',function(){ setTimeout(function(){ if(!kbTyping(document.activeElement)) document.body.classList.remove('kbon'); },60); });
 if(window.visualViewport){ visualViewport.addEventListener('resize',kbFit); visualViewport.addEventListener('scroll',kbFit); }
 window.addEventListener('resize',kbFit);
-function msgTxGrow(t){ t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,120)+'px'; }
+function msgTxGrow(t){ t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,120)+'px'; var v=stack[stack.length-1]; if(v&&v.name==='msg_room'&&v.state&&v.state.dbot) mzdBot(v); }   /* v10.321 입력 칸이 커짐 = [↓] 자리 다시 */
 /* v10.81 엔터 = 보내기 · Shift+엔터 = 줄바꿈 (주인 11/06) — 한글 조합 중 엔터는 조합만 끝냄 (그 뒤 줄바꿈 입력이 오면 그때 보냄) · 폰 자판은 keydown 이 229 로 와서 beforeinput·input 으로도 잡음 */
 function msgTxKey(e,t){ var en=e.key==='Enter'||e.keyCode===13; t._sh=!!e.shiftKey;   /* 조합 중 Shift+엔터는 key 'Process' 로 와서 Shift 를 늘 기억 */ if(!en||e.shiftKey||e.isComposing||e.keyCode===229) return; e.preventDefault(); t._ks=Date.now(); msgSendGo(); }
 function msgTxBr(e){ return !!e&&(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'||((e.inputType==='insertText'||e.inputType==='insertCompositionText')&&e.data==='\n')); }   /* 줄바꿈을 글자로 넣는 폰 자판도 */
@@ -4504,7 +4508,9 @@ function mzdBot(v){ var s=v.state, el=v.el.querySelector('.mzmlist'), b=v.el.que
   var far=el.scrollHeight-el.scrollTop-el.clientHeight>90; if(!far) s.dbot=false;
   if(!(s.dbot&&far&&!(nw&&!nw.hidden))){ if(b) b.hidden=true; v.el.classList.remove('mzdbon'); return; }   /* 새 글 알약이 뜨면 숨김 (안 겹치게) */
   if(!b){ b=document.createElement('button'); b.type='button'; b.className='mzdbot'; b.setAttribute('aria-label','맨 밑으로'); b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'; b.onclick=function(){ s.dbot=false; b.hidden=true; v.el.classList.remove('mzdbon'); msgToBot(); }; v.el.appendChild(b); }
-  var cp=v.el.querySelector('.mzmcmp'), bt=((cp?(cp.offsetParent===v.el?v.el.clientHeight-cp.offsetTop:cp.offsetHeight):60)+12)+'px'; if(b.style.bottom!==bt) b.style.bottom=bt; b.hidden=false; v.el.classList.add('mzdbon'); }   /* 입력중 알약 = [↓] 앞에서 줄임 */
+  var cp=v.el.querySelector('.mzmcmp'), bt=((cp?(cp.offsetParent===v.el?v.el.clientHeight-cp.offsetTop:cp.offsetHeight):60)+12)+'px'; if(b.style.bottom!==bt) b.style.bottom=bt;
+  var ms=el.querySelectorAll('.mzmb'), lm=ms.length?ms[ms.length-1]:null; if(lm){ var lr=lm.getBoundingClientRect(), bh=b.offsetHeight||44, bTop=v.el.getBoundingClientRect().top+v.el.clientHeight-parseFloat(bt)-bh; if(lr.top<bTop+bh&&lr.bottom>bTop-6){ b.hidden=true; v.el.classList.remove('mzdbon'); return; } }   /* v10.321 마지막 말풍선 (보내는 중·사진 포함) 위쪽 끝이 [↓] 아래 끝보다 위 = 숨김 (목록·여백 그대로 = 안 튐 · dbot 그대로 = 다시 올리면 또 뜸) */
+  b.hidden=false; v.el.classList.add('mzdbon'); }   /* 입력중 알약 = [↓] 앞에서 줄임 */
 /* 지운 글 표시 (내가 지움 · 서버 dels) — 마스터 = 원래 글도 봄 (서버도 orig 를 줌) */
 function msgDelMark(s,ids,v){ var on={}; ids.forEach(function(x){ on[x]=1; }); if(s.re&&on[s.re.id]){ s.re=null; if(v) msgReBar(v); }   /* 검토 고침: 답장하려던 글이 지워짐 = 답장 줄 없앰 */
   s.msgs.forEach(function(m){ if(on[m.id]&&!m.del){ m.del=true; if(isMaster()) m.orig=m.kind==='img'||m.kind==='vid'||m.kind==='file'?msgKindText(m):m.text; else delete m.file; m.text=''; }
@@ -6090,8 +6096,8 @@ function swLocMeDraw(v){ var s=v.state, m=s.lmap, d=swLocOf(s.res), me=s.me, Lf=
   try{ var c=m.latLngToContainerPoint(p), z=m.getSize(), q=m.latLngToContainerPoint([d.lat,d.lng]);
     if(!(c.x>=10&&c.y>=10&&c.x<=z.x-10&&c.y<=z.y-10)){ if(!(vpGeoM(d,me)<=SW_LOC_OK_M)) return;   /* 칸 밖 = 안 그림 · 일치 거리 안인데 칸 밖 = 가장자리에 붙여 (지도는 안 옮김) */
       c={x:Math.min(Math.max(c.x,10),z.x-10),y:Math.min(Math.max(c.y,10),z.y-10)}; var e2=m.containerPointToLatLng([c.x,c.y]); p=[e2.lat,e2.lng]; }
-    var dx=c.x-q.x, dy=c.y-q.y;
-    if(pe&&Math.abs(dx)<34&&dy>-46&&dy<-2) pe.classList.add('dn');   /* 내 점이 이름표 자리 (핀 위) = 이름표를 핀 밑으로 */
+    var dy=c.y-q.y;
+    if(pe&&dy<-2) pe.classList.add('dn');   /* v10.320 내 점이 핀보다 위 (가까움·멂·가장자리) = 이름표를 핀 밑으로 (점선·점과 안 겹침) */
     s.lme.push(Lf.polyline([[d.lat,d.lng],p],{color:'#5b6573',weight:1.6,opacity:.7,dashArray:'4 4',interactive:false}).addTo(m));
     s.lme.push(Lf.marker(p,{icon:Lf.divIcon({className:'slmek',html:'<span class="slme'+(me.acc>SW_LOC_ACC_M?' blur':'')+'"></span>',iconSize:[0,0],iconAnchor:[0,0]}),interactive:false,keyboard:false,zIndexOffset:0}).addTo(m)); }catch(e){} }
 function swLocAsk(v){ var s=v.state, seq=s.seq, res0=s.res, d=swLocOf(s.res); if(!d||d.why||s.me||s.meAsk===seq) return; s.meAsk=seq;
@@ -11820,15 +11826,15 @@ function cpBadgeDom(){ stack.forEach(function(v){ if(!v||!v.el||!v.el.querySelec
   var n=CP_BADGE[k], x=b.querySelector('.xbdg'); if(n){ if(!x){ x=document.createElement('span'); x.className='xbdg'; x.setAttribute('aria-hidden','true'); b.appendChild(x); } x.textContent=String(n); b.setAttribute('aria-label',(k==='adm'?'민원 목록 · 확인 필요 ':'민원 · 처리할 민원 ')+n+'건'); } else { if(x) x.remove(); b.removeAttribute('aria-label'); } }); }); }
 
 /* ---- 민원등록 (cp_reg · 관리자 이상) ---- */
-VIEWS.cp_reg={ render:function(v){ reanim(v); var s=v.state; if(s.q==null){ s.q=''; s.note=''; s.worker=''; s.dev=null; s.fErr=''; s.ph=[]; s.prep=0; s.set=crpId(); }
+VIEWS.cp_reg={ render:function(v){ reanim(v); var s=v.state, kp=s.q==null?crpKeepTake():null; if(kp){ Object.assign(s,kp); s.saving=false; s.finding=false; s.pErr=null; } if(s.q==null){ s.q=''; s.note=''; s.worker=''; s.dev=null; s.fErr=''; s.ph=[]; s.prep=0; s.set=crpId(); }
   cpRegDraw(v); if(!s.people) cpRegPeople();
-  v.onResume=function(){ crpSync(v); }; v.onLeave=function(){ crpFree(v.state.ph); };   /* v10.317 돌아옴 = 사진 칸 맞춤 · 떠남 = 미리보기 풀기 (늦은 올리기 답은 live 로 버림) */ }};
+  v.onResume=function(){ crpSync(v); }; v.onLeave=function(){ var s=v.state; if(s.saving) return; if(s.putLost&&!v._leaveOk){ crpKeep(s); return; } crpFree(s.ph); };   /* v10.320 잠김 = 화면 밖에 남김 (다시 열면 같은 rid·사진) · v10.321 등록 중 = 안 남김 (답이 정함 · 잠김 답만 남김) · [버리기] = 안 남김 */   /* v10.317 돌아옴 = 사진 칸 맞춤 · 떠남 = 미리보기 풀기 (늦은 올리기 답은 live 로 버림) */ }};
 function cpRegPeople(){ var v=rpTop('cp_reg'); if(!v) return; var s=v.state; s.pErr=null;
   rpRun('cmpPeople',[{}]).then(function(r){ return cpChk(r,'사람 목록을 못 받았어요'); }).then(function(r){ if(stack.indexOf(v)<0) return; s.people=cpArr(r,'people'); cpRegDraw(v); },
     function(e){ if(stack.indexOf(v)<0) return; s.pErr=e; cpRegDraw(v); }); }
 function cpDevHtml(s){ var d=s.dev; return d?'<div class="cpdev"><b>'+esc(d.qr||s.q)+'</b>'+(d.model?'<span>'+esc(d.model)+'</span>':'')+'<p>'+ic('pin')+(s.pin?'<span>'+cpPinRegTxt(s)+'</span>':esc(cpPlace(d)))+'</p>'+cpPinRegHtml(s)+'</div>':(s.fErr?'<p class="cpwarn">'+esc(s.fErr)+'</p>':''); }
 function cpRegDraw(v){ var s=v.state, h=title('민원등록','기기 QR 로 찾고 담당을 골라요');
-  h+='<div class="card cpreg"><div class="lb">기기 QR</div><div class="row cpq"><input class="input" id="cp_q" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="예: HCDAEUE" value="'+esc(s.q)+'" oninput="cpRegQ(this.value)" onkeydown="if(event.key===\'Enter\')cpFind()">'+
+  h+='<div class="card cpreg"><div class="lb">기기 QR</div><div class="row cpq"><input class="input" id="cp_q" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="예: HCDAEUE" value="'+esc(s.q)+'"'+(s.putLost?' readonly':'')+' oninput="cpRegQ(this.value)" onkeydown="if(event.key===\'Enter\')cpFind()">'+
     '<button type="button" class="btn sm" id="cp_find" onclick="cpFind()"'+(s.finding?' disabled':'')+'>'+(s.finding?'찾는 중…':'기기 찾기')+'</button></div><div id="cp_dev">'+cpDevHtml(s)+'</div>';
   h+='<div class="lb">담당</div>'+(s.people?(s.people.length?cpPeopleSel('cp_w',s.people,s.worker,'담당을 골라 주세요','cpRegW(this.value)'):'<p class="muted">고를 수 있는 사람이 없어요</p>'):(s.pErr?'<p class="cpwarn">'+esc(s.pErr.message||s.pErr)+' <button type="button" class="cplink" onclick="cpRegPeople()">다시</button></p>':'<p class="muted">사람 목록 받는 중…</p>'));
   h+='<div class="lb">마감 시간</div>'+cpDueSeg(s.due||CP_DUE0,'cpRegDue');   // v10.249
@@ -11836,14 +11842,14 @@ function cpRegDraw(v){ var s=v.state, h=title('민원등록','기기 QR 로 찾�
   h+='<button class="btn" id="cp_put" onclick="cpPut()"'+(cpRegOk(s)?'':' disabled')+'>'+cpRegBtn(s)+'</button>';
   v.el.innerHTML=h; }
 function cpDueSeg(cur,fn){ return '<div class="seg cpdueseg" role="group" aria-label="마감 시간">'+CP_DUES.map(function(n){ var on=Number(cur)===n; return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="'+fn+'('+n+')">'+n+'시간</button>'; }).join('')+'</div>'; }
-function cpRegDue(n){ var v=rpTop('cp_reg'); if(!v||CP_DUES.indexOf(Number(n))<0||v.state.saving) return; haptic(6); var ne=$('cp_note'); if(ne&&ne.value) v.state.note=String(ne.value); v.state.due=Number(n); v.state.rid=''; cpRegDraw(v); }
+function cpRegDue(n){ var v=rpTop('cp_reg'); if(!v||CP_DUES.indexOf(Number(n))<0||v.state.saving) return; if(crpLock(v.state)){ cpRegDraw(v); return; }   /* v10.320 잠긴 동안 = rid 그대로 */ haptic(6); var ne=$('cp_note'); if(ne&&ne.value) v.state.note=String(ne.value); v.state.due=Number(n); v.state.rid=''; cpRegDraw(v); }
 function cpRegOk(s){ return !!(s.dev&&s.worker&&!s.saving&&!s.finding&&crpReady(s)); }   // v10.317 사진 = 다 올라갔을 때만 (올리는 중·실패 = 막힘)
 function cpRegBtn(s){ return s.saving?'등록하는 중…':(crpBusy(s)?'사진 올리는 중…':'등록'); }
 function cpRegSync(v){ var s=v.state, d=$('cp_dev'), b=$('cp_put'); if(d) d.innerHTML=cpDevHtml(s); if(b){ b.disabled=!cpRegOk(s); b.textContent=cpRegBtn(s); } }   // 적는 중 = 입력 칸은 그대로 (다시 안 그림)
-function cpRegQ(t){ var v=rpTop('cp_reg'); if(!v) return; var s=v.state; s.q=String(t||''); if(s.dev&&cpQr(t)!==s.dev.qr){ s.dev=null; s.rid=''; s.pin=null; } s.fErr=''; cpRegSync(v); }
-function cpRegW(t){ var v=rpTop('cp_reg'); if(!v) return; v.state.worker=String(t||''); v.state.rid=''; cpRegSync(v); }
+function cpRegQ(t){ var v=rpTop('cp_reg'); if(!v) return; var s=v.state; if(s.dev&&cpQr(t)!==s.dev.qr&&crpLock(s)){ var qe=$('cp_q'); if(qe) qe.value=s.q; return; } s.q=String(t||''); if(s.dev&&cpQr(t)!==s.dev.qr){ s.dev=null; s.rid=''; s.pin=null; } s.fErr=''; cpRegSync(v); }
+function cpRegW(t){ var v=rpTop('cp_reg'); if(!v) return; if(crpLock(v.state)){ cpRegDraw(v); return; } v.state.worker=String(t||''); v.state.rid=''; cpRegSync(v); }
 function cpRegNote(t){ var v=rpTop('cp_reg'); if(v) v.state.note=String(t||''); }
-function cpFind(){ var v=rpTop('cp_reg'); if(!v) return; var s=v.state, e=$('cp_q'); if(s.finding||s.saving) return; if(e&&e.value) s.q=String(e.value); var q=cpQr(s.q);
+function cpFind(){ var v=rpTop('cp_reg'); if(!v) return; var s=v.state, e=$('cp_q'); if(s.finding||s.saving||crpLock(s)) return; if(e&&e.value) s.q=String(e.value); var q=cpQr(s.q);
   if(!/^[A-Z0-9]{4,20}$/.test(q)){ swWarn(); toast('QR 을 확인해 주세요 (영문·숫자 4~20자)'); return; }
   s.finding=true; s.dev=null; s.pin=null; s.fErr=''; s.q=q; s.rid=''; haptic(6); cpRegDraw(v); var tok=s.ftok=(s.ftok||0)+1;
   rpRun('cmpFind',[{qr:q}]).then(function(r){ return cpChk(r,'기기를 못 찾았어요'); }).then(function(r){ if(stack.indexOf(v)<0||tok!==s.ftok) return; s.finding=false; s.dev=r; r.qr=cpQr(r.qr||q); haptic([10,30,10]); cpRegDraw(v); },
@@ -11854,10 +11860,10 @@ function cpPut(){ var v=rpTop('cp_reg'); if(!v) return; var s=v.state, d=s.dev, 
   if(!s.rid) s.rid=ridNew()||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)); var cx=runCx(); cx.rid=s.rid;   // 다시 눌러도 같은 rid (서버가 한 번만 등록)
   s.saving=true; haptic(8); cpRegDraw(v);
   var pk=crpKeys(s); rpWrite('cmpPut',[pk.length?Object.assign(cpPutArg(s,d),{photos:pk}):cpPutArg(s,d)],cx).then(function(r){ return cpChk(r,'등록하지 못했어요'); }).then(function(r){
-      s.saving=false; s.rid=''; s.putLost=0; haptic([12,40,18]); var sk=pk.length?Math.max(0,Number(r.phSkip)||0):0; toast((r.dup?(r.pinSkip?'이미 등록된 민원이에요 · 핀은 그 민원에서 찍어 주세요':'이미 등록된 민원이에요'):(s.pin&&!r.pin?'민원 등록했어요 · 핀은 안 들어갔어요 · 민원 화면에서 다시 찍어 주세요':'민원 등록했어요'))+(sk?' · 사진 '+sk+'장은 자리가 없어 못 넣었어요':'')); CP_BADGE_AT.adm=0;   /* v10.317 phSkip = 이미 열린 민원에 자리 모자람 */
+      s.saving=false; s.rid=''; s.putLost=0; crpKeepDrop(s); haptic([12,40,18]); var sk=pk.length?Math.max(0,Number(r.phSkip)||0):0; toast((r.dup?(r.pinSkip?'이미 등록된 민원이에요 · 핀은 그 민원에서 찍어 주세요':'이미 등록된 민원이에요'):(s.pin&&!r.pin?'민원 등록했어요 · 핀은 안 들어갔어요 · 민원 화면에서 다시 찍어 주세요':'민원 등록했어요'))+(sk?' · 사진 '+sk+'장은 자리가 없어 못 넣었어요':'')); CP_BADGE_AT.adm=0;   /* v10.317 phSkip = 이미 열린 민원에 자리 모자람 */
       crpFree(s.ph); s.ph=[]; s.set=crpId();   /* 등록 끝 = 사진 칸 비움 · 다음 등록은 새 묶음 */
       if(stack.indexOf(v)<0) return; s.q=''; s.note=''; s.dev=null; s.pin=null; s.fErr=''; s.worker=''; s.due=CP_DUE0; cpRegDraw(v); },
-    function(e){ s.saving=false; if(!rpSoft(e)) s.rid=''; s.putLost=pk.length&&rpSoft(e)?1:0; if(pk.length&&/사진을 다시 올려/.test(String(e&&e.message||''))){ s.set=crpId(); s.setN=0; (s.ph||[]).forEach(function(p){ p.st='fail'; p.key=''; p.renew=1; }); }   /* v10.317 서버가 사진을 못 믿음 (지워짐·이미 씀) = 민원 안 만들어짐 → 실패 칸 · [다시] = 새 set·새 pid (같은 pid = done 만 와서 같은 오류로 돎) */ swWarn(); toast(String(e&&e.message||e)); if(stack.indexOf(v)>=0) cpRegDraw(v); }); }
+    function(e){ s.saving=false; if(!rpSoft(e)) s.rid=''; s.putLost=pk.length&&rpSoft(e)?1:0; if(stack.indexOf(v)<0){ if(s.putLost) crpKeep(s); else { crpKeepDrop(s); crpFree(s.ph); } } if(pk.length&&/사진을 다시 올려/.test(String(e&&e.message||''))){ s.set=crpId(); s.setN=0; (s.ph||[]).forEach(function(p){ p.st='fail'; p.key=''; p.renew=1; }); }   /* v10.317 서버가 사진을 못 믿음 (지워짐·이미 씀) = 민원 안 만들어짐 → 실패 칸 · [다시] = 새 set·새 pid (같은 pid = done 만 와서 같은 오류로 돎) */ swWarn(); toast(String(e&&e.message||e)); if(stack.indexOf(v)>=0) cpRegDraw(v); }); }
 
 /* ---- v10.317 관리자 민원등록 사진 (주인 12/28 "이대로 만들어" · design/review/민원사진넣기/나눔.md 약속 v2 · 모양 design/review/민원등록사진/)
    [+ 사진] = 고르기·찍기 (3장까지 · 여러 장 한 번에 · 남은 자리만) → 이 폰에서 줄임 (긴 쪽 2048 · JPG · 그림판을 거쳐 사진 속 위치·폰 정보 빠짐 · 4MB 넘으면 더 줄임) → 바로 올림
@@ -11881,8 +11887,11 @@ function crpTiles(s){ var L=s.ph||[], n=L.length+(s.prep>0?s.prep:0), off=!!(s.s
   return h; }
 function crpHtml(s){ return '<div class="lb">민원 사진<span class="cpnpn" id="crp_n">'+(s.ph||[]).length+'/'+CRP_N+'</span></div><input type="file" id="crp_in" accept="image/*,.heic,.heif" multiple hidden onchange="crpPick(this)"><div class="cpnp" id="crp_g">'+crpTiles(s)+'</div>'; }
 function crpSync(v){ var s=v.state, g=$('crp_g'), n=$('crp_n'); if(g) g.innerHTML=crpTiles(s); if(n) n.textContent=(s.ph||[]).length+'/'+CRP_N; cpRegSync(v); }   /* 칸·장수만 (고르는 창이 열린 입력 칸은 안 바꿈) */
-var CRP_INP=null;
-function crpLock(s){ if(!s.putLost) return false; swWarn(); toast('등록 답을 못 받았어요 · 먼저 [등록]을 다시 눌러 주세요'); return true; }   /* 서버엔 등록됐을 수 있음 = 같은 rid·같은 사진으로 다시 (사진 바꾸면 그 민원에 두 번 붙음) */
+var CRP_INP=null, CRP_KEEP=null;
+function crpKeep(s){ if(CRP_KEEP&&CRP_KEEP.s!==s) crpFree(CRP_KEEP.s.ph); CRP_KEEP={s:s,at:Date.now(),c:AUTH&&AUTH.code}; }   /* v10.321 앞 것 = 미리보기 풀고 바꿈 */
+function crpKeepDrop(s){ if(CRP_KEEP&&CRP_KEEP.s===s) CRP_KEEP=null; }   /* v10.320 등록 답 못 받은 채 나감 = 이 코드로 6시간 안 다시 열면 그대로 */
+function crpKeepTake(){ var k=CRP_KEEP; CRP_KEEP=null; if(!k||!AUTH||k.c!==AUTH.code||!(Date.now()-k.at>=0&&Date.now()-k.at<21600000)){ if(k) crpFree(k.s.ph); return null; } return k.s; }
+function crpLock(s){ if(!s.putLost) return false; swWarn(); toast('먼저 [등록]을 다시 눌러 주세요'); return true; }   /* v10.321 폰 360 한 줄 */   /* 서버엔 등록됐을 수 있음 = 같은 rid·같은 사진으로 다시 (사진 바꾸면 그 민원에 두 번 붙음) */
 function crpOpen(){ var v=rpTop('cp_reg'), e=$('crp_in'); if(!v||!e||v.state.saving||crpLock(v.state)) return; haptic(6); try{ e.value=''; }catch(x){} CRP_INP=e; e.click(); }   /* 창 열린 동안 화면을 통째로 다시 그려도 (사람 목록 답 등) 그 입력 칸을 붙잡아 둠 */
 function crpIsPic(f){ return /^image\//i.test(String(f&&f.type||''))||MSG_HEIC_EXT.test(String(f&&f.name||''))||(!(f&&f.type)&&/\.(jpe?g|png|webp)$/i.test(String(f&&f.name||''))); }
 function crpPick(inp){ if(inp===CRP_INP) CRP_INP=null; var v=rpTop('cp_reg'), L=[].slice.call(inp&&inp.files||[]); try{ inp.value=''; }catch(e){} if(!v||!L.length) return; var s=v.state; if(s.saving||crpLock(s)) return; if(!s.ph) s.ph=[];
@@ -12567,7 +12576,7 @@ function cpPinOk(p){ return !!p&&isFinite(p.lat)&&isFinite(p.lng)&&p.lat>=33&&p.
 function cpPinGo(){ var v=rpTop('cp_pin'); if(!v) return; var s=v.state, q=s.q, m=s.map; if(!q||!m||s.busy) return;
   var c=m.getCenter(), p={lat:Math.round(c.lat*1e6)/1e6,lng:Math.round(c.lng*1e6)/1e6};
   if(!cpPinOk(p)){ swWarn(); toast('한국 안에서 찍어 주세요'); return; }
-  if(q.mode==='reg'){ var rv=cpPinFind('cp_reg'); if(!rv||!rv.state.dev){ toast('등록 화면에서 기기를 다시 찾아 주세요'); pop(); return; }
+  if(q.mode==='reg'){ var rv=cpPinFind('cp_reg'); if(!rv||!rv.state.dev){ toast('등록 화면에서 기기를 다시 찾아 주세요'); pop(); return; } if(crpLock(rv.state)){ pop(); return; }
     rv.state.pin=p; rv.state.rid=''; haptic([10,30,10]); toast('핀을 찍었어요 · 등록하면 이 위치로 들어가요'); pop(); cpRegDraw(rv); return; }
   s.busy=true; cpPinBtn(v); haptic(8);
   rpWrite('cmpPin',[{id:q.id,lat:p.lat,lng:p.lng}]).then(function(r){ return cpChk(r,'핀을 저장하지 못했어요'); }).then(function(r){
@@ -12580,9 +12589,9 @@ function cpPinErr(e){ var t=String(e&&e.message||e); return /허용되지 않은
 function cpPinRegHtml(s){ var d=s.dev; if(!d) return '';
   if(!s.pin) return '<button type="button" class="btn line sm cppin1" onclick="cpPinReg()"'+(s.saving?' disabled':'')+'>'+ic('pin')+(d.hasLoc?'위치가 다르면 지도에서 핀 찍기':'지도에서 핀 찍기')+'</button>';
   return '<div class="row cppinr"><button type="button" class="btn line sm" onclick="cpPinReg()"'+(s.saving?' disabled':'')+'>핀 다시 찍기</button><button type="button" class="btn line sm" onclick="cpPinRegOff()"'+(s.saving?' disabled':'')+'>'+(d.hasLoc?'기기 위치로':'핀 빼기')+'</button></div>'; }
-function cpPinReg(){ var v=rpTop('cp_reg'), s=v&&v.state, d=s&&s.dev; if(!d||s.saving) return; haptic(6);
+function cpPinReg(){ var v=rpTop('cp_reg'), s=v&&v.state, d=s&&s.dev; if(!d||s.saving||crpLock(s)) return; haptic(6);
   var dev=cpNav({nav:d.pos}); CP_PINQ={mode:'reg',dev:dev,rep:null,cur:s.pin||null,none:!dev}; push('cp_pin',{mode:'reg'}); }
-function cpPinRegOff(){ var v=rpTop('cp_reg'); if(!v||v.state.saving) return; v.state.pin=null; v.state.rid=''; haptic(6); cpRegDraw(v); }   // 내용 바뀜 = 새 rid (cpRegW 처럼)
+function cpPinRegOff(){ var v=rpTop('cp_reg'); if(!v||v.state.saving||crpLock(v.state)) return; v.state.pin=null; v.state.rid=''; haptic(6); cpRegDraw(v); }   // 내용 바뀜 = 새 rid (cpRegW 처럼)
 function cpPinRegTxt(s){ var d=s.dev, dv=cpNav({nav:d&&d.pos}); return '<i class="cppin">직접 찍음</i>'+(dv&&cpPinOk(s.pin)?'기기 위치에서 '+cpFarTxt(cpPinDist(dv,s.pin)):''); }   // 기기 주소 대신 (찍은 자리 주소는 서버가 등록 때 찾음 · 디자인 1: 설명 글 뺌)
 function cpPutArg(s,d){ var a={qr:d.qr,worker:Number(s.worker),note:String(s.note||'').trim().slice(0,200),due:Number(s.due)||CP_DUE0,rid:s.rid}; if(cpPinOk(s.pin)) a.pin={lat:s.pin.lat,lng:s.pin.lng}; return a; }
 /* 민원 화면 (관리자 · 열린 민원): [지도에서 핀 찍기] · 찍힘 = 누가·언제 + [핀 다시 찍기] [원래 위치로] */
