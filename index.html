@@ -95,6 +95,7 @@
   .fback:active{background:#fff;transform:scale(.88)}
   .ptitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 18px;min-height:42px}
   .ptitle .rt{flex:0 0 auto}
+  .ptitle:has(#swtorch,#scantorch){flex-wrap:wrap;row-gap:8px} .ptitle:has(#swtorch,#scantorch)>div:first-child{flex:1 1 9em;min-width:0} .ptitle:has(#swtorch,#scantorch)>.rt{margin-left:auto}   /* v10.322 QR 화면 (주인 12/31 · 디자인 1): 큰 글씨·좁은 폭 = 제목이 한 글자씩 세로로 서던 것 → 제목 칸이 9em 보다 좁아지면 플래시 단추가 제목 밑 줄로 · 보통 글씨는 그대로 */
   .hbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:6px;background:var(--p);color:#fff;font-weight:600;font-size:13.5px;letter-spacing:-.2px;
         box-shadow:0 8px 18px rgba(120,32,232,.28);transition:transform .25s var(--spring),box-shadow .2s}
   .hbtn:active{transform:scale(.94);box-shadow:0 3px 8px rgba(120,32,232,.2)}
@@ -2255,7 +2256,7 @@ var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRx
 try{ (function(){ var n=navigator, lo=(n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4); if(lo) document.documentElement.classList.add('lowfx'); })(); }catch(e){}
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.321';   // v10.321 민원 사진 잠금 = 화면 나갔다 와도 그대로
+var APP_VER = '10.322';   // v10.322 이동 경로 60일·날짜 고르기 · QR 플래시 늘 보임
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -3060,7 +3061,7 @@ VIEWS.scan={ render:function(v){ if(v.params.rp){ rpScanRender(v); return; }   /
   if(v.params.sdq){ sdScanRender(v); return; }   // v10.114 입고기기 매칭 실물 QR (계속 찍어 칸에 더함)
   var m=v.params.match; var rm=v.params.rematch; if(rm) m={name:v.params.name};
   v.el.innerHTML=titleD(rm?'QR 교체':(m?'QR 매칭':'QR 스캔'), rm?('<b>'+esc(v.params.name||'기기')+'</b> ('+esc(rm)+') 에 새로 붙일 QR을 찍으세요'):(m?('<b>'+esc(m.name||m.serial||'기기')+'</b>'+(m.serial?' · '+esc(m.serial):'')+' 에 붙일 QR을 찍으세요'):'라벨의 QR을 화면 가운데에 맞추세요'),
-    '<button class="hbtn" id="scantorch" style="display:none" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
+    '<button class="hbtn" id="scantorch" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
     '<div class="scan" id="scanbox"><video id="vid" playsinline muted></video><div class="frame"></div></div>'+
     '<div id="scanmsg" class="muted" style="text-align:center;margin-bottom:12px">카메라 준비 중…</div>'+
     '<button class="btn line" onclick="camTarget=null;$(\'camfile\').click()"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진으로 찍어서 읽기</button>'+
@@ -3157,8 +3158,8 @@ function liveScan(v){ camTarget=null;   // 일련번호 사진 읽기를 취소�
     if(swTrack&&swTrack.readyState==='ended'){ var ntr=stream.getVideoTracks()[0]; swTrack=ntr||null; var tbn=$('swtorch')||$('scantorch'); if(tbn){ tbn.classList.remove('on'); tbn.innerHTML=ic('torch')+'플래시'; } }   // v10.127 검토 고침: 다시 켠 카메라로 플래시 옮김 (끊긴 카메라 = 플래시 꺼짐)
     scanStream=stream; var vid=$('vid'); if(!vid){ stopScan(); return; } vid.srcObject=stream; vid.setAttribute('playsinline',''); vid.muted=true; vid.play().catch(function(){});
     var sm=$('scanmsg'), msg0=hi?'QR을 비추면 자동으로 읽어요 · 15~20cm 떨어져서':'QR을 비추면 자동으로 읽어요'; if(sm) sm.textContent=msg0;
-    var tr0=stream.getVideoTracks()[0]; scanTune(tr0); var sbx=$('scanbox'); if(sbx) sbx.onclick=scanRefocus;
-    if(!dv&&!liveScan._mc) scanMainCam(tr0).then(function(id){ if(!id||scanStream!==stream||myGo!==liveScan._go) return; liveScan._mc=1; liveScan._dev=id; stopScan(); liveScan(v,id); });   // v10.136 광각이면 큰 렌즈로 (한 번)
+    var tr0=stream.getVideoTracks()[0]; scanTune(tr0); var pick=!dv&&!liveScan._mc; SW_TORCH_HOLD=pick?stream:null; if(!pick) swTorchPend(); var sbx=$('scanbox'); if(sbx) sbx.onclick=scanRefocus;
+    if(pick) scanMainCam(tr0).then(function(id){ if(SW_TORCH_HOLD===stream) SW_TORCH_HOLD=null; if(!id||scanStream!==stream||myGo!==liveScan._go){ swTorchPend(); return; } liveScan._mc=1; liveScan._dev=id; stopScan(); liveScan(v,id); });   // v10.136 광각이면 큰 렌즈로 (한 번)
     scanZoomSetup(tr0,hi);   // v10.139 확대 버튼 (아이폰 Pro 처음 = 2× 그대로: 가까이 대면 초점이 안 맞음 → 떨어져서 크게)
     var cv=document.createElement('canvas'), ctx=cv.getContext('2d',{willReadFrequently:true}); var busy=false, last=0, k=0, gap=hi?90:110, t0=0, tip=0, zwAt=0, dt=0;
     (function tick(ts){ if(!scanStream||scanStream!==stream) return; scanRAF=requestAnimationFrame(tick);
@@ -3177,7 +3178,7 @@ function liveScan(v){ camTarget=null;   // 일련번호 사진 읽기를 취소�
       busy=true;
       (bd ? decodeAsync(scanZD>1?cv:vid) : Promise.resolve(null)).then(function(t){ if(!t) t=decodeCanvas(cv); if(!t&&p===1) t=decodeCanvas(qrEnh(cv)); busy=false;   /* v10.138 새 판독기 없을 때도 선명하게 */ if(t&&scanStream===stream){ handleScanned(t); } });
     })(0);
-  }).catch(function(err){ var n=err&&err.name||''; if(dv&&myGo===liveScan._go&&n!=='NotAllowedError'){ liveScan._dev=''; liveScan(v); return; }   /* v10.136 바꾼 렌즈가 안 열리면 기본 카메라로 */ scanFail(n==='NotAllowedError'?'카메라 권한이 거부됐어요. 주소창 자물쇠 → 권한 → 카메라 허용 후 새로고침.':(n==='NotFoundError'?'이 기기에 카메라가 없어요.':'카메라를 열 수 없어요 ('+n+'). 아래 버튼으로 사진을 찍어 읽어주세요.')); });
+  }).catch(function(err){ var n=err&&err.name||''; if(dv&&myGo===liveScan._go&&n!=='NotAllowedError'){ liveScan._dev=''; liveScan(v); return; } swTorchDrop();   /* v10.136 바꾼 렌즈가 안 열리면 기본 카메라로 */ scanFail(n==='NotAllowedError'?'카메라 권한이 거부됐어요. 주소창 자물쇠 → 권한 → 카메라 허용 후 새로고침.':(n==='NotFoundError'?'이 기기에 카메라가 없어요.':'카메라를 열 수 없어요 ('+n+'). 아래 버튼으로 사진을 찍어 읽어주세요.')); });
 }
 function scanFail(msg){ var b=$('scanbox'); if(b) b.style.display='none'; var m=$('scanmsg'); if(m){ m.textContent=msg; m.style.margin='0 0 14px'; } }
 /* v10.127 아이폰: 사진 찍기(기본 카메라)에서 돌아오면 끊긴 실시간 카메라를 다시 켬 (끊겼을 때만 · 권한 다시 묻지 않게) */
@@ -3260,16 +3261,20 @@ function serialScan(target){ if(ss) return; haptic(8); camTarget=null;
   o.innerHTML='<div class="sstop"><b>기기 QR · 바코드</b><button class="ssx" onclick="serialScanClose()" aria-label="닫기">×</button></div>'+
     '<div class="ssbox"><video id="ssvid" playsinline muted></video><div class="ssframe"></div></div>'+
     '<div class="ssmsg" id="ssmsg">카메라 준비 중…</div>'+
-    '<div class="ssrow"><button class="btn sm" id="sstorch" style="display:none" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button><button class="btn sm" onclick="serialScanPhoto()">사진으로 찍어서 읽기</button></div>';
+    '<div class="ssrow"><button class="btn sm" id="sstorch" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button><button class="btn sm" onclick="serialScanPhoto()">사진으로 찍어서 읽기</button></div>';
   document.body.appendChild(o); requestAnimationFrame(function(){ o.classList.add('on'); });
   ss={target:target,stream:null,raf:0,last:null,track:null}; var me=ss; hPush();   // 폰 뒤로가기 = 스캔 닫기
   var msg=function(t){ var m=$('ssmsg'); if(m) m.textContent=t; };
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg('카메라를 쓸 수 없어요. 아래 "사진으로 찍어서 읽기"를 써 주세요.'); return; }
   ssDetector(); if(!('BarcodeDetector' in window)) loadZX();   // 미리 준비
-  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(function(stream){
+  /* v10.322 (백엔드·비서 12/31) 플래시를 눌렀는데 그 렌즈에 플래시가 없으면 그때만 QR 화면과 같은 렌즈 바꾸기 (scanMainCam) 로 큰 렌즈를 한 번 다시 엶 (swTorch · me.open) · 안 누르면 렌즈·읽기 그대로 · 바꾼 렌즈가 안 열리면 기본 카메라로 */
+  var open=function(dv){ var vc={width:{ideal:1920},height:{ideal:1080}}; if(dv) vc.deviceId={exact:dv}; else vc.facingMode={ideal:'environment'};
+  navigator.mediaDevices.getUserMedia({video:vc,audio:false}).then(function(stream){
     if(ss!==me){ stream.getTracks().forEach(function(t){ t.stop(); }); return; }
+    if(me.stream&&me.stream!==stream){ me.stream.getTracks().forEach(function(t){ t.stop(); }); if(me.raf){ cancelAnimationFrame(me.raf); me.raf=0; } }   /* 렌즈 바꿈 = 앞 카메라·읽기 돌림 닫음 */
     me.stream=stream; var vid=$('ssvid'); vid.srcObject=stream; vid.setAttribute('playsinline',''); vid.muted=true; vid.play().catch(function(){});
-    var tr=stream.getVideoTracks()[0]; me.track=tr; try{ if(tr.getCapabilities&&tr.getCapabilities().torch){ swTrack=tr; var tb=$('sstorch'); if(tb) tb.style.display=''; } }catch(e){}
+    var tr=stream.getVideoTracks()[0]; me.track=tr; me.pick=false; swTorchPend();
+    try{ if(tr.getCapabilities&&tr.getCapabilities().torch){ swTrack=tr; var tb=$('sstorch'); if(tb) tb.style.display=''; } }catch(e){}
     msg('QR이나 바코드를 네모 안에 비추세요');
     var cv=document.createElement('canvas'), ctx=cv.getContext('2d',{willReadFrequently:true}), busy=false, last=0, gap=('BarcodeDetector' in window)?120:280;
     (function tick(ts){ if(ss!==me||!me.stream) return; me.raf=requestAnimationFrame(tick);
@@ -3280,7 +3285,8 @@ function serialScan(target){ if(ss) return; haptic(8); camTarget=null;
       ssDecode(vid,cv,{box:b}).then(function(r){ busy=false; if(!r||!r.text||ss!==me) return; var t=String(r.text).trim(); if(!t) return;
         if(!r.qr){ var p=me.last; me.last={t:t,at:Date.now()}; if(!p||p.t!==t||Date.now()-p.at>1500){ msg('바코드 확인 중… 그대로 비춰 주세요'); return; } }   // 바코드는 같은 값 두 번
         serialScanDone(t); }); })(0);
-  }).catch(function(err){ var n=err&&err.name||''; msg(n==='NotAllowedError'?'카메라 권한이 거부됐어요. 주소창 자물쇠 → 권한 → 카메라 허용 후 다시 열어 주세요.':(n==='NotFoundError'?'이 기기에 카메라가 없어요.':'카메라를 열 수 없어요 ('+n+'). 아래 "사진으로 찍어서 읽기"를 써 주세요.')); }); }
+  }).catch(function(err){ if(dv&&ss===me&&!(err&&err.name==='NotAllowedError')){ open(''); return; } swTorchDrop(); var n=err&&err.name||''; msg(n==='NotAllowedError'?'카메라 권한이 거부됐어요. 주소창 자물쇠 → 권한 → 카메라 허용 후 다시 열어 주세요.':(n==='NotFoundError'?'이 기기에 카메라가 없어요.':'카메라를 열 수 없어요 ('+n+'). 아래 "사진으로 찍어서 읽기"를 써 주세요.')); }); };
+  me.open=open; open(''); }
 function serialScanDone(text){ if(!ss) return; var el=$(ss.target); if(ss.target==='cp_fixq') text=cpScanQ(text);   /* v10.202 민원 맞는 QR */
   if(el){ el.value=text; try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} }
   haptic([12,40,18]); toast('읽었어요 · '+text); serialScanClose(); }
@@ -3629,7 +3635,7 @@ VIEWS.msg_room={ render:function(v){ v.state.msgs=[]; v.state.members=[]; v.stat
   v.msgPoll=function(){ msgRoomPoll(v,true); };
   v.el.innerHTML='<div class="mzmrhead">'+title('대화','')+'</div><div class="mzmntc" hidden></div><div class="nupbar" hidden></div><div class="mzmlist">'+spin()+'</div><div class="mztyp" aria-live="polite"><span class="n"></span><span class="w">입력중</span><i>.</i><i>.</i><i>.</i></div><button class="mzmnew" hidden onclick="msgToBot()"></button><div class="mzmcmp"></div>';
   v.el.querySelector('.mzmlist').addEventListener('scroll',function(){ v.state.atBot=this.scrollHeight-this.scrollTop-this.clientHeight<90; if(v.state.atBot&&v.state.newN) msgNewHide(v); if(this.scrollTop<60&&v.state.more&&!v.state.oldBusy&&v.state.ready) msgRoomOlder(v); if(v.state.dbot) mzdBot(v); },{passive:true});
-  ['load','loadedmetadata'].forEach(function(k){ v.el.querySelector('.mzmlist').addEventListener(k,function(){ if(v.state.dbot) mzdBot(v); },true); });   /* v10.321 사진·영상이 늦게 떠 높이 바뀜 = [↓] 다시 잼 */
+  ['load','loadedmetadata','error'].forEach(function(k){ v.el.querySelector('.mzmlist').addEventListener(k,function(){ if(v.state.dbot) mzdBot(v); },true); });   /* v10.321 사진·영상이 늦게 떠 높이 바뀜 = [↓] 다시 잼 · v10.322 못 받음 (error) 도 */
   msgLpBind(v);
   msgRoomLoad(v); }};
 /* v10.91 대화방 폰 저장 (주인 11/07): 방마다 최근 글 50개·멤버·방 정보 → 들어가면 바로 그림 · 뒤에서 서버 것으로 맞춤 · 찾기로 들어온 건 예전처럼 · 로그아웃·코드 바뀜 = 지움 (LS_USER_RE · kvClear) */
@@ -3710,7 +3716,8 @@ function msgRoomDraw(v,how){ var s=v.state, r=s.room; if(!r) return; if(s._dq&&(
   if(how==='before') el.scrollTop=el.scrollHeight-fromEnd;
   else if(how==='init'||how==='cache'||how==='send'||((how==='after'||how==='fresh')&&bottom)){ el.scrollTop=el.scrollHeight; if(s.newN) msgNewHide(v); }
   else el.scrollTop=y;
-  if(s.hit&&how!=='after'&&how!=='send'&&how!=='fresh'){ var hb=el.querySelector('.mzmb.hit'); if(hb){ try{ hb.scrollIntoView({block:'center'}); }catch(e){} } } }
+  if(s.hit&&how!=='after'&&how!=='send'&&how!=='fresh'){ var hb=el.querySelector('.mzmb.hit'); if(hb){ try{ hb.scrollIntoView({block:'center'}); }catch(e){} } }
+  if(s.dbot) mzdBot(v); }   /* v10.322 목록을 다시 그리고 자리 잡은 뒤 [↓] 다시 잼 (디자인 1 · 12/30 PC 사진 방) */
 /* v10.94 대화 글 속 주소 (http·https·www.) → 누르면 새 인터넷 창 (주인 11/08) · 나머지 글은 esc 그대로 · 끝 문장부호·닫는 괄호는 주소에서 뺌 · http(s) 만 (javascript: 같은 건 글자 그대로) */
 var MSG_URL_RE=/(https?:\/\/|www\.)[^\s<>"']+/gi;
 function msgLinkHtml(t){ t=String(t==null?'':t); var h='', at=0; MSG_URL_RE.lastIndex=0; var m;
@@ -5955,7 +5962,18 @@ function swCamStart(vid,ideal,dev){ var c={width:{ideal:ideal||1920},height:{ide
   return navigator.mediaDevices.getUserMedia({video:c,audio:false}).then(function(st){ swStream=st; swTrack=st.getVideoTracks()[0]; vid.srcObject=st; vid.setAttribute('playsinline',''); vid.muted=true; return vid.play().catch(function(){}); }); }
 function swCamStop(){ if(swStream){ swStream.getTracks().forEach(function(t){ t.stop(); }); } swStream=null; swTrack=null; swWake(false); }
 function swTorchOK(){ try{ return !!(swTrack&&swTrack.getCapabilities&&swTrack.getCapabilities().torch); }catch(e){ return false; } }
-function swTorch(btn,offLabel,onLabel){ if(!swTrack) return; var on=btn.classList.toggle('on'); if(on&&scanStream) toast('빛이 반사되면 폰을 살짝 기울여 주세요'); /* v10.136 QR 화면 */ swTrack.applyConstraints({advanced:[{torch:on}]}).catch(function(){ btn.classList.remove('on'); toast('이 기기는 플래시를 지원하지 않습니다'); }); btn.innerHTML=ic('torch')+esc(on?onLabel:offLabel); }   // v10.55 그룹 C 4-1: 🔦 이모지 → 손전등 선 아이콘
+/* v10.322 (주인 12/31 '고장기기 보고 QR 플래시 버튼이 안 보여 · 꼭 나오게'): QR 화면 플래시 단추 = 늘 보임 (전엔 카메라 뒤 약 2.4초 안에 torch 답이 와야 보였음) · 누를 때 지금 카메라에 다시 물음 · 못 켜는 폰 = toast 한 줄 */
+function swTorchCur(){ if(ss&&ss.pick) return null; var L=[scanStream&&scanStream.getVideoTracks()[0],ss&&ss.track,swTrack]; for(var i=0;i<L.length;i++) if(L[i]&&L[i].readyState==='live') return L[i]; return null; }   /* 지금 켜진 카메라 (QR · 일련번호 · 앞 것) */
+var SW_TORCH_WANT=null, SW_TORCH_HOLD=null;   /* 카메라 켜지기 전에 누름 = 켜지는 대로 켬 {btn, off, on} · HOLD = 안드로이드가 큰 렌즈를 고르는 중인 카메라 (그동안은 카메라 전으로 침 · 백엔드 2) */
+function swTorchDrop(){ var w=SW_TORCH_WANT; SW_TORCH_WANT=null; SW_TORCH_HOLD=null; if(w&&w.btn){ w.btn.classList.remove('on'); w.btn.innerHTML=ic('torch')+esc(w.off); } }   /* 카메라가 안 켜짐 = 기다리던 켜기 버리고 단추 꺼짐 */
+function swTorch(btn,offLabel,onLabel){ var tr=(SW_TORCH_HOLD&&scanStream===SW_TORCH_HOLD)?null:swTorchCur(), lb=function(on){ if(on) btn.classList.add('on'); else btn.classList.remove('on'); btn.innerHTML=ic('torch')+esc(on?onLabel:offLabel); };
+  if(!tr){ if(SW_TORCH_WANT&&SW_TORCH_WANT.btn===btn){ SW_TORCH_WANT=null; lb(false); return; } SW_TORCH_WANT={btn:btn,off:offLabel,on:onLabel}; lb(true); return; }   /* ② 아직 카메라 전 = 켜는 중으로 보이고 켜지면 켬 · 한 번 더 누르면 취소 */
+  if(tr!==swTrack){ swTrack=tr; lb(false); }   /* ③ 렌즈 바뀜·다시 켜짐 = 새 카메라는 꺼진 채로 시작 → 단추도 꺼짐부터 */
+  if(ss&&tr===ss.track&&!ss.mc&&ss.open&&!btn.classList.contains('on')){ var cap=false; try{ cap=!!(tr.getCapabilities&&tr.getCapabilities().torch); }catch(e){}   /* 일련번호·민원 QR: 이 렌즈에 플래시가 없으면 누른 이때만 큰 렌즈로 (QR 화면의 scanMainCam 그대로) */
+    if(!cap){ var me=ss; SW_TORCH_WANT={btn:btn,off:offLabel,on:onLabel}; lb(true); me.pick=true; scanMainCam(tr).then(function(id){ if(ss!==me) return; me.pick=false; me.mc=1; if(!id){ swTorchPend(); return; } if(me.raf){ cancelAnimationFrame(me.raf); me.raf=0; } if(me.stream) me.stream.getTracks().forEach(function(t){ t.stop(); }); me.stream=null; me.track=null; me.open(id); });   /* 앞 카메라 먼저 닫음 (한 번에 하나만 여는 폰 · 사이에 누름 = 기다림 · 백엔드 2) */ return; } }   /* mc = 한 번만 (바꿀 렌즈 없음 = 그 자리에서 켜 봄) */
+  var on=!btn.classList.contains('on'); lb(on); if(on&&scanStream) toast('빛이 반사되면 폰을 살짝 기울여 주세요');   /* v10.136 QR 화면 */
+  tr.applyConstraints({advanced:[{torch:on}]}).catch(function(){ if(swTrack!==tr) return; lb(false); if(on) toast('이 폰은 플래시를 못 켜요'); }); }   /* ① torch 됨 답이 없어도 한 번은 진짜로 켜 봄 · 거절될 때만 toast */
+function swTorchPend(){ var w=SW_TORCH_WANT; if(!w||(SW_TORCH_HOLD&&scanStream===SW_TORCH_HOLD)||(ss&&ss.pick)) return; var tr=swTorchCur(); if(!tr) return; SW_TORCH_WANT=null; if(!w.btn||!w.btn.isConnected){ return; } swTrack=tr; w.btn.classList.remove('on'); swTorch(w.btn,w.off,w.on); }   /* 카메라가 켜지면 (liveScan · 일련번호) 부름 */
 /* v10.76 (주인 11/03 · 갤럭시 S22 차량 사진 플래시 버튼 안 보임): 후면 렌즈가 여럿인 폰은 브라우저가 플래시 없는 렌즈(광각 등)를 고를 때가 있음 → 그 렌즈엔 torch 가 없어 버튼을 숨겼음
    → 사진 화면은 버튼을 늘 보이고, 눌렀을 때 지금 렌즈에 플래시가 없으면 다른 후면 카메라를 하나씩 열어 플래시 되는 걸 찾음 (찾으면 바꾸고 이 폰에 기억 · 다음부터 처음부터 그 카메라 · 없으면 원래 카메라로 돌아가고 안내) */
 var SW_TORCH_KEY='swapCamTorch';
@@ -7569,7 +7587,7 @@ function sdInNoteCargo(id){ var v=sdView(); if(!v) return; var s=v.state, nc=s.n
     function(e){ fin('실패: '+e.message); }); }
 /* v10.114 관리자 실물 QR 찍기 — 찍을 때마다 입고기기 매칭 칸에 더함 (3초 안 같은 QR 무시 · 칸에 이미 있으면 알림) · [다 찍었어요] = 돌아감 */
 function sdScanOpen(){ var v=sdView(); if(!v||v.state.busy||Object.keys(v.state.inp||{}).length) return; var t=$('sd_txt'); if(t) v.state.text=String(t.value||''); push('scan',{sdq:1}); }
-function sdScanRender(v){ v.el.innerHTML=title('실물 QR 찍기','찍을 때마다 입고기기 매칭 칸에 더해져요','<button class="hbtn" id="scantorch" style="display:none" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
+function sdScanRender(v){ v.el.innerHTML=title('실물 QR 찍기','찍을 때마다 입고기기 매칭 칸에 더해져요','<button class="hbtn" id="scantorch" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
     '<div class="scan" id="scanbox"><video id="vid" playsinline muted></video><div class="frame"></div></div>'+
     '<div id="scanmsg" class="muted" style="text-align:center;margin-bottom:12px">카메라 준비 중…</div>'+
     '<button class="btn" onclick="pop()">다 찍었어요</button>';
@@ -7699,7 +7717,7 @@ function sdLogHtml(v){ var s=v.state, g=s.lg;
 function sdLogDay(d){ var v=sdView(); if(!v||v.state.ld===d) return; haptic(6); v.state.ld=d; v.state.lg=null; sdDraw(v); sdLoad(v); }
 
 /* ---- QR 찍기 (지금 스캐너 그대로 + 직접 입력) ---- */
-function rpScanRender(v){ v.el.innerHTML=title('수리기기 QR','기기 QR 을 화면 가운데에 맞추세요','<button class="hbtn" id="scantorch" style="display:none" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
+function rpScanRender(v){ v.el.innerHTML=title('수리기기 QR','기기 QR 을 화면 가운데에 맞추세요','<button class="hbtn" id="scantorch" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
     '<div class="scan" id="scanbox"><video id="vid" playsinline muted></video><div class="frame"></div></div>'+
     '<div id="scanmsg" class="muted" style="text-align:center;margin-bottom:12px">카메라 준비 중…</div>'+
     '<div class="row" style="margin:0 0 10px"><input class="input mono" id="rpcode" maxlength="40" placeholder="QR 또는 IMEI 직접 입력" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1">'+
@@ -11137,7 +11155,7 @@ function swRepMerge(){ if(swQrBusy) return; var o=lsGet('sw_qr')||[]; if(!o.leng
 /* v10.118 고침: rpMe 를 늦게 받아 배터리로 바뀌면 열린 입고 화면도 신고 모드로 */
 function swRepSwitch(v){ if(stack[stack.length-1]!==v||!rpBat()||v.state.qm==='rep'||swQrBusy) return; stopScan(); VIEWS.sw_qr.render(v); }
 VIEWS.sw_qr={ render:function(v){ reanim(v); var p=swPrefs(); if(rpBat()){ v.state.qm='rep'; swRepMerge(); } var M=swqM();   // v10.118 배터리 작업자가 옛 카드로 들어와도 신고 모드
-  v.el.innerHTML=title(M.t,'고장 기기 QR을 화면 가운데에 맞추세요','<button class="hbtn" id="swtorch" style="display:none" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
+  v.el.innerHTML=title(M.t,'고장 기기 QR을 화면 가운데에 맞추세요','<button class="hbtn" id="swtorch" onclick="swTorch(this,\'플래시\',\'플래시 끄기\')">'+ic('torch')+'플래시</button>')+
     '<div class="scan swscan" id="scanbox"><video id="vid" playsinline muted></video><div class="frame"></div><div class="stat" id="scanmsg">카메라 준비 중…</div></div>'+
     '<div class="row" style="margin:0 0 12px"><input class="input mono" id="swqr_in" maxlength="60" placeholder="QR이 안 찍히면 직접 입력" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1" onkeydown="if(event.key===\'Enter\') swQrManual()">'+
     '<button class="btn line sm" style="flex:0 0 auto;padding:0 18px" onclick="swQrManual()">추가</button></div>'+
@@ -12223,12 +12241,12 @@ function cpMapJob(){ var v=rpTop('cp_job'), n=v&&cpNav(v.state.r); if(!n){ toast
 function cpMapReset(){ lsSet('map_app',null); haptic(6); toast('다음에 지도 앱을 다시 물어볼게요'); var v=rpTop('cp_job'); if(v&&v.state.r) cpJobDraw(v); }
 
 /* ================= v10.186 직원 위치 ================= */
-/* 주인 12/09 (design/STAFF-LOC.md): 동의한 직원 = 5분마다 내 위치 → 새 서버 (locPut) · 관리자 이상만 봄 · 14일 보관
+/* 주인 12/09 (design/STAFF-LOC.md): 동의한 직원 = 5분마다 내 위치 → 새 서버 (locPut) · 관리자 이상만 봄 · 14일 보관 → v10.322 60일 (주인 12/31 · LOC_DAYS · 서버 KEEP_MS 와 같이)
    아이폰 웹앱·인터넷 창 = 화면 보일 때만 · 안드로이드 설치 앱 1.0.3 = 동의 뒤 SNPNative.locStart (닫아도 보냄 · 알림 최소) · 1.0.2 이하 = 켜져 있을 때만
    민원 상세 '가까운 직원' (locNear → locSend 알림 · 담당은 그대로) · 관리 > 민원 > 직원 위치 (지금 · 근처 찾기 · 하루 경로)
    좌표는 이 폰에 안 남김 (wxp 도 안 씀) · 오류는 조용히 */
 var LOC={ on:false, known:false, at:0, busy:false, t:null, last:0, ask:0, nat:false, need:false, q:false, bootAt:0, rt:null, rtry:false, ct:null };   // v10.193 need = 서버가 동의 안 함 (막는 화면) · q = 물을 차례 · bootAt·rt = 다시 물음 · ct = 화면 보이는 동안 5분마다 다시 확인
-var LOC_VER=1, LOC_BOOT_MS=3000, LOC_TICK_MS=60000, LOC_GAP_MS=285000, LOC_FAIL_MS=180000, LOC_CHK_MS=300000;
+var LOC_VER=1, LOC_DAYS=60, LOC_PICK_MS=600, LOC_BOOT_MS=3000, LOC_TICK_MS=60000, LOC_GAP_MS=285000, LOC_FAIL_MS=180000, LOC_CHK_MS=300000;
 TAB_OF.loc_home=''; TAB_OF.loc_track='';
 function locAgo(min,at){ min=Math.max(0,Math.floor(Number(min)||0)); if(min<1) return '방금'; if(min<60) return min+'분 전'; at=Number(at);
   if(at){ var d=locDay(at); if(d!==wsToday()) return (d===locDay(Date.now()-864e5)?'어제 ':locMD(at)+' ')+locHM(at); } return Math.floor(min/60)+'시간 전'; }
@@ -12371,7 +12389,7 @@ function locNowMap(){ var v=rpTop('loc_home'), p=v&&v.state.q; if(!p) return; cl
 function locNowTrack(){ var v=rpTop('loc_home'), p=v&&v.state.q; if(!p) return; closeSheet(function(){ push('loc_track',{id:Number(p.id),day:wsToday()}); }); }
 /* 근처 찾기 (배터리 분실 · 그 곳 반경 안에 있던 사람) */
 function locHourSel(id,k,cur){ var h='<select class="input" id="'+id+'" onchange="locWhoSet(\''+k+'\',this.value)">'; for(var i=0;i<24;i++) h+='<option value="'+i+'"'+(Number(cur)===i?' selected':'')+'>'+pad2(i)+':00</option>'; return h+'</select>'; }
-function locWhoHtml(v){ var w=v.state.w, t=wsToday(), mn=locDayAdd(t,-13), btn=function(k,lb){ return '<button type="button" class="'+(w.mode===k?'on':'')+'" onclick="locWhoMode(\''+k+'\')">'+lb+'</button>'; };
+function locWhoHtml(v){ var w=v.state.w, t=wsToday(), mn=locDayAdd(t,1-LOC_DAYS), btn=function(k,lb){ return '<button type="button" class="'+(w.mode===k?'on':'')+'" onclick="locWhoMode(\''+k+'\')">'+lb+'</button>'; };
   var h='<div class="card lcwho"><div class="lb">찾을 곳</div><div class="seg">'+btn('me','내 위치')+btn('cmp','민원 번호')+btn('paste','좌표·링크')+'</div>';
   if(w.mode==='cmp') h+='<div class="row cpq"><input class="input" id="lc_cmp" inputmode="numeric" placeholder="민원 번호"><button type="button" class="btn sm" onclick="locWhoCmp()">확인</button></div><p class="muted lcpt">번호 = 민원 목록·민원 화면 맨 끝 \'번호\'</p>';
   if(w.mode==='paste') h+='<input class="input" id="lc_paste" placeholder="37.12345, 126.91234 또는 지도 링크" value="'+esc(w.txt||'')+'" oninput="locWhoPaste(this.value)">';
@@ -12396,7 +12414,7 @@ function locWhoGo(){ var v=locWhoV(); if(!v) return; var w=v.state.w, from=locKs
   if(w.lat===null||!locKr(w.lat,w.lng)){ toast('찾을 곳을 골라 주세요 (한국 안)'); return; }
   if(!isFinite(from)||!isFinite(to)||!(to>from)){ toast('끝 시간이 시작보다 뒤여야 해요'); return; }
   if(to-from>864e5){ toast('시간은 24시간 안으로 골라 주세요.'); return; }
-  if(from<locKst(locDayAdd(wsToday(),-13),0)){ toast('14일 안 날짜만 돼요.'); return; }
+  if(from<locKst(locDayAdd(wsToday(),1-LOC_DAYS),0)){ toast(LOC_DAYS+'일 안 날짜만 돼요.'); return; }
   w.busy=true; w.err=null; locHomeDraw(v); var tok=w.tok=(w.tok||0)+1;
   rpRun('locWho',[{lat:w.lat,lng:w.lng,r:w.r,from:from,to:to}]).then(function(r){ if(tok!==w.tok) return; w.busy=false; w.res=r||{}; var x=locWhoV(); if(x===v) locHomeDraw(v); },
     function(e){ if(tok!==w.tok) return; w.busy=false; w.err=e; var x=locWhoV(); if(x===v) locHomeDraw(v); }); }
@@ -12408,13 +12426,16 @@ function locWhoRes(v){ var w=v.state.w, r=w.res;
     '<span class="lcm">가장 가까이 <em>'+locM(p.m)+'</em> · '+locHM(p.first)+'~'+locHM(p.last)+' ('+(Number(p.n)||0)+'번)</span></button>'; }).join('')+'</div>'; }
 function locWhoOpen(i){ var v=locWhoV(), r=v&&v.state.w.res, p=r&&cpArr(r,'items')[i]; if(!p) return; push('loc_track',{id:Number(p.id),day:locDay(p.first)}); }
 /* 하루 경로 (머문 곳 묶기 · 첫 점에서 80m 안 = 한 묶음) */
-function locDayOk(d){ d=String(d||''); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return ''; var t=wsToday(); return (d<=t&&d>=locDayAdd(t,-13))?d:''; }
+function locDayOk(d){ d=String(d||''); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return ''; var t=wsToday(); return (d<=t&&d>=locDayAdd(t,1-LOC_DAYS))?d:''; }
 VIEWS.loc_track={ render:function(v){ reanim(v); var s=v.state; s.day=s.day||locDayOk(v.params.day)||wsToday();
   v.refresh=function(){ return locTrackLoad(v); }; locTrackDraw(v); locTrackLoad(v); }};
 function locTrackLoad(v){ var s=v.state, tok=s.tok=(s.tok||0)+1;
   return rpRun('locTrack',[{id:Number(v.params.id)||0,day:s.day}]).then(function(r){ if(tok!==s.tok||rpTop('loc_track')!==v) return; s.err=null; s.r=r||{}; s.rows=locStays(cpArr(s.r,'items')); locTrackDraw(v); },
     function(e){ if(tok!==s.tok||rpTop('loc_track')!==v) return; s.err=e; locTrackDraw(v); }); }
-function locTrackDay(n){ var v=rpTop('loc_track'); if(!v) return; var s=v.state, d=locDayOk(locDayAdd(s.day,n)); if(!d) return; haptic(6); s.day=d; s.r=null; s.err=null; s.rows=null; locTrackDraw(v); locTrackLoad(v); }
+function locTrackPick(x){ var v=rpTop('loc_track'); if(!v) return; var s=v.state, d=locDayOk(x); clearTimeout(v._pkT); v._pkT=0; s.pk=d||''; if(!d) return;
+  v._pkT=setTimeout(function(){ v._pkT=0; var d2=s.pk; s.pk=''; if(rpTop('loc_track')!==v||!d2||d2===s.day) return; locTrackDay(0,d2); },LOC_PICK_MS); }   /* v10.322 아이폰 = 돌리는 동안에도 바뀜이 옴 → 마지막 바뀜 0.6초 뒤 한 번만 · 그 사이 화면을 나가거나 사람을 바꾸면 (맨 위가 이 화면이 아님) 버림 · 갈 때 날짜 칸 포커스 빼기 = locTrackDay (안드로이드는 고른 뒤에도 포커스가 남음) */   /* v10.322 (백엔드·비서 12/31) 날짜 글 누름 = 폰 기본 날짜 고르기 (59일 전~오늘) → 그 날로 바로 · 서버엔 한 번 (◀▶ 처럼 늦은 답은 tok 으로 버림) */
+function locTrackDay(n,to){ var v=rpTop('loc_track'); if(!v) return; var s=v.state; if(!to){ clearTimeout(v._pkT); v._pkT=0; s.pk=''; }   /* v10.322 ◀▶ = 기다리던 고르기 버림 (엇갈림 X) */
+  var d=to||locDayOk(locDayAdd(s.day,n)); if(!d) return; var i=v.el.querySelector&&v.el.querySelector('.lcday input'); if(i&&document.activeElement===i&&i.blur){ try{ i.blur(); }catch(e){} }   /* v10.322 날짜 칸 포커스를 빼고 감 = 고르기·◀▶ 둘 다 날짜 글이 새 날 (아이폰 사파리는 단추가 포커스를 안 가져감 · 백엔드) */ haptic(6); s.day=d; s.r=null; s.err=null; s.rows=null; locTrackDraw(v); locTrackLoad(v); }
 function locMv(L,i,j){ var m=0; for(var k=i;k<j;k++){ if(!((Number(L[k].acc)||0)>200)&&!((Number(L[k+1].acc)||0)>200)) m+=locDist(L[k],L[k+1]); } return {k:'move',t0:L[i].t,t1:L[j].t,m:m}; }
 function locStays(L0){ var L=(L0||[]).filter(function(p){ return p&&isFinite(Number(p.lat))&&isFinite(Number(p.lng)); }).map(function(p){ return {t:Number(p.t),lat:Number(p.lat),lng:Number(p.lng),acc:Number(p.acc)||0}; }), g=[], cur=null, rows=[], prev=-1;
   L.forEach(function(p,i){ if(cur&&locDist(L[cur.a],p)<=80){ cur.b=i; cur.n++; } else { cur={a:i,b:i,n:1}; g.push(cur); } });
@@ -12425,13 +12446,20 @@ function locStays(L0){ var L=(L0||[]).filter(function(p){ return p&&isFinite(Num
   return rows; }
 function locRowTxt(x){ return x.k==='stay'?(x.t0===x.t1?locHM(x.t0):locHM(x.t0)+'~'+locHM(x.t1)):locHM(x.t0)+' → '+locHM(x.t1)+' 이동 '+locM(x.m); }
 function locTrackDraw(v){ var s=v.state, r=s.r, t=wsToday(), h;
-  h=title(esc((r&&r.name)||'경로'),'',(s.rows&&s.rows.length)?'<button type="button" class="lmbtn" onclick="locTrackMapAll()">'+ic('pin')+'지도</button>':'')+'<div class="lcday"><button type="button" class="btn line sm" onclick="locTrackDay(-1)"'+(s.day<=locDayAdd(t,-13)?' disabled':'')+' aria-label="전날">◀</button><b>'+esc(rpDayLb(s.day))+'</b><button type="button" class="btn line sm" onclick="locTrackDay(1)"'+(s.day>=t?' disabled':'')+' aria-label="다음 날">▶</button></div>';
-  if(!r){ v.el.innerHTML=h+(s.err?errBox(s.err):spin()); return; }
+  h=title(esc((r&&r.name)||'경로'),'',(s.rows&&s.rows.length)?'<button type="button" class="lmbtn" onclick="locTrackMapAll()">'+ic('pin')+'지도</button>':'')+'<div class="lcday"><button type="button" class="btn line sm" onclick="locTrackDay(-1)"'+(s.day<=locDayAdd(t,1-LOC_DAYS)?' disabled':'')+' aria-label="전날">◀</button><label style="position:relative;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 8px"><b>'+esc(rpDayLb(s.day))+'</b><i aria-hidden="true" style="font-style:normal;font-size:12px;color:var(--muted);margin-left:6px">▾</i><input type="date" aria-label="날짜 고르기" min="'+locDayAdd(t,1-LOC_DAYS)+'" max="'+t+'" value="'+esc(s.day)+'" onclick="try{if(this.showPicker)this.showPicker();}catch(e){}" onchange="locTrackPick(this.value)" onblur="locTrackBlur()" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;margin:0;padding:0;cursor:pointer;font-size:16px"></label><button type="button" class="btn line sm" onclick="locTrackDay(1)"'+(s.day>=t?' disabled':'')+' aria-label="다음 날">▶</button></div>';
+  if(!r){ locTrackPut(v,h+(s.err?errBox(s.err):spin())); return; }
   var L=cpArr(r,'items'), R=s.rows||[];
   if(R.length) h+='<p class="lcsum">총 '+locM(r.m)+' · 점 '+L.length+'개</p>'+(r.more?'<p class="muted">점이 많아 앞 1500개만 보여요</p>':'');
   if(!R.length) h+='<p class="muted">이 날은 보낸 위치가 없어요</p>';
   else h+='<div class="lclist">'+R.map(function(x,i){ return x.k==='stay'?'<button type="button" class="lcrow lcst" onclick="locTrackMap('+i+')"><span class="lcm"><b>'+locRowTxt(x)+'</b></span><em>지도 ›</em></button>':'<div class="lcmv">'+locRowTxt(x)+'</div>'; }).join('')+'</div>';
-  v.el.innerHTML=h; }
+  locTrackPut(v,h); }
+/* v10.322 (백엔드 2·비서 12/31) 날짜 고르기 창이 열린 동안 (날짜 칸에 포커스) 답이 와도 날짜 줄은 그대로 = 창이 안 닫힘 · 그 앞뒤만 바꿈 · 포커스가 빠지면 최신으로 한 번 (locTrackBlur) */
+function locTrackPut(v,h){ var s=v.state, el=v.el, inp=el.querySelector&&el.querySelector('.lcday input'), d=inp&&inp.parentNode&&inp.parentNode.parentNode;
+  if(!(inp&&d&&d.parentNode===el&&document.activeElement===inp)){ s.dayHold=false; el.innerHTML=h; return; }
+  var tp=document.createElement('div'); tp.innerHTML=h; var kids=Array.prototype.slice.call(tp.childNodes), nd=tp.querySelector('.lcday'), i=kids.indexOf(nd); if(i<0){ s.dayHold=false; el.innerHTML=h; return; }
+  s.dayHold=true; while(d.previousSibling) el.removeChild(d.previousSibling); while(d.nextSibling) el.removeChild(d.nextSibling);
+  kids.slice(0,i).forEach(function(k){ el.insertBefore(k,d); }); kids.slice(i+1).forEach(function(k){ el.appendChild(k); }); }
+function locTrackBlur(){ var v=rpTop('loc_track'); if(!v||!v.state.dayHold) return; setTimeout(function(){ var a=document.activeElement; if(rpTop('loc_track')!==v||!v.state.dayHold||(a&&a.closest&&a.closest('.lcday'))) return; locTrackDraw(v); },0); }
 function locTrackMap(i){ var v=rpTop('loc_track'), x=v&&v.state.rows&&v.state.rows[i]; if(!x||x.k!=='stay') return; haptic(6); push('loc_map',{mode:'track',id:Number(v.params.id)||0,day:v.state.day,focus:i}); }   // v10.189 우리 지도 (그 머문 곳)
 /* ---- v10.189 우리 지도 (loc_map · 주인 12/09 '지도를 누르면 현재위치 기록이 한번에 새창에서 · 우리 자체지도') ----
    외부 지도 앱 고르기 없음 (민원 길 안내 cpMapJob 은 그대로) · Leaflet (lfLoad · OSM 타일 · sw_place 와 같음) · 못 받으면 목록만
