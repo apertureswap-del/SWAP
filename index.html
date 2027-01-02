@@ -2213,7 +2213,7 @@
   <form class="lcard" id="lcard" onsubmit="doLogin();return false" autocomplete="off">
     <div class="srvpick" id="srvpick"><button type="button" data-srv="swap" onclick="pickServer('swap')">SWAP</button><button type="button" data-srv="swing" onclick="pickServer('swing')">SWING</button></div>
     <div class="lfield" id="lfield">
-      <input class="linput" id="lcode" type="password" maxlength="8" placeholder="접속 코드 입력" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="접속 코드">
+      <input class="linput" id="lcode" type="password" maxlength="12" oninput="lFit(this)" placeholder="접속 코드 입력" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="접속 코드">
       <button type="button" class="leye" id="leye" aria-label="코드 보기" aria-pressed="false" onclick="lEye()"><svg class="ec" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg><svg class="eo" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
       <button class="btn" id="lbtn" type="submit">접속</button>
       <div class="lmorph" id="lmorph" aria-hidden="true"></div>
@@ -2256,7 +2256,7 @@ var API = "https://script.google.com/macros/s/AKfycbzMJwOJE3D-kfpa9Fl8ifeZiXwMRx
 try{ (function(){ var n=navigator, lo=(n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4); if(lo) document.documentElement.classList.add('lowfx'); })(); }catch(e){}
 var WEBAPP = location.origin + location.pathname.replace(/index\.html$/,'');
 var CODE = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
-var APP_VER = '10.322';   // v10.322 이동 경로 60일·날짜 고르기 · QR 플래시 늘 보임
+var APP_VER = '10.323';   // v10.323 수리 저장 다시 보내기·명세서 바뀜 막기·로그인 칸 맞춤
 /* ★ v10.47 새 서버(Cloudflare Worker) 주소. 비워 두면('') 서버(login·getMe)가 api2 주소를 줄 때만 새 서버로 — 둘 다 없으면 지금처럼 Google(JSONP) 그대로.
    이 폰만: 주소 뒤 ?api2=on (켬 · 서버가 api2 를 안 줄 때만) · ?api2=off (끔) · ?api2=auto (서버에 맡김) → 이 폰에 저장됨 */
 var WORKER_URL = '';
@@ -5402,7 +5402,7 @@ function unmatchGo(force){ if(tagStale()) return; needWorker(function(){ var v=t
    검색에서 기기를 골라 온 경우(params.item): 2 출고/수거/재고 → 3 … (예전 그대로) */
 VIEWS.register={ render:function(v){ v.refresh=function(){ if(v.state.step===1&&!v.params.item) return loadList(v,v.state.date,true); };
   v.onResume=function(){ if(v.state.step===1&&!v.params.item&&stack[stack.length-1]===v&&$('items')) drawItems(); };   // v10.65 검증 2: 1단계 위로 연 화면(작업리스트 가져오기 줄)에서 돌아옴 = 그 사이 온 어드민 답·목록으로 다시 그림 ('찾는 중…'에 멈추지 않게)
-  v.state.step=0; v.state.date=todayISO(0); v.state.selected=null; v.state.kind=v.params.kind||null; v.state.serial=''; v.state.frame=''; v.state.acc=''; v.state.note=''; v.state.dev=null;
+  v.state.step=0; v.state.date=todayISO(0); v.state.selected=null; v.state.kind=v.params.kind||null; v.state.serial=''; v.state.frame=v.state.fs=v.state.ff=''; v.state.acc=''; v.state.note=''; v.state.dev=null;
   if(v.params.item){ v.state.list=[v.params.item]; v.state.selected=0; if(!v.params.item.reqId) v.state.dev={ok:false}; toStep2(); return; }
   drawKindFirst(v); getWorkListCached(v.state.date).catch(function(){}); }};   // 고르는 동안 작업리스트를 미리 받아 둔다
 function regView(){ var v=stack[stack.length-1]; return (v&&v.name==='register')?v:null; }
@@ -5414,7 +5414,7 @@ function drawKindFirst(v){ reanim(v); v.state.step=0; var k=v.state.kind;
     '<button class="stock '+(k==='재고'?'on':'')+'" onclick="kindFirst(\'재고\')"><div class="ic">'+ic('tag')+'</div><b>재고 기기</b><span>창고 보관 기기<br>반납 기기 포함</span></button></div>'+
     '<p class="muted" style="margin:12px 0 0">출고·수거는 다음에 작업을 고르고, 재고는 고객 이름이나 일련번호로 기기를 찾아요.</p></div>';
   v.el.innerHTML=h; }
-function kindFirst(k){ var v=regView(); if(!v) return; haptic(8); v.state.kind=k; v.state.serial=''; v.state.frame=''; v.state.dev=null; v.state.selected=null; v.state.pickA=null;   // v10.65 어드민에서 고른 건도 풂 (찾은 글자·결과는 그대로)
+function kindFirst(k){ var v=regView(); if(!v) return; haptic(8); v.state.kind=k; v.state.serial=''; v.state.frame=v.state.fs=v.state.ff=''; v.state.dev=null; v.state.selected=null; v.state.pickA=null;   // v10.65 어드민에서 고른 건도 풂 (찾은 글자·결과는 그대로)
   if(k==='재고') drawStockFind(v); else loadList(v,v.state.date); }
 /* 목록에서 작업을 고른 뒤: 출고/수거를 이미 골랐으면 바로 일련번호, 아니면(예전 흐름) 출고/수거 고르기
    v10.65 어드민에서 고른 건 = 방금 서버에서 받은 것 → 저장된 목록 잠금과 상관없이 감 */
@@ -5452,7 +5452,7 @@ function stockFindDraw(v){ var res=v.state.sres, box=$('sf_res'); if(!box||!res)
 function stockPickSerial(i){ var v=regView(); if(!v||!v.state.sres||!v.state.sres.a) return; var it=v.state.sres.a.items[i]; if(!it) return;
   stockChoose(v,{reqId:'',subId:it.subId||'',name:it.name||'재고',type:'재고 등록',model:it.model||'',color:it.color||'',serial:it.serial,frame:it.frame||'',stock:true,kind:'재고',source:'admin'}); }
 function stockManual(){ var v=regView(); if(!v) return; stockChoose(v,{reqId:'',name:'재고',type:'재고 등록',model:'',color:'',serial:'',stock:true,kind:'재고'}); }
-function stockChoose(v,item){ haptic(8); v.state.list=[item]; v.state.selected=0; v.state.pickA=null; v.state.kind='재고'; v.state.dev={ok:false}; v.state.serial=item.serial||''; v.state.frame=item.frame||''; drawStep3(v); }
+function stockChoose(v,item){ haptic(8); v.state.list=[item]; v.state.selected=0; v.state.pickA=null; v.state.kind='재고'; v.state.dev={ok:false}; regSer(v,item.serial,item.frame); drawStep3(v); }
 
 /* ---- 고객 기기 (이용 중 · 반납): 어드민 고객요청에서 기기마다 마지막 출고/수거를 보고, 기기 목록 상태로 한 번 더 확인 ---- */
 /* 누른 줄은 지금 맨 위 화면이 가진 결과에서 찾는다 (등록 2단계: state.sres.r / 고객 기기 화면: state.r) — 다른 화면의 결과와 섞이지 않게 */
@@ -5497,7 +5497,7 @@ function loadList(v,date,force){ v.state.date=date; v.state.selected=null; v.sta
   return getWorkListCached(date,force).then(function(res){ if(!live()){ if(away()){ v.state.list=res.items||[]; v.state.err=res.error; v.state.wlSnap=0; v.state.wlSnapErr=''; v.state.selected=null; } return; }
       var sel=v.state.selected!==null&&v.state.list?v.state.list[v.state.selected]:null;   // 저장된 목록에서 골라 둔 건은 새 목록에서 같은 건으로 (없으면 고르기 풂)
       v.state.list=res.items||[]; v.state.err=res.error; v.state.wlSnap=0; v.state.wlSnapErr='';
-      if(sel){ var ni=-1; v.state.list.forEach(function(it,i){ if(ni<0&&it.reqId===sel.reqId&&String(it.subId||'')===String(sel.subId||'')) ni=i; }); v.state.selected=ni>=0?ni:null; if(ni<0){ v.state.dev=null; v.state.serial=''; v.state.frame=''; } }
+      if(sel){ var ni=-1; v.state.list.forEach(function(it,i){ if(ni<0&&it.reqId===sel.reqId&&String(it.subId||'')===String(sel.subId||'')) ni=i; }); v.state.selected=ni>=0?ni:null; if(ni<0){ v.state.dev=null; v.state.serial=''; v.state.frame=v.state.fs=v.state.ff=''; } }
       drawStep1(v); })
     .catch(function(e){ if(!live()){ if(away()) v.state.wlSnapErr=(e&&e.message)||'불러오기 실패'; return; } if(v.state.wlSnap){ v.state.wlSnapErr=(e&&e.message)||'불러오기 실패'; drawStep1(v); return; }
       v.el.innerHTML=errBox(e)+(v.state.kind&&!v.params.item?'<button class="btn line" onclick="drawKindFirst(regView())">‹ 출고/수거/재고 다시 고르기</button>':''); }); }
@@ -5530,7 +5530,7 @@ function drawItems(){ var v=stack[stack.length-1]; var qi=$('q'); if(qi) v.state
   if(list.length) h+='</div>';
   if(v.state.kind&&!v.params.item) h+=regAdmHtml(v,q0);   // v10.65 목록 아래 = 어드민에서 찾기 (출고·수거)
   $('items').innerHTML=h; countUp($('items')); drawConfirm(); }
-function pick(i){ var v=stack[stack.length-1]; v.state.selected=(v.state.selected===i?null:i); v.state.pickA=null; v.state.dev=null; v.state.serial=''; v.state.frame=''; drawItems();   // 다른 작업을 고르면 앞 작업의 일련번호는 버림 (v10.65 어드민에서 고른 것도 풂)
+function pick(i){ var v=stack[stack.length-1]; v.state.selected=(v.state.selected===i?null:i); v.state.pickA=null; v.state.dev=null; v.state.serial=''; v.state.frame=v.state.fs=v.state.ff=''; drawItems();   // 다른 작업을 고르면 앞 작업의 일련번호는 버림 (v10.65 어드민에서 고른 것도 풂)
   if(v.state.selected!==null){ getDevCached(v.state.list[i].reqId); pickReveal(v); } }
 /* ---- v10.65 작업리스트에 없는 건 = 어드민에서 찾기 (주인 10/19 '… 배송수거 이게 안 나와 SWAP 에' · 당일 건은 작업리스트(내일~+8일)에 없음)
    등록 1단계(출고·수거) 목록 아래: 이름 칸 글자로 [어드민에서 찾기] → searchAdmin (검색 화면 어드민 칸과 같은 함수·같은 줄 모양) + search (이미 등록된 QR = 출고 등록됨·수거 등록됨)
@@ -5555,7 +5555,7 @@ function regAdmEnter(){ var v=regView(); if(!v||v.state.step!==1) return; var q=
 function regAdmGo(){ var v=regView(); if(!v||v.state.step!==1) return; var qi=$('q'); if(qi) v.state.fq=String(qi.value||''); var q=regAdmKey(v.state.fq);
   if(q.length<2){ toast('2글자 이상 입력해 주세요'); return; }
   var seq=v.state.raseq=(v.state.raseq||0)+1; v.state.radm={q:q,loading:true};
-  if(v.state.pickA){ v.state.pickA=null; v.state.dev=null; v.state.serial=''; v.state.frame=''; }   // 다시 찾으면 고른 것 풂
+  if(v.state.pickA){ v.state.pickA=null; v.state.dev=null; v.state.serial=''; v.state.frame=v.state.fs=v.state.ff=''; }   // 다시 찾으면 고른 것 풂
   drawItems();
   Promise.all([run('searchAdmin',q).catch(function(e){ return {ok:false,error:(e&&e.message)||'어드민 검색 실패',items:[]}; }), run('search',q).catch(function(){ return null; })])
     .then(function(r){ if(stack.indexOf(v)<0||v.state.raseq!==seq) return;   // 화면을 나갔거나 그 뒤에 또 찾음 = 늦게 온 답 버림
@@ -5571,7 +5571,7 @@ function regAdmOf(q,a,sr){ a=a||{}; if(!a.ok) return {q:q,ok:false,error:a.error
     var o=Object.assign({},it); (it.registeredKinds||[]).forEach(function(k){ add(id,k); }); o.registeredKinds=km[id]||[]; items.push(o); });
   return {q:q,ok:true,items:items,hid:hid,note:a.note||''}; }
 function regAdmPick(i){ var v=regView(); if(!v||v.state.step!==1) return; var a=v.state.radm, it=a&&a.ok&&a.items?a.items[i]:null; if(!it) return;
-  v.state.pickA=(v.state.pickA===it?null:it); v.state.selected=null; v.state.dev=null; v.state.serial=''; v.state.frame=''; drawItems();   // 작업리스트 pick 과 같게 (다시 누르면 풂)
+  v.state.pickA=(v.state.pickA===it?null:it); v.state.selected=null; v.state.dev=null; v.state.serial=''; v.state.frame=v.state.fs=v.state.ff=''; drawItems();   // 작업리스트 pick 과 같게 (다시 누르면 풂)
   if(v.state.pickA){ getDevCached(it.reqId); pickReveal(v); } }
 /* ---- v10.65 끝 ---- */
 /* v10.54 검증 8-1: 고른 줄이 '다음' 막대 뒤에 가려지면 가려진 만큼만 올려 보여 줌 (맨 아래로 끌어내리지 않음 · 보이면 그대로) */
@@ -5600,17 +5600,20 @@ function drawStep2(v){ reanim(v); v.state.step=2; var it=regIt(v); var k=v.state
     '<p class="muted" style="margin:12px 0 0">'+esc(it.type||'')+(/교체|스왑|변경/.test(it.type||'')?' — 출고 1장 + 수거 1장, QR 두 개를 각각 등록합니다.':'')+(it.source==='admin'?' · 어드민에서 가져옴':'')+'</p></div>';
   h+='<div class="row"><button class="btn line sm" onclick="'+(v.params.item?'backTap()':'drawStep1(stack[stack.length-1])')+'">이전</button><button class="btn sm" style="flex:2" '+(k?'':'disabled')+' onclick="toStep3()">다음 · 일련번호</button></div>';
   v.el.innerHTML=h; }
-function setKind(k){ var v=stack[stack.length-1]; v.state.kind=k; v.state.serial=''; drawStep2(v); }
+function setKind(k){ var v=stack[stack.length-1]; v.state.kind=k; v.state.serial=''; v.state.frame=v.state.fs=v.state.ff=''; drawStep2(v); }   // v10.323 5번: 종류 바꿈 = 앞 종류 기기의 차대번호도 비움
+/* v10.323 5번: 차대번호는 저절로 채운 일련번호와 짝 (fs·ff) · 칸의 일련번호가 그 짝과 다르면 (손으로 고침·스캔) 차대번호 비움 · 원래 일련번호로 돌아오면 그 기기 차대번호 다시 · 등록 칸에 차대번호를 사람이 넣는 곳은 없음 */
+function regSer(v,s,f){ v.state.serial=s||''; v.state.frame=f||''; v.state.fs=v.state.serial; v.state.ff=v.state.frame; }
+function regFrameFix(v){ var s=v.state, k=function(x){ return String(x||'').trim().toUpperCase(); }; s.frame=(s.ff&&k(s.serial)&&k(s.serial)===k(s.fs))?s.ff:''; }   // 견줄 때만 앞뒤 빈칸·대소문자 무시 (서버 effects.js 와 같음 · 일련번호 글자는 넣은 대로)
 function toStep3(){ var v=stack[stack.length-1]; if(!v.state.kind){ toast('출고/수거를 선택해 주세요'); return; } var it=regIt(v);   // v10.65 regIt = 어드민에서 고른 건도
-  if((v.state.kind==='입고'||v.state.kind==='재고') && !v.state.serial){ v.state.serial=it.serial||''; v.state.frame=it.frame||''; }
+  if((v.state.kind==='입고'||v.state.kind==='재고') && !v.state.serial) regSer(v,it.serial,it.frame);
   if(!it.reqId) v.state.dev={ok:false};
   if(v.state.dev===null){ if(v.state.step===1) v.state.step=2; v.el.innerHTML=spin('어드민에서 기기 확인 중');   // v10.65 검증 1: 기기 확인 중 = 1단계를 떠남 (늦게 온 작업리스트가 이 화면을 1단계로 덮지 않게)
     getDevCached(it.reqId).then(function(dev){ v.state.dev=dev||{ok:false}; applyDev(v); drawStep3(v); }); }
   else { applyDev(v); drawStep3(v); } }
 function applyDev(v){ var d=v.state.dev; if(!d||!d.ok) return; if(v.state.serial) return; var k=v.state.kind;
-  if(k==='출고'){ if(d.outSerial){ v.state.serial=d.outSerial; v.state.frame=d.outFrame||''; } }
+  if(k==='출고'){ if(d.outSerial) regSer(v,d.outSerial,d.outFrame); }
   else { // 수거·재고: 회수한(수거) 기기 우선, 없으면 출고 기기
-    if(d.inSerial){ v.state.serial=d.inSerial; v.state.frame=d.inFrame||''; } else if(d.outSerial){ v.state.serial=d.outSerial; v.state.frame=d.outFrame||''; } } }
+    if(d.inSerial) regSer(v,d.inSerial,d.inFrame); else if(d.outSerial) regSer(v,d.outSerial,d.outFrame); } }
 function drawStep3(v){ reanim(v); v.state.step=3; var it=regIt(v); var d=v.state.dev||{}; var auto=!!(d.ok&&v.state.serial&&v.state.serial===(v.state.kind==='출고'?d.outSerial:(d.inSerial||d.outSerial)));   // 칸의 값이 이 작업의 어드민 기기와 같을 때만 "자동" 표시
   var h=title(esc(it.name)+' '+kindBadge(v.state.kind),'3/5 · 기기 일련번호')+stepsBar(3);
   h+='<div class="card"><label class="muted" style="font-size:12.5px;font-weight:500">일련번호</label><input class="input code" id="f_serial" value="'+esc(v.state.serial)+'" placeholder="예: S9-1-1504" style="letter-spacing:1px;font-size:20px;text-transform:none;margin-top:6px">'+
@@ -5619,7 +5622,7 @@ function drawStep3(v){ reanim(v); v.state.step=3; var it=regIt(v); var d=v.state
   if(v.state.kind==='재고') h=h.replace('<p class="muted" style="margin:8px 0 0">어드민에서 못 가져와서 직접 입력해 주세요.</p>','<p class="muted" style="margin:8px 0 0">재고 기기의 일련번호를 확인하세요.</p>');
   h+='<div class="row"><button class="btn line sm" onclick="step3Back()">이전</button><button class="btn sm" style="flex:2" onclick="toStep4()">다음 · 액세서리</button></div>';
   v.el.innerHTML=h; }
-function toStep4(){ var v=stack[stack.length-1]; v.state.serial=($('f_serial').value||'').trim();
+function toStep4(){ var v=stack[stack.length-1]; v.state.serial=($('f_serial').value||'').trim(); regFrameFix(v);
   if(v.state.kind==='재고'&&!v.state.serial){ toast('재고 기기는 일련번호를 입력해 주세요'); var f=$('f_serial'); if(f) f.focus(); return; }   // 일련번호 없는 재고는 찾을 수도, 재고 시트에 넣을 수도 없음
   drawStep4(v); }
 function drawStep4(v){ reanim(v); v.state.step=4; var it=regIt(v);
@@ -5636,7 +5639,7 @@ function drawStep5(v){ reanim(v); v.state.step=5; var it=regIt(v);
   h+='<div class="row"><button class="btn line sm" onclick="stack[stack.length-1].state.note=$(\'f_note\').value;drawStep4(stack[stack.length-1])">이전</button><button class="btn sm '+(v.state.kind==='출고'?'green':(v.state.kind==='재고'?'dark':''))+'" style="flex:2" onclick="doRegister(false)">'+esc(v.params.code)+' 에 등록</button></div>';
   v.el.innerHTML=h; }
 function doRegister(force){ needWorker(function(){ var v=stack[stack.length-1]; var it=regIt(v); if(!it) return;   // v10.65 어드민에서 고른 건 = 검색 화면 어드민 항목 등록과 같은 item 칸 (slimItem)
-  if($('f_note')) v.state.note=$('f_note').value; v.el.innerHTML=spin('등록 중');
+  if($('f_note')) v.state.note=$('f_note').value; regFrameFix(v); v.el.innerHTML=spin('등록 중');
   run('register',{code:v.params.code,worker:worker,item:slimItem(it),kind:v.state.kind,serial:v.state.serial,frame:v.state.frame,accessories:String(v.state.acc||'').slice(0,300),note:String(v.state.note||'').slice(0,500),force:!!force}).then(function(res){
     if(res.ok){ toast('등록 완료'); tagSnapPut(res.tag); replace('tag',{code:v.params.code,tag:res.tag}); return; }   // v10.41: 저장된 목록을 지우지 않고 이 기기만 고쳐 넣음 (바로 열기가 등록 직후에도 · 홈·현황은 돌아오면 새로 받음)
     drawStep5(v);
@@ -7941,10 +7944,10 @@ function rpEditGo(v){ var s=v.state; if(s.busy||s.sent) return; var x=s.rec; if(
   var b=$('rpgo'); if(b){ b.disabled=true; b.textContent='저장 중…'; } rpSbSync(v);   // v10.55 고른 줄도 저장 중엔 못 누름
   var patch={lines:s.sel.map(function(c){ return {code:c}; }),memo:String(s.memo||'').slice(0,500)};
   if(s.client&&x.client&&s.client.id!==x.client.id) patch.client_id=s.client.id;
-  var cx=s.cx=s.cx||runCx();
+  var ek=JSON.stringify([x.id,x.ver,patch]); if(!s.cx||s.cxE!==ek){ s.cx=runCx(); s.cxE=ek; } var cx=s.cx;   // v10.323 같은 내용 다시 = 같은 rid · 바뀐 내용 = 새 rid (먼저 것이 들어갔으면 ver 가 달라 서버가 막음 = 두 번 안 들어감)
   rpWrite('rpEdit',[x.id,x.ver,patch],cx).then(function(r){ s.busy=false; s.cx=null; s.sent=true; RP_RECS[r.rec.id]=r.rec; RP_DIRTY=Date.now(); haptic([12,40,18]); toast('고쳤어요 · '+r.rec.qr); rpLowToast(r.low);
       rpBack(v); },
-    function(e){ s.busy=false; if(rpTop('rp_new')===v) b=$('rpgo')||b; if(b){ b.disabled=false; b.textContent=rpGoLabel(v); } rpSbSync(v); toast('고치기 실패: '+e.message); if(RP_BAD_ITEM.test(String(e&&e.message||''))) rpItemsDrop(); }); }   // v10.53 아래 고정 자리가 그 사이 다시 그려졌으면 지금 단추
+    function(e){ s.busy=false; if(rpTop('rp_new')===v) b=$('rpgo')||b; if(b){ b.disabled=false; b.textContent=rpGoLabel(v); } if(!rpSoft(e)) s.cx=null; rpSbSync(v); toast('고치기 실패: '+e.message); if(RP_BAD_ITEM.test(String(e&&e.message||''))) rpItemsDrop(); }); }   // v10.53 아래 고정 자리가 그 사이 다시 그려졌으면 지금 단추
 
 /* ---- 보낼 목록 rp_out (이 폰 · 다른 코드면 지움) — {rid, at, st:'send'|'err', err, rec, view} ---- */
 /*     폰 저장이 안 되면 (공간이 꽉 참·저장소 막힘) 메모리 RP_OUT_MEM 에 둠 → 보내기는 그대로 · 앱을 닫으면 사라지니 화면에 알림 · 다시 저장되면 폰으로 */
@@ -8058,10 +8061,10 @@ function rpPriceAsk(id,n){ var x=RP_RECS[id]; if(!x) return; var l=x.lines.filte
   openSheet('<h3>금액 넣기</h3><p>'+esc(x.qr)+' · '+esc(l.name)+'<br>단가표에 단가가 없는 줄이에요. 이 기록에만 들어가요 (원 · 부가세 포함).</p><input class="input" id="rpprice" inputmode="numeric" maxlength="9" placeholder="예: 15000" style="margin-bottom:12px">'+
     '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">취소</button><button class="btn sm" id="rppgo" onclick="rpPriceGo('+Number(id)+','+Number(n)+')">넣기</button></div>');
   setTimeout(function(){ var i=$('rpprice'); if(i&&i.focus) i.focus(); },380); }
-function rpPriceGo(id,n){ var x=RP_RECS[id]; if(!x) return; var i=$('rpprice'), raw=String(i?i.value:'').replace(/[,\s원]/g,''), p=/^\d+$/.test(raw)?Number(raw):raw, b=$('rppgo'), k='p'+id+'_'+n;
+function rpPriceGo(id,n){ var x=RP_RECS[id]; if(!x) return; var i=$('rpprice'), raw=String(i?i.value:'').replace(/[,\s원]/g,''), p=/^\d+$/.test(raw)?Number(raw):raw, b=$('rppgo'), k='p'+id+'_'+x.ver+'_'+n+'_'+String(p);   // v10.323 금액·ver 도 열쇠에 (바꾼 금액 = 새 rid · 먼저 것이 들어갔으면 ver 가 달라 서버가 막음)
   if(b){ b.disabled=true; b.textContent='넣는 중…'; }
   rpWrite('rpSetPrice',[x.id,x.ver,n,p],RP_CX[k]=RP_CX[k]||runCx()).then(function(r){ delete RP_CX[k]; RP_RECS[r.rec.id]=r.rec; closeSheet(); toast('금액을 넣었어요'); rpRefreshViews(); },
-    function(e){ if(b){ b.disabled=false; b.textContent='넣기'; } toast(e.message); }); }
+    function(e){ if(!rpSoft(e)) delete RP_CX[k]; if(b){ b.disabled=false; b.textContent='넣기'; } toast(e.message); }); }
 
 /* ---- v10.266 외주 물품 주문 (주인 12/16 · 마스터·부마스터·관리자 · 서버 0.9.128 rpOrderItems·rpOrderSave·rpOrderEdit) ----
    수리기기 QR 화면 맨 밑 [외주 물품 주문] → 외주사 (칩) → 물품마다 [−] 개수 [+] (숫자 바로 적기 · 99,999개까지) → 아래 [완료] = 기기 없는 기록 한 줄 → 그 외주사·그 주 명세서에 물품마다 한 줄 ('IOT CASE 100EA')
@@ -8299,9 +8302,12 @@ function rpStmtIssueAsk(){ var v=rpTop('rp_stmt'); if(!v) return; var d=v.state.
   openSheet('<h3>명세서 발행</h3><p>'+esc(d.client.name)+' · '+esc(rpPeriod(d))+' · '+d.recs+'건 '+d.n+'줄 · '+rpWon(d.total)+'원<br>발행하면 일련번호가 붙고 안의 수리 기록이 잠겨요. 잘못되면 관리자가 취소할 수 있어요 (번호는 다시 안 씀).</p>'+
     '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">취소</button><button class="btn sm" id="rpigo" onclick="rpStmtIssueGo()">발행</button></div>'); }
 function rpStmtIssueGo(){ var v=rpTop('rp_stmt'); if(!v) return; var b=$('rpigo'); if(b){ b.disabled=true; b.textContent='발행 중…'; }
-  rpWrite('rpStmtIssue',[rpStmtArg(v.params)],v.state.icx=v.state.icx||runCx()).then(function(d){ v.state.icx=null; closeSheet(); if(stack.indexOf(v)<0) return;
+  var d0=v.state.d, a=rpStmtArg(v.params), ik; if(d0&&typeof d0.pv==='string'&&d0.pv) a.pv=d0.pv;   // v10.323 미리보기 표시 pv (서버 0.9.236 · 그 뒤 기록이 바뀌면 서버가 막음 · 옛 서버는 pv 를 안 주고 안 봄)
+  ik=JSON.stringify(a); if(!v.state.icx||v.state.ick!==ik){ v.state.icx=runCx(); v.state.ick=ik; }   // 같은 미리보기 = 같은 rid · 다시 본 미리보기 = 새 rid
+  rpWrite('rpStmtIssue',[a],v.state.icx).then(function(d){ v.state.icx=null; closeSheet(); if(stack.indexOf(v)<0) return;
       v.state.d=d; v.params={id:d.stmt.id}; RP_DIRTY=Date.now(); haptic([12,40,18]); toast((d.again?'이미 발행한 명세서예요 · ':'발행했어요 · ')+d.stmt.serial); rpStmtDraw(v); },
-    function(e){ if(b){ b.disabled=false; b.textContent='다시 발행'; } toast('발행 못 함: '+e.message); }); }
+    function(e){ if(!rpSoft(e)) v.state.icx=null; if(b){ b.disabled=false; b.textContent='다시 발행'; } toast('발행 못 함: '+e.message);
+      if(a.pv&&/그 사이 기록이 바뀌었어요/.test(String(e&&e.message||''))&&stack.indexOf(v)>=0){ closeSheet(); rpStmtLoad(v); } }); }   // v10.323 미리보기 뒤 바뀜 = 창 닫고 새 금액으로 다시 그림 (다시 [발행] 누르면 새 금액 창)
 function rpStmtCancelAsk(){ var v=rpTop('rp_stmt'); if(!v||!v.state.d.stmt) return; var st=v.state.d.stmt;
   openSheet('<h3>명세서 '+esc(st.serial)+' 취소</h3><p>안의 기록 잠금이 풀려 고칠 수 있어요. 번호는 다시 안 써요 (고친 뒤 다시 발행하면 새 번호).</p><input class="input" id="rpcwhy" maxlength="200" placeholder="취소 이유 (선택)" style="margin-bottom:12px">'+
     '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">닫기</button><button class="btn sm" style="background:var(--danger)" id="rpcgo" onclick="rpStmtCancelGo()">명세서 취소</button></div>'); }
@@ -8365,16 +8371,16 @@ function rpStockBar(v){ var s=v.state;
 function rpStockSaveLb(v){ var n=rpStockDirty(v).length; return n?'저장 · '+n+'개':'바꾼 것 없음'; }
 function rpStockF(f){ var v=rpTop('rp_stock'); if(!v) return; haptic(6); v.state.f=f; rpStockDraw(v); }
 function rpStockQ(q){ var v=rpTop('rp_stock'); if(!v) return; v.state.q=String(q||''); var el=$('rpstl'); if(el) el.innerHTML=rpStockList(v); }
-function rpStockEdit(on){ var v=rpTop('rp_stock'); if(!v) return; haptic(8); v.state.edit=!!on; if(!on) v.state.inp={}; rpStockDraw(v); }
+function rpStockEdit(on){ var v=rpTop('rp_stock'); if(!v) return; haptic(8); v.state.edit=!!on; if(!on){ v.state.inp={}; v.state.scx=null; } rpStockDraw(v); }   // v10.323 [그만] = 못 받은 rid 도 버림
 function rpStockIn(code,val){ var v=rpTop('rp_stock'); if(!v) return; v.state.inp[code]=String(val||''); var b=$('rpstsave'); if(b) b.textContent=rpStockSaveLb(v); }
 function rpStockSave(){ var v=rpTop('rp_stock'); if(!v) return; var s=v.state, ks=rpStockDirty(v);
   if(!ks.length){ toast('바꾼 수량이 없어요'); return; }
   var bad=ks.filter(function(k){ return !/^\d{1,5}$/.test(String(s.inp[k]).trim()); }); if(bad.length){ toast('재고 수량은 0~99999 사이 숫자로 적어 주세요.'); return; }
   var rows=ks.map(function(k){ return {code:k,qty:Number(String(s.inp[k]).trim())}; }), parts=[]; for(var i=0;i<rows.length;i+=200) parts.push(rows.slice(i,i+200));
-  var b=$('rpstsave'); if(b){ b.disabled=true; b.textContent='저장 중…'; } s.scx=s.scx||[]; s.saving=true;   // saving = 아래 고정 자리를 다시 그려도 막힌 채 (v10.53)
-  var k=0, last=null, next=function(){ if(k>=parts.length) return Promise.resolve(last); var cx=s.scx[k]=s.scx[k]||runCx(); return rpWrite('rpStockSet',[parts[k]],cx).then(function(r){ last=r; k++; return next(); }); };
+  var b=$('rpstsave'); if(b){ b.disabled=true; b.textContent='저장 중…'; } var sk=JSON.stringify(parts); if(!s.scx||s.scxK!==sk){ s.scx={}; s.scxK=sk; } s.saving=true;   /* v10.323 검토 고침: 전체 내용이 바뀌면 옛 번호 다 버림 (50→80→50 이 옛 rid 를 다시 쓰지 않게) · 같은 내용 = 조각별 번호 그대로 */   // saving = 아래 고정 자리를 다시 그려도 막힌 채 (v10.53)
+  var k=0, last=null, next=function(){ if(k>=parts.length) return Promise.resolve(last); var pk=JSON.stringify(parts[k]), cx=s.scx[pk]=s.scx[pk]||runCx(); return rpWrite('rpStockSet',[parts[k]],cx).then(function(r){ last=r; k++; return next(); }); };
   next().then(function(r){ s.saving=false; s.scx=null; s.st=r; s.inp={}; s.edit=false; haptic([12,40,18]); toast('재고 '+rows.length+'개 저장했어요 · 안전재고 = 그 20%'); if(stack.indexOf(v)>=0) rpStockDraw(v); },
-    function(e){ s.saving=false; b=$('rpstsave')||b; if(b){ b.disabled=false; b.textContent=rpStockSaveLb(v); } toast('재고 저장 실패: '+e.message); }); }
+    function(e){ s.saving=false; b=$('rpstsave')||b; if(b){ b.disabled=false; b.textContent=rpStockSaveLb(v); } if(!rpSoft(e)) s.scx=null; toast('재고 저장 실패: '+e.message); }); }
 function rpStockInfo(code){ var v=rpTop('rp_stock'); if(!v||!v.state.st) return; var x=v.state.st.items.filter(function(i){ return i.code===code; })[0]; if(!x) return; haptic(6);
   openSheet('<h3>'+esc(x.name)+'</h3><p>'+esc(x.code)+' · '+(rpStockUnset(x)?rpStockSub(x):'지금 '+x.qty+'개 · 안전재고 '+rpSafe(x)+' (마지막 입력 '+x.lastIn+'의 20% · 소수 버림)')+(x.inBy?' · '+esc(x.inBy)+' 입력':'')+'</p>'+
     permRow({label:'여러 개 쓸 수 있는 항목',note:'켜면 한 기록에 두 번 이상 넣을 수 있고 이름 뒤에 " 1EA"'},x.multi,'rpMultiSet(\''+jsa(code)+'\','+(x.multi?'false':'true')+',this)')+
@@ -8426,8 +8432,14 @@ function rpClientAddAsk(){ haptic(8); openSheet('<h3>거래처 추가 (외주)</
   '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">취소</button><button class="btn sm" id="rpcago" onclick="rpClientAddGo()">추가</button></div>'); }
 function rpClientAddGo(){ var g=function(id){ var e=$(id); return e?String(e.value||'').trim():''; }, o={name:g('rpcn'),ceo:g('rpcc'),tel:g('rpct'),addr:g('rpca')}, b=$('rpcago');
   if(!o.name){ toast('거래처 이름을 적어 주세요.'); return; } if(b){ b.disabled=true; b.textContent='추가하는 중…'; }
-  rpWrite('rpClientAdd',[o],RP_CX.ca=RP_CX.ca||runCx()).then(function(r){ RP_CX.ca=null; closeSheet(); toast('추가했어요 · '+o.name); var v=rpTop('rp_clients'); if(v){ v.state.r=r; rpClientsDraw(v); } },
-    function(e){ if(!rpSoft(e)) RP_CX.ca=null; if(b){ b.disabled=false; b.textContent='추가'; } toast(e.message); }); }
+  var key=JSON.stringify(o), p=RP_CX.ca, back=function(){ b=$('rpcago')||b; if(b){ b.disabled=false; b.textContent='추가'; } }, draw=function(r){ var v=rpTop('rp_clients'); if(v&&r){ v.state.r=r; rpClientsDraw(v); } };
+  /* v10.323 답을 못 받은 거래처(p)와 내용이 다르면 = 새 rid. 그 전에 목록을 한 번 봄: 먼저 보낸 이름이 이미 있으면 (들어갔음) 보내지 않고 알림 (이름을 바꿨다면 두 곳이 생기지 않게) */
+  var pre=(p&&p.k!==key)?rpRun('rpClients',[]).then(function(r){ var nm=p.nm, had=((r&&r.clients)||[]).some(function(c){ return c.kind==='vendor'&&String(c.name)===nm; }); RP_CX.ca=null; if(had){ draw(r); return nm; } return ''; }):Promise.resolve('');
+  pre.then(function(nm){ if(nm){ back(); toast('이미 추가된 거래처예요 · '+nm); return; }
+    if(!RP_CX.ca||RP_CX.ca.k!==key) RP_CX.ca={k:key,nm:o.name,c:runCx()};
+    return rpWrite('rpClientAdd',[o],RP_CX.ca.c).then(function(r){ RP_CX.ca=null; closeSheet(); toast('추가했어요 · '+o.name); draw(r); },
+      function(e){ if(!rpSoft(e)) RP_CX.ca=null; back(); toast(e.message); }); },
+    function(e){ back(); toast(e.message); }); }
 function rpClientDelAsk(id){ var v=rpTop('rp_clients'); if(!v) return; var c=((v.state.r&&v.state.r.clients)||[]).filter(function(x){ return Number(x.id)===Number(id); })[0]; if(!c) return;
   openSheet('<h3>'+esc(c.name)+' 지우기</h3><p>외주 고르기 목록에서 빠져요. 옛 기록·명세서는 이름 그대로 남고, 같은 이름으로 다시 추가하면 되살아나요.</p>'+
     '<div class="row" style="margin-top:0"><button class="btn line sm" onclick="closeSheet()">취소</button><button class="btn sm" style="background:var(--danger)" id="rpcdgo" onclick="rpClientDelGo('+Number(id)+')">지우기</button></div>'); }
@@ -10858,6 +10870,7 @@ VIEWS.wllist={ render:function(v){ reanim(v); var s=v.state, t=title('작업 리
 function wllLoad(v){ var s=v.state, tok=s.tok=(s.tok||0)+1;
   return rpRun('wlInfo',[]).then(function(r){ if(stack.indexOf(v)<0||s.tok!==tok) return; if(!r||r.ok===false) throw new Error((r&&r.error)||'오류');
       s.info=r; s.err=null; wlGoPut(r); var a=r.active;
+      var rk=wllRunK(s.run), nx=(rk==='stock'||rk==='deliv')&&s.run&&!wllLiveR(s.run.r)?wllLast(r,rk):null; if(nx&&nx.id&&nx.state==='done'&&Number(nx.id)>Number(s.run.id)) s.run=null;   // v10.323 21번: 보던 끝난 실행보다 새 리스트 (남이 만듦 · 08:30 자동) = 옛 것 내려놓음 → 카드·PDF 가 새 것 (화면을 새로 연 것과 같음)
       if(a&&(!s.run||s.run.id!==a.id)){ s.run={id:a.id,kind:a.kind,r:a,n:0,pct:wllPct(a)}; wllPoll(v,0); }   // 진행 중 실행 (다른 사람 · 08:30 자동도) = 이어 보기
       wllDraw(v); wllDetLoad(v); })
     .catch(function(e){ if(stack.indexOf(v)<0||s.tok!==tok) return; s.err=rpUnk(e)?new Error('새 서버가 아직 작업 리스트를 몰라요 (Worker 0.9.2 필요)'):e; wllDraw(v); }); }
@@ -14440,7 +14453,9 @@ function eggResetGo(){ var v=permView('eggs'); run('eggReset').then(function(){ 
   .catch(function(e){ toast('지우기 실패: '+e.message); }); }
 
 /* ================= 로그인 ================= */
-function lEye(on){ var i=$('lcode'), b=$('leye'); if(!i||!b) return; if(on==null) on=i.type==='password'; i.type=on?'text':'password'; b.classList.toggle('on',!!on); b.setAttribute('aria-pressed',on?'true':'false'); b.setAttribute('aria-label',on?'코드 가리기':'코드 보기'); }   /* v10.173 코드 보기 눈 버튼 (처음 = 가림) */
+/* v10.323 접속 코드 9~12자 = 칸 넘침 → 넘칠 때만 글자 사이·크기를 줄임 (8자까지는 지금 모양 그대로 · 디자인 1) */
+function lFit(i){ if(!i||!i.style) return; try{ i.style.letterSpacing=''; i.style.fontSize=''; var f=parseFloat(window.getComputedStyle(i).fontSize)||28, l=8; while(i.scrollWidth>i.clientWidth+1&&(l>1||f>14)){ if(l>1) l--; else f-=2; i.style.letterSpacing=l+'px'; i.style.fontSize=f+'px'; } }catch(e){} }   // 못 재면 지금 모양 그대로 (로그인을 막지 않음)
+function lEye(on){ var i=$('lcode'), b=$('leye'); if(!i||!b) return; if(on==null) on=i.type==='password'; i.type=on?'text':'password'; lFit(i); b.classList.toggle('on',!!on); b.setAttribute('aria-pressed',on?'true':'false'); b.setAttribute('aria-label',on?'코드 가리기':'코드 보기'); }   /* v10.173 코드 보기 눈 버튼 (처음 = 가림) */
 function setLoginErr(m){ var e=$('lerr'); if(e) e.textContent=m||''; }
 var swingT=null;
 function swingStart(){ var g=$('glitch'); var img=$('gvid'); if(!img) return; swingStop(); g.classList.remove('swing');
@@ -14449,7 +14464,7 @@ function swingStop(){ clearInterval(swingT); swingT=null; var g=$('glitch'); if(
 function showLogin(msg,prefill){ var l=$('login'); l.classList.remove('lquiet'); if(!$('glitch').innerHTML) $('glitch').innerHTML='<span class="g g1">'+LOGO+'</span><span class="g g2">'+LOGO+'</span><span class="g g3">'+LOGO+'</span>'+
     '<img class="gv" id="gvid" src="swing-tease.webp" alt="">';
   swingStart(); pickServer(SERVER);
-  lanimReset(); $('lver').textContent='스윙과사람들 워크+ v'+APP_VER; l.style.display=''; l.classList.remove('out'); setLoginErr(msg||''); $('lcode').value=prefill||''; lEye(false); $('lbtn').disabled=false; $('lbtn').textContent='접속';
+  lanimReset(); $('lver').textContent='스윙과사람들 워크+ v'+APP_VER; l.style.display=''; l.classList.remove('out'); setLoginErr(msg||''); $('lcode').value=prefill||''; lEye(false);   /* lEye 가 lFit 도 부름 (처음 열 때) */ $('lbtn').disabled=false; $('lbtn').textContent='접속';
   $('lauto').checked=!!prefill;
   if(!prefill) setTimeout(function(){ try{ $('lcode').focus(); }catch(e){} },500); }
 function hideLogin(){ var l=$('login'), b=document.body; b.classList.add('lenter'); l.classList.add('out'); setTimeout(function(){ l.style.display='none'; swingStop(); },600); clearTimeout(hideLogin.t); hideLogin.t=setTimeout(function(){ b.classList.remove('lenter'); },1300); }   /* v10.173 메인 들어오는 모션 (body.lenter · 1.3초 뒤 뗌 = 끝난 모양 그대로 · 예전 0.48초 사라짐만) */
@@ -14487,7 +14502,7 @@ function lanimStart(){ lanimReset(); var c=$('lcard'), f=$('lfield'), inp=$('lco
     me.raf=requestAnimationFrame(tick); }); }
 function lanimDone(fn){ if(!la){ fn(); return; } la.ok=true; la.fin=fn; }
 function doLogin(){ if(la||$('lbtn').disabled) return; var code=($('lcode').value||'').trim().toUpperCase(), sv=SERVER;
-  if(code.length<5){ loginFail('코드는 5자리예요'); return; }
+  if(code.length<4){ loginFail('코드가 너무 짧아요'); return; }   // v10.323 6번: 직접 정한 코드 4~12자도 들어옴 (칸 12자 · codeSetFix 와 같게) · 만든 코드 5자 그대로
   $('lbtn').disabled=true; setLoginErr(''); $('glitch').classList.add('wild'); try{ $('lcode').blur(); }catch(e){} lanimStart();
   run('login',code,sv).then(function(a){ applyAuth(a,$('lauto').checked); if(typeof midleFresh==='function') midleFresh();   /* v10.199 코드를 손으로 넣음 = 지금부터 셈 */ lanimDone(function(){ if(SERVER!==sv) setServer(sv); if(minVerPre()) return; $('glitch').classList.remove('wild'); if(navigator.vibrate) navigator.vibrate([10,30,10]); hideLogin(); startApp(); }); })
     .catch(function(e){ loginFail(e.message); }); }
